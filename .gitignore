@@ -1,0 +1,8 @@
+# Hemmeligheter og lokale filer skal aldri inn i repoet
+.env*
+!.env.example
+*.pem
+.DS_Store
+
+# Claude Code: lokale tillatelser kan inneholde kommandoer med nøkler
+.claude/settings.local.json

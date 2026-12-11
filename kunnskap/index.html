@@ -228,6 +228,49 @@ text.du{fill:var(--glod);font:700 6.6px 'Space Grotesk';text-anchor:middle}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(min-width:700px){.app{padding-top:40px}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.ring animate{display:none}}
+/* Challenge og toppliste */
+.big.lime{background:var(--lime);color:var(--blekk);box-shadow:0 4px 0 var(--lime-d)}
+.big.danger2{background:var(--glod-dd);color:#fff;box-shadow:0 4px 0 #7d2013}
+.chcard{background:linear-gradient(160deg,#2a2550 0%,var(--card) 55%);border:1px solid #7C5CE055;margin-top:10px}
+.chk{display:inline-block;font:700 12px 'Space Grotesk';letter-spacing:.06em;text-transform:uppercase;color:var(--blekk);background:var(--lime);padding:3px 10px;border-radius:99px}
+.chrec{text-align:right;flex:none}.chrec b{display:block;font:700 24px 'Space Grotesk';font-variant-numeric:tabular-nums;color:var(--lime)}.chrec span{font-size:12px;color:var(--mut)}
+.chsub{font:600 13px 'Space Grotesk';color:var(--mut);margin:14px 0 6px}
+.chjoin{display:flex;gap:12px;align-items:center;width:100%;margin-top:12px;background:var(--card2);border:0;border-radius:14px;padding:12px;color:var(--bein);text-align:left;font-size:14px}
+.chjoin>span:first-child{font-size:24px}.chjoin>span:nth-child(2){flex:1}.chjoin b{font:600 15px 'Space Grotesk'}
+.board{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.board li{display:flex;align-items:center;gap:12px;background:var(--card2);border-radius:12px;padding:10px 12px;min-height:48px}
+.board.mini li{min-height:42px;padding:8px 12px}
+.board li.me{background:#C8F03A22;outline:2px solid var(--lime)}
+.board li.gap{background:none;justify-content:center;color:var(--mut);min-height:20px;padding:0}
+.board .pl{width:28px;text-align:center;font:700 17px 'Space Grotesk';flex:none}
+.board .nm{flex:1;font:600 16px 'Space Grotesk';overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board .nm small{display:block;font:400 12px Inter;color:var(--mut)}
+.board b{font:700 17px 'Space Grotesk';font-variant-numeric:tabular-nums}
+.segc{display:grid;grid-template-columns:1fr 1fr;background:var(--card2);border-radius:12px;padding:4px;margin-bottom:12px}
+.segc button{min-height:40px;border:0;border-radius:9px;background:none;color:var(--mut);font:600 14px 'Space Grotesk'}
+.segc button[aria-selected="true"]{background:var(--bein);color:var(--blekk)}
+.bwrap{max-height:52vh;overflow:auto}
+.fl{display:grid;gap:6px;font:600 14px 'Space Grotesk';margin-bottom:14px}
+.fl input{min-height:52px;border-radius:14px;border:2px solid var(--natt-e);background:var(--natt);color:var(--bein);font:600 19px 'Space Grotesk';padding:0 14px;letter-spacing:.02em}
+.fl input:focus{border-color:var(--lime);outline:none}
+#jk{text-transform:uppercase;letter-spacing:.18em}
+.jerr{color:var(--glod);font-size:14px;min-height:1.2em;margin:0 0 10px}
+.hud{display:flex;align-items:center;gap:10px;width:100%}
+.htime{font:700 20px 'Space Grotesk';font-variant-numeric:tabular-nums;min-width:52px}.htime.hot{color:var(--glod);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.55}}
+.hbar{flex:1;height:8px;border-radius:9px;background:#ffffff1a;overflow:hidden}.hbar i{display:block;height:100%;width:100%;background:var(--lime);border-radius:9px}
+.hsc{font:700 20px 'Space Grotesk';font-variant-numeric:tabular-nums;color:var(--lime);min-width:56px;text-align:right}.hsc.bump{animation:bump .3s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bump{40%{transform:scale(1.25)}}
+.cdown{position:absolute;inset:0;display:grid;place-items:center;font:700 88px 'Space Grotesk';color:var(--blekk);text-shadow:0 2px 0 #fff8;pointer-events:none}
+.cdown.go{animation:cd .7s ease-out}@keyframes cd{from{transform:scale(1.6);opacity:0}30%{transform:scale(1);opacity:1}}
+.verd{position:absolute;left:50%;top:34%;transform:translate(-50%,0);font:700 30px 'Space Grotesk';padding:6px 18px;border-radius:99px;white-space:nowrap;pointer-events:none;box-shadow:0 6px 20px #0008;animation:xpf .9s ease-out forwards}
+.verd small{font-size:17px;opacity:.85}.verd.ok{background:var(--lime);color:var(--blekk)}.verd.mid{background:var(--drom);color:#fff}.verd.bad{background:var(--glod-dd);color:#fff}
+.opt.right{border-color:var(--lime)!important;opacity:1!important}
+.opts.o3 .opt:last-child{grid-column:1/-1}
+.chm .phead small{color:var(--lime)}
+.chres{text-align:center;padding-top:18px}.bigsc{display:block;font:700 72px/1 'Space Grotesk';font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin-top:12px;color:var(--lime)}
+.lmiss{text-align:left;margin-bottom:8px}.lmiss>b{font:600 16px 'Space Grotesk'}.lmiss p{margin:4px 0 6px;font-size:14px;color:var(--bein)}.lmiss span{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.cdown.go,.verd,.hsc.bump,.htime.hot{animation:none}}
 </style>
 </head>
 <body>
@@ -254,7 +297,7 @@ text.du{fill:var(--glod);font:700 6.6px 'Space Grotesk';text-anchor:middle}
     <label class="set" style="border:0;margin-top:6px;text-align:left"><span class="lv">Lyd og vibrasjon</span><input type="checkbox" class="sw" id="onbs"></label>
    </div>
   </div>
-  <div><button class="big" id="go">Kom i gang</button><button class="big alt" id="onbx" hidden style="margin-top:10px">Avbryt</button><p class="mut" style="font-size:13px;text-align:center;margin:12px 0 0">Ingen innlogging. Alt lagres bare på telefonen din.</p></div>
+  <div><button class="big" id="go">Kom i gang</button><button class="big alt" id="onbx" hidden style="margin-top:10px">Avbryt</button><p class="mut" style="font-size:13px;text-align:center;margin:12px 0 0">Ingen innlogging. Fremgangen lagres bare på telefonen din.</p></div>
  </section>
 
  <section class="scr" id="home" hidden>
@@ -268,6 +311,7 @@ text.du{fill:var(--glod);font:700 6.6px 'Space Grotesk';text-anchor:middle}
    <div><h2 id="gh">Dagens mål</h2><p class="mut" id="gp">Spill fem momenter i dag.</p></div></div>
    <button class="big" id="play1">Spill runde</button>
   </div>
+  <div id="chc"></div>
   <div id="miss"></div><div id="inst"></div>
   <p class="sech" id="temah">Valgskolen 1 · Les forsvaret</p>
   <div class="path" id="path"></div>
@@ -360,6 +404,61 @@ const M=[
     ['Gjennombrudd',0,'Du løper inn i to forsvarere. Angrepet stopper.',{HB:[[.8,176,98]],D5:[[.6,178,98]],D4:[[.8,164,98]]},null],
     ['Spill videre i fart',2,'Et godt valg kan også være å ikke avgjøre. Hold ballen i gang i høy fart og vent på den beste muligheten.',{MB:[[.6,122,128]],VB:[[1.4,62,116]]},[[0,'HB'],[.6,'MB'],[.85,'MB'],[1.45,'VB']]]]}
 ];
+// Flere angrep til challengen (samme prinsipper som leksjonen, pluss sperre, kontring og undertall).
+const MX=[
+{id:'m6',cat:'Én mot én',t:'Hun går langt ut',you:'VB',tf:3,
+ p:'Du får ballen på venstre back. Forsvareren foran deg løper helt ut mot deg.',
+ intro:{VB:[[0,58,134],[1.2,60,126],[3,62,116]],D2:[[0,66,80],[1.4,66,84],[3,62,104]]},
+ ball:[[0,'MB'],[.6,'MB'],[1.1,'VB'],[3,'VB']],kt:2.3,call:'Hun går langt ut.',cue:'Forsvareren foran deg går helt ut mot deg, langt fra seks meter.',key:'D2',hint:'Forsvareren står høyt og langt ute. Bak henne er det tomt rom.',
+ o:[['Skudd fra bakken',0,'Hun står rett foran deg og blokkerer skuddet.',{},[[0,'VB'],[.3,'D2'],[.8,40,130]]],
+    ['Finte og gå forbi',2,'Hun kom langt ut. Én finte, så er du forbi og alene mot keeperen.',{VB:[[.5,76,104],[1,86,74]],D2:[[.5,56,108]],K:[[1.1,112,10]]},[[0,'VB'],[1,'VB'],[1.5,128,-3]]],
+    ['Spill til midten',1,'Trygt, men du slapp rommet bak henne.',{},[[0,'VB'],[.6,'MB']]]]},
+{id:'m7',cat:'Grunnleggende valg',t:'Hjelperen kommer',you:'MB',tf:3,
+ p:'Du går på rommet midt i forsvaret. Høyre back står ute til høyre.',
+ intro:{MB:[[0,120,140],[1,120,130],[3,126,104]],D3:[[0,102,88],[3,112,94]],D4:[[0,138,88],[3,134,94]],D5:[[0,174,80],[1.6,172,84],[3,152,92]],HB:[[0,184,124],[3,186,112]]},
+ ball:[[0,'VB'],[.7,'VB'],[1.2,'MB'],[3,'MB']],kt:2.2,call:'Hun hjelper inn.',cue:'Forsvareren til høyre forlater sin spiller og kommer inn for å hjelpe mot deg.',key:'D5',hint:'Når en forsvarer kommer for å hjelpe, har hun forlatt spilleren sin. Høyre back står fri.',
+ o:[['Gå selv',0,'Nå er dere tre mot deg. Angrepet stopper.',{MB:[[.8,128,94]],D5:[[.6,140,94]]},null],
+    ['Spill til venstre back',1,'Trygt, men den frie spilleren var på den andre siden.',{},[[0,'MB'],[.6,'VB']]],
+    ['Spill til høyre back',2,'Hjelperen forlot høyre back. Ballen dit, så har hun fri skuddvei.',{HB:[[.5,182,106],[1,178,98]],K:[[1.1,130,10]]},[[0,'MB'],[.5,'HB'],[.9,'HB'],[1.4,132,-3]]]]},
+{id:'m8',cat:'Samspill med linja',t:'Linja sperrer',you:'HB',tf:3,
+ p:'Du får ballen på høyre back. Linjespilleren din kommer mot forsvareren foran deg.',
+ intro:{L:[[0,120,80],[1.4,140,80],[3,162,84]],D5:[[0,174,80],[3,172,82]],D4:[[0,138,88],[3,142,90]],HB:[[0,184,124],[1.2,184,118],[3,180,104]]},
+ ball:[[0,'MB'],[.8,'MB'],[1.3,'HB'],[3,'HB']],kt:2.3,call:'Linja sperrer.',cue:'Linjespilleren setter en sperre på innsiden av forsvareren foran deg.',key:'L',hint:'Linja holder forsvareren fast. Gå i hullet før forsvaret rekker å flytte.',
+ o:[['Skudd over blokken',0,'Du skyter over to forsvarere i stedet for å bruke sperra.',{},[[0,'HB'],[.3,'D5'],[.8,196,130]]],
+    ['Gå i hullet',2,'Sperra holder forsvareren igjen. Du går rett i hullet og er alene.',{HB:[[.5,160,100],[1,150,74]],K:[[1.1,128,10]]},[[0,'HB'],[1,'HB'],[1.5,130,-3]]],
+    ['Spill til kanten',1,'Greit, men kantforsvareren står klar. Hullet var bedre.',{},[[0,'HB'],[.6,'HK']]]]},
+{id:'m9',cat:'Kontring',t:'2 mot 1 på vei fram',you:'VB',tf:3,
+ p:'Dere har vunnet ballen. Du fører fram, og en medspiller løper ved siden av deg.',
+ out:['D1','D2','D4','D5','D6','VK','HK','L','MB'],start:{D3:[110,104]},
+ intro:{VB:[[0,70,150],[3,90,98]],HB:[[0,170,150],[3,150,100]],D3:[[0,110,104],[1.8,106,92],[3,98,86]]},
+ ball:[[0,'VB'],[3,'VB']],kt:2.2,call:'Hun går på deg.',cue:'Den eneste forsvareren går mot deg. Medspilleren din løper fri ved siden av.',key:'D3',hint:'To mot én: trekk forsvareren mot deg, så spill til den som er fri.',
+ o:[['Skyt med en gang',1,'Mulig, men hun står i veien og keeperen er klar. Medspilleren var helt fri.',{K:[[.4,112,10]]},[[0,'VB'],[.7,104,-3]]],
+    ['Spill til medspilleren',2,'Du trakk forsvareren til deg. Medspilleren er alene mot keeperen.',{HB:[[.5,146,82],[1,136,60]],K:[[1.1,128,10]]},[[0,'VB'],[.5,'HB'],[1,'HB'],[1.5,130,-3]]],
+    ['Stopp og vent på laget',0,'Du ga bort overtallet. Forsvaret rekker å løpe hjem.',{},null]]},
+{id:'m10',cat:'Grunnleggende valg',t:'De synker mot linja',you:'MB',tf:3,
+ p:'Du får ballen i midten. Linjespilleren din står mellom de to midtforsvarerne.',
+ intro:{MB:[[0,120,140],[1,120,130],[3,120,114]],D3:[[0,102,88],[3,108,76]],D4:[[0,138,88],[3,132,76]],L:[[0,120,80],[3,120,72]]},
+ ball:[[0,'HB'],[.7,'HB'],[1.2,'MB'],[3,'MB']],kt:2.3,call:'Begge synker.',cue:'Begge midtforsvarerne trekker seg ned mot linjespilleren.',key:'D4',hint:'Når forsvarerne synker mot linja, står du fri på ni meter. Ta skuddet.',
+ o:[['Innspill til linja',0,'To forsvarere står rundt linja. Pasningen blir snappet.',{D3:[[.4,116,74]]},[[0,'MB'],[.4,'D3']]],
+    ['Skudd fra ni meter',2,'Ingen kom ut på deg. Du har fri skuddvei over forsvaret.',{K:[[.5,114,10]]},[[0,'MB'],[.6,128,-3]]],
+    ['Spill til siden',1,'Trygt, men det var du som var fri.',{},[[0,'MB'],[.6,'VB']]]]},
+{id:'m11',cat:'Tell spillerne',t:'Undertall: 5 mot 6',you:'MB',tf:3,
+ p:'Dere har en på utvisning. Du får ballen i midten mot seks forsvarere.',
+ out:['L'],
+ intro:{MB:[[0,120,140],[3,122,120]],D3:[[0,102,88],[3,108,96]],D4:[[0,138,88],[3,134,96]]},
+ ball:[[0,'VB'],[.7,'VB'],[1.2,'MB'],[3,'MB']],kt:2.2,call:'De er seks.',cue:'Dere er fem. Alle seks forsvarerne står klare.',key:'D4',hint:'I undertall finnes det ingen fri spiller. Hold ballen, bruk tid og vent på et godt skudd.',
+ o:[['Gjennombrudd',0,'Seks mot fem: det er alltid en ekstra forsvarer som hjelper. Du blir stoppet.',{MB:[[.8,122,102]],D3:[[.6,116,102]],D4:[[.8,128,102]]},null],
+    ['Spill trygt og bruk tid',2,'Riktig. I undertall spiller dere tålmodig og venter på et godt skudd.',{VB:[[1,60,118]]},[[0,'MB'],[.6,'VB'],[.9,'VB'],[1.5,'HB']]],
+    ['Rask pasning til kanten',0,'Kanten er dekket. Ballen blir snappet.',{D6:[[.4,214,52]]},[[0,'MB'],[.6,'D6']]]]},
+{id:'m12',cat:'Én mot én',t:'Kanten er dekket',you:'HB',tf:3,
+ p:'Du får ballen på høyre back. Kantforsvareren holder øye med kanten din.',
+ intro:{HB:[[0,184,124],[1.2,184,118],[3,190,104]],D6:[[0,206,46],[1.6,212,52],[3,220,58]],HK:[[0,222,38],[3,226,44]],D5:[[0,174,80],[3,168,86]]},
+ ball:[[0,'MB'],[.8,'MB'],[1.3,'HB'],[3,'HB']],kt:2.3,call:'Hun følger kanten.',cue:'Kantforsvareren følger kanten helt ut. Det blir et hull innenfor henne.',key:'D6',hint:'Kantforsvareren dekker kanten. Da er hullet mellom de to forsvarerne ditt.',
+ o:[['Spill til kanten',0,'Kanten er dekket. Pasningen blir snappet.',{},[[0,'HB'],[.6,'D6']]],
+    ['Spill til midten',1,'Trygt, men hullet var åpent akkurat nå.',{},[[0,'HB'],[.6,'MB']]],
+    ['Gjennombrudd i hullet',2,'Hun fulgte kanten, så hullet er ditt. Du er alene mot keeperen.',{HB:[[.5,194,82],[1,184,62]],K:[[1.1,130,10]]},[[0,'HB'],[1,'HB'],[1.5,128,-3]]]]}
+];
+const ALL=[...M,...MX];
 // Temaer. Et nytt tema = en ny rad her + egne momenter (tema:'id') + egen leksjon i LESJONER.
 // Åpne et tema direkte med ?tema=id, for eksempel /kunnskap/?tema=les-forsvaret
 const TEMA=[
@@ -387,6 +486,7 @@ const BADGES=[
 ['Lynrask','Riktig på under 1,5 sekund',s=>s.fast,BI('#0E1116','<path d="M30 12 18 31h9l-2 13 13-19h-9z" fill="#C8F03A"/>')],
 ['Perfekt runde','5 av 5 riktige i én runde',s=>s.perfect,BI('#FF4D38','<path d="M28 13l4.4 9 9.8 1.4-7.1 6.9 1.7 9.8L28 35.5l-8.8 4.6 1.7-9.8-7.1-6.9 9.8-1.4z" fill="#0E1116"/>')],
 ['Tre på rad','Spilt tre dager på rad',s=>streakDays(s)>=3,BI('#FFE3DD','<path d="M28 12c1.5 6 8 8 8 16a8 8 0 0 1-16 0c0-4 2-6 4-8 .3 2.5 1.5 4 3.2 4.6C26.5 20 26.6 16 28 12z" fill="#FF4D38"/>')],
+['Klokkeknuser','Over 5 000 poeng i challengen',s=>(s.chBest||0)>=5000,BI('#C8F03A','<circle cx="28" cy="31" r="12" fill="none" stroke="#0E1116" stroke-width="4"/><path d="M28 25v6l4 3M24 14h8" stroke="#0E1116" stroke-width="4" fill="none" stroke-linecap="round"/>')],
 ['Comeback','Riktig på et moment du bommet på',s=>s.comeback,BI('#5A7300','<path d="M20 30a9 9 0 1 0 3-9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M17 17v7h7" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')]];
 
 // Lagring (samme nøkkel som versjon 1, så poeng som alt er samlet blir med)
@@ -431,7 +531,7 @@ const n=S.num||10;$('hi').textContent='Hei, nr. '+n;
  if(ms.length)$('rev').onclick=()=>startRound(ms.map(id=>M.findIndex(m=>m.id===id)),true);
  $('path').innerHTML=`<button class="node lnode ${S.lesson?'done':''}" id="lnode"><span class="dot">${S.lesson?'✓':'▶'}</span><div><b>Leksjon: Les forsvaret</b><span>Teorien på 1 minutt</span></div><span class="sc">${S.lesson?'Se igjen':'Start her'}</span></button>`+M.map((m,i)=>{const b=S.best[m.id],st=b>=100?'done':b!=null?'miss':'';return `<button class="node ${st}" data-i="${i}"><span class="dot">${b>=100?'✓':i+1}</span><div><b>${esc(m.t)}</b><span>${esc(m.cat)}</span></div><span class="sc" ${b!=null&&b<100?'style="color:var(--drom-l)"':''}>${b>=1?b+' XP':b===0?'Prøv igjen':''}</span></button>`}).join('');
  $('path').querySelectorAll('.node[data-i]').forEach(b=>b.onclick=()=>needLesson(()=>startRound([+b.dataset.i])));$('lnode').onclick=()=>openLesson();
- inst()}
+ inst();chHome()}
 let deferred=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!$('home').hidden)inst()});
 function inst(){const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
  if(sa||S.hideInst||!S.xp){$('inst').innerHTML='';return}
@@ -448,14 +548,16 @@ function openSet(conf){if($('modal').hidden)lastF=document.activeElement;$('moda
  <label class="set"><span>${'vibrate' in navigator?'Lyd og vibrasjon':'Lyd'}</span><input type="checkbox" class="sw" id="s1" ${S.sound?'checked':''}></label>
  <label class="set"><span>Rolig modus<br><span class="mut" style="font-size:13px">Ingen tidsfrist og ingen fartsbonus</span></span><input type="checkbox" class="sw" id="s2" ${S.calm?'checked':''}></label>
  <div class="set"><span>Draktnummer</span><button class="ghost" id="s3" style="background:var(--card2)">Nr. ${S.num||10}</button></div>
+ <div class="set"><span>Lagets toppliste${S.kn?`<br><span class="mut" style="font-size:13px">Kallenavn: ${esc(S.kn)}</span>`:''}</span><button class="ghost" id="s7" style="background:var(--card2)">${S.kn?'Endre':'Bli med'}</button></div>${S.kn?'<div class="set"><span style="font-size:15px">Forlat topplista</span><button class="danger" id="s8">Forlat</button></div>':''}
  <div class="set" style="border:0">${conf?`<span style="font-size:15px">Slette all fremgang?</span><span><button class="ghost" id="s5">Avbryt</button><button class="danger" id="s6">Slett</button></span>`:'<button class="danger" id="s4">Nullstill fremgang</button>'}</div>
  <button class="big alt" id="sx" style="margin-top:10px">Ferdig</button>`;
  $('s1').onchange=e=>{S.sound=e.target.checked;save();SFX.tap()};$('s2').onchange=e=>{S.calm=e.target.checked;save()};
  $('s3').onclick=()=>{$('modal').hidden=true;pick=S.num||10;setJ();editing=true;$('go').textContent='Lagre nummer';$('onbx').hidden=false;show('onb')};
- if(conf){$('s5').onclick=()=>openSet();$('s6').onclick=()=>{S={xp:0,best:{},fast:false,perfect:false,num:S.num,sound:S.sound,calm:S.calm,days:{},dm:{},missed:[],comeback:false,tut:true,lesson:true,_badges:[]};save();$('modal').hidden=true;show('home');toast('Fremgangen er nullstilt')}}else $('s4').onclick=()=>openSet(true);
+ if(conf){$('s5').onclick=()=>openSet();$('s6').onclick=()=>{S={xp:0,best:{},fast:false,perfect:false,num:S.num,sound:S.sound,calm:S.calm,days:{},dm:{},missed:[],comeback:false,tut:true,lesson:true,_badges:[],kk:S.kk,kn:S.kn,koe:S.koe};save();$('modal').hidden=true;show('home');toast('Fremgangen er nullstilt')}}else $('s4').onclick=()=>openSet(true);
+ $('s7').onclick=()=>openJoin();if($('s8'))$('s8').onclick=openLeave;
  $('sx').onclick=closeSet;$('sx').focus({preventScroll:true})}
 $('modal').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...$('msheet').querySelectorAll('button,input')];if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
-$('modal').onclick=e=>{if(e.target===$('modal')){if(!$('play').hidden)resumePlay();else closeSet()}};
+$('modal').onclick=e=>{if(e.target===$('modal')){if(CH)$('modal').hidden=true;else if(!$('play').hidden)resumePlay();else closeSet()}};
 
 // Banen
 const svg=$('court');
@@ -563,7 +665,7 @@ function sndI(){$('snd').innerHTML=S.sound?'<svg viewBox="0 0 24 24" fill="none"
 $('play1').onclick=()=>needLesson(()=>{const first=!Object.keys(S.best).length;const o=M.map((_,i)=>i);if(!first)for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}startRound(o)});
 function quitNow(){run++;paused=false;phase='idle';pauseAt=null;$('modal').hidden=true;$('play').hidden=true;document.body.style.overflow='';show('home')}
 function resumePlay(){$('modal').hidden=true;paused=false;const f=document.querySelector('.opts.live .opt')||$('nx')||$('quit');f&&f.focus({preventScroll:true})}
-$('quit').onclick=()=>{if(!round.length&&phase==='idle')return quitNow();paused=true;$('modal').hidden=false;$('msheet').setAttribute('aria-label','Avslutte runden');$('msheet').innerHTML=`<h2 style="font-size:22px">Avslutte runden?</h2><p class="mut" style="margin:6px 0 16px">XP-en du har fått så langt er lagret.</p><div style="display:grid;gap:10px"><button class="big" id="qy">Fortsett å spille</button><button class="big alt" id="qn">Avslutt</button></div>`;$('qy').onclick=resumePlay;$('qn').onclick=quitNow;$('qy').focus({preventScroll:true})};
+$('quit').onclick=()=>{if(CH){if(!CH.end)return chQuit();$('modal').hidden=false;$('msheet').setAttribute('aria-label','Avbryte challengen');$('msheet').innerHTML=`<h2 style="font-size:22px">Avbryte challengen?</h2><p class="mut" style="margin:6px 0 16px">Klokka går fortsatt. Avbryter du, teller ikke poengene.</p><div style="display:grid;gap:10px"><button class="big" id="qy">Fortsett</button><button class="big alt" id="qn">Avbryt challengen</button></div>`;$('qy').onclick=()=>{$('modal').hidden=true;const f=document.querySelector('.opts.live .opt');f&&f.focus({preventScroll:true})};$('qn').onclick=chQuit;$('qy').focus({preventScroll:true});return}if(!round.length&&phase==='idle')return quitNow();paused=true;$('modal').hidden=false;$('msheet').setAttribute('aria-label','Avslutte runden');$('msheet').innerHTML=`<h2 style="font-size:22px">Avslutte runden?</h2><p class="mut" style="margin:6px 0 16px">XP-en du har fått så langt er lagret.</p><div style="display:grid;gap:10px"><button class="big" id="qy">Fortsett å spille</button><button class="big alt" id="qn">Avslutt</button></div>`;$('qy').onclick=resumePlay;$('qn').onclick=quitNow;$('qy').focus({preventScroll:true})};
 let roundXp=0,lvStart=1,xpStart=0;
 function startRound(list,rev){if(!S.tut&&list[0]!==0)list=[0,...list.filter(i=>i!==0)];A();paused=false;order=list;idx=0;round=[];streak=0;roundXp=0;xpStart=S.xp;review=!!rev;sndI();$('play').hidden=false;document.body.style.overflow='hidden';next()}
 function seg(){$('seg').innerHTML=order.map((_,i)=>`<i class="${i<round.length?(round[i]?'ok':'no'):i===idx?'cur':''}"></i>`).join('')}
@@ -614,11 +716,118 @@ function finish(){run++;phase='idle';const r=round.filter(Boolean).length,n=orde
  const L=lvlOf(S.xp),up=L>lvlOf(xpStart);$('rlv').textContent='Nivå '+L+' · '+titleOf(L);$('rnx').textContent=`${toNext(S.xp)} XP til nivå ${L+1}`;
  const st=performance.now(),cnt=now=>{const u=Math.min(1,(now-st)/1000),e2=1-(1-u)**3;$('rx').textContent='+'+Math.round(roundXp*e2)+' XP';const p0=lvPct(xpStart),p1=lvPct(S.xp);$('rlb').style.width=(up?(u<.5?p0+(100-p0)*(u/.5):p1*((u-.5)/.5)):p0+(p1-p0)*e2)+'%';if(u<1)requestAnimationFrame(cnt);else if(up){const v=$('lvup');v.hidden=false;$('rlv').textContent='';SFX.ok();buzz([30,60,30])}};setTimeout(()=>requestAnimationFrame(cnt),350);
  if($('rr'))$('rr').onclick=()=>startRound(S.missed.filter(id=>M.some(m=>m.id===id)).map(id=>M.findIndex(m=>m.id===id)),true);$('rh').onclick=()=>show('home')}
-document.addEventListener('keydown',e=>{if(phase==='decide'&&$('modal').hidden&&/^[1-4]$/.test(e.key)&&cur.o[e.key-1])answer(+e.key-1);if(e.key==='Escape'&&!$('modal').hidden){if(!$('play').hidden)resumePlay();else closeSet()}});
+document.addEventListener('keydown',e=>{if(phase==='decide'&&$('modal').hidden&&/^[1-4]$/.test(e.key)&&cur.o[e.key-1])(CH?chAnswer:answer)(+e.key-1);if(e.key==='Escape'&&!$('modal').hidden){if(CH)$('modal').hidden=true;else if(!$('play').hidden)resumePlay();else closeSet()}});
+
+// ---------------------------------------------------------------- 4-minutters challenge og lagets toppliste
+// Poeng: riktig 100 + fartsbonus opptil 50, «greit» 30, feil eller for sent 0. Rekke: ×1,5 fra 3 på rad, ×2 fra 6.
+// Topplista ligger i Knatt Sesong (POST https://knatt.app/api/kunnskap). Bare de med lagkoden ser den.
+const API='https://knatt.app/api/kunnskap',CH_MS=240000,CH_LIM=3;
+let CH=null;
+const fmtT=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const nb=n=>Number(n||0).toLocaleString('nb-NO');
+const multOf=r=>r>=6?2:r>=3?1.5:1;
+const NAVN_RE=/^[A-Za-zÆØÅæøåÄÖÜäöüÉéÈè0-9][A-Za-zÆØÅæøåÄÖÜäöüÉéÈè0-9 ._-]{0,12}[A-Za-zÆØÅæøåÄÖÜäöüÉéÈè0-9]$/;
+function token(){if(S.kk)return S.kk;const b=new Uint8Array(32);crypto.getRandomValues(b);S.kk='kk_'+btoa(String.fromCharCode(...b)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');save();return S.kk}
+async function api(body){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+ try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token()},body:JSON.stringify(body),signal:c.signal});
+  const j=await r.json().catch(()=>null);if(!j)return{ok:false,feil:'serverfeil',melding:'Noe gikk galt hos oss. Prøv igjen senere.'};
+  if(!j.ok&&j.feil==='ukjent_spiller'){S.kn=null;save()}return j}
+ catch(e){return{ok:false,feil:'nett',melding:'Fikk ikke kontakt med topplista. Sjekk nettet og prøv igjen.'}}finally{clearTimeout(t)}}
+async function flush(){if(!S.kn||!(S.koe||[]).length||!navigator.onLine)return;const k=[...S.koe];for(const r of k){const s=await api({handling:'resultat',...r});if(s.ok||s.feil!=='nett'){S.koe=(S.koe||[]).filter(x=>x.at!==r.at);save()}else break}}
+
+// Hjem: challenge-kortet
+function chHome(){const el=$('chc');if(!el)return;const open=S.lesson&&S.tut;
+ el.innerHTML=`<div class="card chcard"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="chk">4 min · mange angrep</span><h2 style="font-size:21px;margin-top:6px">Challenge</h2><p class="mut" style="margin:2px 0 0;font-size:14px">${open?'Så mange riktige valg du rekker. Fart og rekker gir ekstra poeng.':'Åpner når du har tatt leksjonen og spilt prøverunden.'}</p></div><div class="chrec"><b>${S.chBest?nb(S.chBest):'–'}</b><span>din rekord</span></div></div>
+ <div id="chtop" class="chtop"></div><button class="big lime" id="chgo" style="margin-top:12px">${open?'Start challenge':'Ta leksjonen først'}</button></div>`;
+ $('chgo').onclick=()=>{SFX.tap();needLesson(()=>{if(!S.tut){toast('Spill prøverunden først');startRound(M.map((_,i)=>i));return}chCount()})};
+ if(S.kn){$('chtop').innerHTML='<p class="mut" style="font-size:14px;margin:12px 0 0">Henter topplista …</p>';flush().then(()=>api({handling:'toppliste',periode:'uke'})).then(r=>{if(!$('chtop'))return;$('chtop').innerHTML=r.ok?miniList(r):`<p class="mut" style="font-size:14px;margin:12px 0 0">${esc(r.melding||'')}</p>`;const a=$('chall');if(a)a.onclick=()=>openBoard()})}
+ else $('chtop').innerHTML=`<button class="chjoin" id="chj"><span>🏆</span><span><b>Lagets toppliste</b><br><span class="mut">Har du fått lagkoden? Bli med.</span></span><span aria-hidden="true">→</span></button>`,$('chj').onclick=()=>openJoin()}
+function miniList(r){const rows=(r.rader||[]).slice(0,3);if(!rows.length)return '<p class="mut" style="font-size:14px;margin:12px 0 0">Ingen har spilt denne uka ennå. Bli den første!</p>';
+ const me=r.meg&&!rows.some(x=>x.meg)?`<li class="me"><span class="pl">${r.meg.plass}</span><span class="nm">${esc(r.meg.kallenavn)}</span><b>${nb(r.meg.poeng)}</b></li>`:'';
+ return `<p class="chsub">Denne uka</p><ol class="board mini">${rows.map(x=>`<li class="${x.meg?'me':''}"><span class="pl">${medal(x.plass)}</span><span class="nm">${esc(x.kallenavn)}</span><b>${nb(x.poeng)}</b></li>`).join('')}${me}</ol><button class="ghost" id="chall" style="width:100%;margin-top:4px">Se hele lista</button>`}
+const medal=p=>p===1?'🥇':p===2?'🥈':p===3?'🥉':p;
+function boardHtml(r){if(!r.ok)return `<p class="mut">${esc(r.melding||'Topplista er ikke tilgjengelig.')}</p>`;const rows=r.rader||[];if(!rows.length)return '<p class="mut">Ingen resultater ennå.</p>';
+ const me=r.meg&&!rows.some(x=>x.meg)?`<li class="gap">…</li><li class="me"><span class="pl">${r.meg.plass}</span><span class="nm">${esc(r.meg.kallenavn)}</span><b>${nb(r.meg.poeng)}</b></li>`:'';
+ return `<ol class="board">${rows.map(x=>`<li class="${x.meg?'me':''}"><span class="pl">${medal(x.plass)}</span><span class="nm">${esc(x.kallenavn)}<small>${x.riktige}/${x.forsok} riktige</small></span><b>${nb(x.poeng)}</b></li>`).join('')}${me}</ol><p class="mut" style="font-size:13px;margin:10px 0 0">${r.antall} ${r.antall===1?'spiller':'spillere'} på lista. Beste resultat per spiller teller.</p>`}
+
+// Topplista i et ark
+let boardP='uke';
+function openBoard(){if($('modal').hidden)lastF=document.activeElement;$('modal').hidden=false;$('msheet').setAttribute('aria-label','Lagets toppliste');
+ const draw2=r=>{$('msheet').innerHTML=`<h2 style="font-size:22px;margin-bottom:10px">Lagets toppliste</h2><div class="segc" role="tablist"><button role="tab" aria-selected="${boardP==='uke'}" data-p="uke">Denne uka</button><button role="tab" aria-selected="${boardP==='alle'}" data-p="alle">Hele sesongen</button></div><div class="bwrap">${r?boardHtml(r):'<p class="mut">Henter …</p>'}</div><button class="big alt" id="bx" style="margin-top:14px">Lukk</button>`;
+  $('msheet').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{boardP=b.dataset.p;load()});$('bx').onclick=closeSet;$('bx').focus({preventScroll:true})};
+ const load=()=>{draw2(null);api({handling:'toppliste',periode:boardP}).then(r=>{if(!$('modal').hidden&&$('bx'))draw2(r)})};load()}
+
+// Bli med / endre kallenavn
+function openJoin(after){if($('modal').hidden)lastF=document.activeElement;$('modal').hidden=false;$('msheet').setAttribute('aria-label','Bli med på topplista');const med=!!S.kn;
+ $('msheet').innerHTML=`<h2 style="font-size:22px;margin-bottom:6px">${med?'Endre kallenavn':'Bli med på lagets toppliste'}</h2><p class="mut" style="margin:0 0 14px;font-size:15px">${med?'Det nye navnet vises på lista med en gang.':'Lagkoden får du av treneren. Bare de som har koden, ser lista.'}</p>
+ <form id="jf" novalidate>${med?'':`<label class="fl">Lagkode<input id="jk" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="8" value="${esc(S.lagKode||'')}" placeholder="F.eks. K7RT4M"></label>`}
+ <label class="fl">Kallenavn<input id="jn2" autocomplete="nickname" maxlength="14" value="${esc(S.kn||'')}" placeholder="F.eks. Lynet7"><span class="mut" style="font-size:13px">2–14 tegn. Trenger ikke være det ekte navnet ditt.</span></label>
+ <p class="jerr" id="je" role="alert"></p><button class="big" id="jg" type="submit">${med?'Lagre':'Bli med'}</button><button class="big alt" id="jx" type="button" style="margin-top:10px">Ikke nå</button></form>
+ <p class="mut" style="font-size:12.5px;margin:14px 0 0">Vi lagrer kallenavnet og poengene dine fra challengen, ikke noe annet. Du kan forlate lista når du vil under Innstillinger.</p>`;
+ const f0=$('jk')||$('jn2');setTimeout(()=>f0.focus({preventScroll:true}),60);$('jx').onclick=()=>{closeSet();after&&after()};
+ $('jf').onsubmit=async e=>{e.preventDefault();const kode=med?'':$('jk').value.toUpperCase().replace(/[^A-Z0-9]/g,''),navn=$('jn2').value.trim().replace(/\s+/g,' ');
+  if(!med&&kode.length<6)return $('je').textContent='Skriv inn lagkoden (6 tegn).';if(!NAVN_RE.test(navn))return $('je').textContent='Kallenavnet må være 2–14 tegn: bokstaver, tall, mellomrom, punktum, _ eller -.';
+  $('jg').disabled=true;$('jg').textContent='Sjekker …';$('je').textContent='';const r=await api({handling:'bli-med',kode,kallenavn:navn});$('jg').disabled=false;$('jg').textContent=med?'Lagre':'Bli med';
+  if(!r.ok)return $('je').textContent=r.melding||'Det gikk ikke.';S.kn=r.kallenavn||navn;S.lagKode=null;save();SFX.ok();buzz(20);toast(med?'Kallenavnet er endret':'Du er med på topplista!');await flush();closeSet();after&&after()}}
+
+// Nedtelling og spillet
+function chCount(){A();paused=false;CH={score:0,n:0,ok:0,rk:0,best:0,miss:[],bag:[],last:null,end:0,times:[]};review=false;
+ $('play').hidden=false;$('play').classList.add('chm');document.body.style.overflow='hidden';sndI();$('pcat').textContent='Challenge';$('ptit').textContent='Gjør deg klar';
+ $('seg').innerHTML=`<div class="hud"><span class="htime" id="cht">4:00</span><span class="hbar"><i id="chb"></i></span><span class="hsc" id="chs">0</span></div>`;
+ setup(ALL[0]);svg.querySelectorAll('g[id^="e-"],#ball').forEach(g=>g.style.opacity=.25);$('sheet').className='sheet';$('sheet').innerHTML=`<p class="ppr" style="text-align:center">Les forsvaret og velg raskt. Fart og rekker gir ekstra poeng.</p>`;
+ const cd=document.createElement('div');cd.className='cdown';$('cbox').appendChild(cd);let i=3;const step=()=>{if(!CH){cd.remove();return}cd.textContent=i||'Kjør!';cd.classList.remove('go');void cd.offsetWidth;cd.classList.add('go');if(i){SFX.tick();i--;setTimeout(step,700)}else{SFX.whistle();setTimeout(()=>{cd.remove();if(CH){CH.end=performance.now()+CH_MS;chClock();chNext()}},450)}};step()}
+function chClock(){const my=CH;const tk=()=>{if(CH!==my||!CH)return;const left=CH.end-performance.now();$('cht').textContent=fmtT(left);$('chb').style.width=Math.max(0,left/CH_MS*100)+'%';$('cht').classList.toggle('hot',left<30000);
+  if(left<=0){chFinish();return}requestAnimationFrame(tk)};requestAnimationFrame(tk)}
+function pickNext(){if(!CH.bag.length){CH.bag=ALL.map((_,i)=>i);for(let i=CH.bag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[CH.bag[i],CH.bag[j]]=[CH.bag[j],CH.bag[i]]}if(CH.bag[CH.bag.length-1]===CH.last&&CH.bag.length>1)CH.bag.unshift(CH.bag.pop())}
+ const i=CH.bag.pop();CH.last=i;let m=ALL[i];if(Math.random()<.5)m=mir(m);const o=[...m.o];for(let k=o.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[o[k],o[j]]=[o[j],o[k]]}return {...m,o}}
+function chNext(){if(!CH)return;if(performance.now()>=CH.end)return chFinish();const m=pickNext();chosen=null;phase='intro';speed=1.7;ramp=true;pauseAt=null;holdMs=0;setup(m);$('goal').classList.remove('hit');$('keyr').style.display='none';
+ $('pcat').textContent=m.cat+(CH.rk>=3?` · ${CH.rk} på rad`:'');$('ptit').textContent=m.t;$('frz').hidden=true;
+ const sh=$('sheet');sh.className='sheet';sh.innerHTML=`<p class="ppr">${esc(m.p)}</p><div class="timer"><i id="tbar"></i></div><div class="opts${m.o.length===4?'':' o3'}" id="opts">${m.o.map((o,k)=>`<button class="opt" data-k="${k}" disabled>${esc(o[0])}</button>`).join('')}</div>`;
+ $('opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)chAnswer(+b.dataset.k)};
+ play(0,m.tf,()=>{if(CH)chDecide()})}
+function chDecide(){phase='decide';$('frz').hidden=false;const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');SFX.whistle();buzz(20);
+ $('opts').classList.add('live');document.querySelectorAll('.opt').forEach(b=>b.disabled=false);$('sr').textContent=`Frys. ${cur.cue} Velg: ${cur.o.map(o=>o[0]).join(', ')}.`;tStart=performance.now();const my=run;let lastS=-1;
+ const tick=now=>{if(my!==run||phase!=='decide'||!CH)return;const el=(now-tStart)/1000,f2=1-el/CH_LIM;$('tbar').style.width=Math.max(0,f2*100)+'%';$('tbar').classList.toggle('hot',f2<.35);const s=Math.ceil(CH_LIM-el);if(s!==lastS){lastS=s;if(s<=1&&s>0)SFX.tick()}
+  if(f2<=0)return chAnswer(-1);requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+function chAnswer(k){if(phase!=='decide'||!CH)return;phase='out';$('frz').hidden=true;$('opts').classList.remove('live');const el=(performance.now()-tStart)/1000,m=cur;
+ document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const o=m.o[+b.dataset.k];if(+b.dataset.k===k)b.classList.add('pick');if(o[1]===2)b.classList.add('right')});$('opts').classList.add('done');
+ const o=k>=0?m.o[k]:null,g=o?o[1]:-1;CH.n++;let pts=0,lab,cls;
+ if(g===2){CH.ok++;CH.rk++;CH.best=Math.max(CH.best,CH.rk);CH.times.push(el);const mu=multOf(CH.rk);pts=Math.round((100+Math.round(50*Math.max(0,1-el/CH_LIM)))*mu);lab='+'+pts+(mu>1?` <small>×${String(mu).replace('.',',')}</small>`:'');cls='ok';SFX.ok();buzz(15)}
+ else{CH.rk=0;if(g===1){pts=30;lab='+30 <small>greit</small>';cls='mid';SFX.mid()}else{lab=o?'Bom':'For sent!';cls='bad';SFX.bad();buzz([30,30,30])}
+  if(!CH.miss.some(x=>x.id===m.id))CH.miss.push({id:m.id,t:m.t,hint:m.hint,best:m.o.find(x=>x[1]===2)[0]})}
+ CH.score+=pts;$('chs').textContent=nb(CH.score);$('chs').classList.remove('bump');void $('chs').offsetWidth;$('chs').classList.add('bump');
+ const v=document.createElement('div');v.className='verd '+cls;v.innerHTML=lab;$('cbox').appendChild(v);setTimeout(()=>v.remove(),900);if(g===2&&CH.rk>=3)punch();
+ if(o){applyOutcome(o);ramp=false;speed=2.4;play(m.tf,m.tf+Math.min(outEnd(o),1.8),()=>setTimeout(chNext,g===2?200:550))}else setTimeout(chNext,650)}
+function chQuit(){CH=null;run++;phase='idle';$('modal').hidden=true;$('play').hidden=true;$('play').classList.remove('chm');document.body.style.overflow='';show('home')}
+function chFinish(){if(!CH)return;const c=CH;CH=null;run++;phase='idle';$('modal').hidden=true;$('play').hidden=true;$('play').classList.remove('chm');document.body.style.overflow='';
+ const b0=S._badges||[];const prev=S.chBest||0,rec=c.score>prev&&c.score>0;S.chBest=Math.max(prev,c.score);S.chN=(S.chN||0)+1;const xp=c.ok*10;S.xp+=xp;if(c.n){S.days=S.days||{};S.days[today()]=(S.days[today()]||0)+1}const bnow=BADGES.filter(b=>b[2](S)).map(b=>b[0]),fresh=bnow.filter(b=>!b0.includes(b));S._badges=bnow;save();
+ const res={poeng:c.score,riktige:c.ok,forsok:Math.max(1,c.n),beste_rekke:c.best,at:Date.now()};const send=c.n>0;
+ show('res');const avg=c.times.length?(c.times.reduce((a,b)=>a+b,0)/c.times.length).toFixed(1).replace('.',','):'–';
+ $('res').innerHTML=`<div class="chres"><span class="chk">Tiden er ute</span><b class="bigsc" id="bsc">0</b><p class="mut" style="margin:0">poeng</p>${rec?'<div class="lvup" style="margin:14px auto 0;max-width:260px"><small>Ny personlig rekord</small><b>Rått!</b></div>':`<p class="mut" style="margin:10px 0 0;font-size:15px">Rekorden din: ${nb(S.chBest)}</p>`}</div>
+ <div class="rgrid"><div class="stat"><b>${c.ok}/${c.n}</b><span>riktige</span></div><div class="stat"><b>${c.best}</b><span>beste rekke</span></div><div class="stat"><b>${avg} s</b><span>snitt på riktige</span></div></div>
+ <div class="card" style="text-align:left"><div class="row" style="justify-content:space-between"><h2 style="font-size:19px">Lagets toppliste</h2><span class="mut" style="font-size:13px">denne uka</span></div><div id="rboard" style="margin-top:8px">${S.kn?'<p class="mut">Sender resultatet …</p>':''}</div></div>
+ ${fresh.length?`<p class="sech" style="text-align:left">Nye merker</p>`+fresh.map((f,i)=>{const b=BADGES.find(x=>x[0]===f);return `<div class="card nb" style="animation-delay:${.3+i*.2}s">${b[3]}<div><b style="font:600 17px 'Space Grotesk'">${b[0]}</b><br><span class="mut" style="font-size:14px">${b[1]}</span></div></div>`}).join(''):''}
+ ${c.miss.length?`<p class="sech" style="text-align:left">Lær av bommene</p>`+c.miss.slice(0,5).map(x=>`<div class="card lmiss"><b>${esc(x.t)}</b><p>${esc(x.hint)}</p><span>Beste valg: <b>${esc(x.best)}</b></span></div>`).join(''):''}
+ <div style="display:grid;gap:12px;margin-top:20px"><button class="big lime" id="chag">Spill igjen</button><button class="big alt" id="rh">Til hjem</button></div>
+ <p class="mut" style="font-size:13px;text-align:center;margin:12px 0 0">+${xp} XP til nivået ditt</p>`;
+ const st=performance.now(),cnt=now=>{const u=Math.min(1,(now-st)/900);if(!$('bsc'))return;$('bsc').textContent=nb(Math.round(c.score*(1-(1-u)**3)));if(u<1)requestAnimationFrame(cnt);else if(rec){SFX.ok();buzz([30,60,30])}};requestAnimationFrame(cnt);
+ $('chag').onclick=()=>{SFX.tap();chCount()};$('rh').onclick=()=>show('home');
+ const rb=()=>$('rboard');
+ const joinCard=()=>{rb().innerHTML=`<p class="mut" style="margin:0 0 10px;font-size:15px">Har du fått lagkoden? Bli med, så kommer resultatet ditt på lista.</p><button class="big" id="rjoin">Bli med på topplista</button>`;$('rjoin').onclick=()=>openJoin(()=>{if(S.kn)submit()})};
+ const submit=async()=>{rb().innerHTML='<p class="mut">Sender resultatet …</p>';const r=await api({handling:'resultat',...res,at:undefined});if(!rb())return;
+  if(r.ok){rb().innerHTML=(r.meg?`<p style="margin:0 0 8px;font:600 16px 'Space Grotesk'">Du er nr. ${r.meg.plass} denne uka${r.meg.poeng>c.score?` (beste: ${nb(r.meg.poeng)})`:''}</p>`:'')+boardHtml(r)}
+  else if(r.feil==='nett'){S.koe=[...(S.koe||[]),res].slice(-10);save();rb().innerHTML='<p class="mut">Ingen nett nå. Resultatet sendes neste gang du åpner appen med nett.</p>'}
+  else if(r.feil==='ukjent_spiller')joinCard();else rb().innerHTML=`<p class="mut">${esc(r.melding||'')}</p>`};
+ if(!send)rb().innerHTML='<p class="mut">Ingen svar denne gangen, så ingenting å sende.</p>';else if(S.kn)submit();else joinCard()}
+
+function openLeave(){$('modal').hidden=false;$('msheet').setAttribute('aria-label','Forlat topplista');$('msheet').innerHTML=`<h2 style="font-size:22px">Forlate topplista?</h2><p class="mut" style="margin:6px 0 16px">Kallenavnet ditt og alle poengene dine fra challengen slettes fra lagets liste. Fremgangen i appen beholder du.</p><p class="jerr" id="le" role="alert"></p><div style="display:grid;gap:10px"><button class="big danger2" id="ly">Forlat og slett</button><button class="big alt" id="ln2">Avbryt</button></div>`;
+ $('ln2').onclick=()=>openSet();$('ln2').focus({preventScroll:true});$('ly').onclick=async()=>{$('ly').disabled=true;const r=await api({handling:'slett-meg'});$('ly').disabled=false;if(!r.ok&&r.feil==='nett')return $('le').textContent=r.melding;S.kn=null;S.kk=null;S.koe=[];save();closeSet();toast('Du er fjernet fra topplista')}}
 
 S._badges=S._badges||BADGES.filter(b=>b[2](S)).map(b=>b[0]);
 if(S.num)show('home');else{setJ();show('onb')}
 {const q=new URLSearchParams(location.search).get('tema'),tq=q&&TEMA.find(x=>x.id===q);if(tq&&!tq.on&&S.num){setTimeout(()=>{const n=$('t-'+tq.id);if(n){n.scrollIntoView({block:'center'});toast(tq.t+' kommer snart')}},300)}}
+{const u=new URL(location.href),lk=(u.searchParams.get('lag')||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(lk){u.searchParams.delete('lag');history.replaceState(null,'',u.pathname+u.search+u.hash);if(!S.kn&&lk.length>=6){S.lagKode=lk;save();if(S.num)setTimeout(()=>toast('Lagkoden er lagt inn. Bli med under Challenge.'),400)}}}
+flush();
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
 </script>

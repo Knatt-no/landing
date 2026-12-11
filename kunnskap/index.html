@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Knatt-kunnskap</title>
+<meta name="description" content="Håndball-læring på mobilen. Ett minutt teori, så fryser banen og du velger. Gratis, uten innlogging.">
+<link rel="canonical" href="https://knatt.no/kunnskap/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nb_NO">
+<meta property="og:site_name" content="Knatt">
+<meta property="og:title" content="Knatt-kunnskap: les forsvaret som en proff">
+<meta property="og:description" content="Ett minutt teori, så fryser banen og du velger. Gratis, uten innlogging.">
+<meta property="og:url" content="https://knatt.no/kunnskap/">
+<meta property="og:image" content="https://knatt.no/kunnskap/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Et lite håndballspill for mobil der animerte kampsituasjoner fryser i beslutningsøyeblikket og du velger på tid: skudd, gjennombrudd eller pasning. Valget spilles ut på banen med forklaring, hint og sakte reprise, og du samler XP, dagsrekker og merker. Bygd på Valgskolen fra Norges Håndballforbund, installerbar som app på hjemskjermen.">
+<meta name="theme-color" content="#15181E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Knatt-kunnskap">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* VOICE: kort, varm og direkte, som en god trener; aldri barnslig, aldri belærende.
+   IDEA: et taktikkbrett i lomma som spiller kampen og fryser i øyeblikket der du må velge.
+   PICTURE: banen sett ovenfra i natt-blått; blå drakter, grått forsvar, glød ball, lime keeper og hint.
+   COLOUR and TYPE: kveldshall-modus i begge temaer: natt, kort, bein-tekst; glød, lime, drøm som aksenter. Space Grotesk + Inter.
+   LAYOUT: mobil-først appskall (maks 480 px), faner nederst; spillet i fullskjerm med bane øverst og valgark nederst. */
+:root{color-scheme:dark;
+--glod:#FF4D38;--glod-l:#FFE3DD;--glod-d:#C63520;--glod-dd:#B8301D;--lime:#C8F03A;--lime-l:#EEFAC8;--lime-d:#5A7300;--drom:#7C5CE0;--drom-l:#E0D2FF;--drom-d:#3B1F8C;
+--blekk:#0E1116;--bein:#F0EFEC;--natt:#15181E;--natt-e:#252932;--card:#1F232C;--card2:#272c37;--mut:#a9a8a4;--bla:#2F6FE4;--bane:#8ED8E8;--malsone:#F2A048;--utenfor:#4FA9BF;--fsp:#262a33;
+--sat:env(safe-area-inset-top);--sab:env(safe-area-inset-bottom)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{overscroll-behavior:none;margin:0;background:var(--natt);color:var(--bein);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--drom-l);outline-offset:2px}
+.app{max-width:480px;margin:0 auto;min-height:100dvh;padding:calc(var(--sat) + 14px) 16px calc(var(--sab) + 96px)}
+.scr[hidden]{display:none}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:0;line-height:1.08}
+.mut{color:var(--mut)}
+.row{display:flex;align-items:center;gap:12px}
+.mono{width:38px;height:38px;flex:none}
+.ibtn{width:44px;height:44px;border-radius:14px;border:0;background:var(--card);display:grid;place-items:center;flex:none}
+.ibtn svg{width:22px;height:22px}
+.card{background:var(--card);border-radius:20px;padding:16px}
+.big{min-height:56px;width:100%;border:0;border-radius:16px;background:var(--glod);color:var(--blekk);font:700 18px 'Space Grotesk';letter-spacing:-.01em;box-shadow:0 4px 0 var(--glod-dd);transition:transform .08s,box-shadow .08s}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 var(--glod-dd)}
+.big.alt{background:var(--card2);color:var(--bein);box-shadow:0 4px 0 #0b0d11}
+.ghost{min-height:48px;border:0;background:transparent;color:var(--bein);font:600 16px 'Space Grotesk';padding:0 14px;border-radius:14px}
+/* Hjem */
+.hello{justify-content:space-between;margin-bottom:18px}
+.hello h1{font-size:24px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.stat{background:var(--card);border-radius:18px;padding:12px 14px}
+.stat b{display:block;font:700 22px 'Space Grotesk';font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mut)}
+.stat .ic{width:26px;height:26px;float:right}
+.lvbar{height:6px;border-radius:9px;background:#ffffff14;margin-top:8px;overflow:hidden}.lvbar i{display:block;height:100%;background:var(--lime);border-radius:9px;transition:width .6s}
+.goal{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.goal svg{width:72px;height:72px;flex:none}
+.goal h2{font-size:21px}.goal p{margin:2px 0 0;font-size:14px}
+.sech{font:600 14px 'Space Grotesk';color:var(--mut);margin:26px 2px 10px}
+.path{display:grid;gap:10px}
+.node{display:flex;gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px;border:0;width:100%;text-align:left;min-height:64px;color:var(--bein)}
+.dot{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;background:var(--card2);font:700 15px 'Space Grotesk';color:var(--mut)}
+.dot svg{width:18px;height:18px}
+.node.done .dot{background:var(--lime);color:var(--blekk)}
+.node.miss .dot{background:var(--drom);color:#fff}
+.node b{display:block;font:600 16px/1.2 'Space Grotesk'}.node span{font-size:13px;color:var(--mut)}
+.node .sc{margin-left:auto;font:700 14px 'Space Grotesk';color:var(--lime);font-variant-numeric:tabular-nums;white-space:nowrap}
+.node.lock{opacity:.5}
+.inst{display:flex;gap:12px;align-items:flex-start;margin-top:22px;border:1px dashed #ffffff26;background:transparent}
+.inst p{margin:2px 0 0;font-size:14px}
+/* Teori */
+.tc{margin-bottom:10px}.tc h3{font-size:18px;margin-bottom:4px}.tc p{margin:0;font-size:15px;color:#d6d5d2}
+.week{display:flex;gap:4px;margin-top:8px}.week .wd{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}.week .wd i{flex:none;width:100%}.week em{font:600 11px 'Inter';font-style:normal;color:var(--mut)}.week .tdy em{color:var(--bein)}.week i{flex:1;height:6px;border-radius:9px;background:#ffffff14}.week i.on{background:var(--glod)}.week i.td{outline:1.5px solid #ffffff55;outline-offset:1px}
+.numpick:focus-within .jersey{outline:3px solid var(--lime);outline-offset:4px;border-radius:22px}.numin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);opacity:0;height:120px;caret-color:transparent;width:120px;margin:8px auto 0;display:block;text-align:center;font:700 22px 'Space Grotesk';background:var(--card2);color:var(--bein);border:2px solid #ffffff1f;border-radius:14px;min-height:48px}
+.callout{font:700 8px 'Space Grotesk'}
+.tc .q{font-size:14px;color:var(--mut);margin-top:8px;font-style:italic}
+.lnk{display:flex;align-items:center;justify-content:space-between;color:var(--bein);text-decoration:none;min-height:56px}
+/* Merker */
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bd{background:var(--card);border-radius:18px;padding:14px;text-align:center}
+.bd svg{width:56px;height:56px;margin:0 auto 6px;display:block}
+.bd b{display:block;font:600 15px/1.2 'Space Grotesk'}.bd span{font-size:13px;color:var(--mut);display:block;margin-top:2px}
+.bd:not(.on) svg{filter:grayscale(1);opacity:.35}
+/* Faner */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#15181Ef2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--natt-e);padding-bottom:var(--sab)}
+.tabs[hidden]{display:none}
+.tabs div{max-width:480px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
+.tabs button{border:0;background:none;min-height:60px;display:grid;justify-items:center;align-content:center;gap:2px;font:600 12px 'Space Grotesk';color:var(--mut)}
+.tabs svg{width:24px;height:24px}
+.tabs button[aria-current=page]{color:var(--glod)}
+/* Onboarding */
+#onb{min-height:calc(100dvh - var(--sat) - var(--sab) - 112px);flex-direction:column;justify-content:space-between;padding-bottom:20px}
+#onb:not([hidden]){display:flex}
+#onb h1{font-size:34px;margin:22px 0 8px}
+.numpick{position:relative;display:flex;align-items:center;justify-content:center;gap:18px;margin:22px 0 8px}
+.numpick .jersey{width:132px;height:132px}
+.numpick button{width:56px;height:56px;border-radius:50%;border:0;background:var(--card2);font:700 26px 'Space Grotesk'}
+
+/* Leksjon */
+#lesson{position:fixed;inset:0;margin:0 auto;max-width:520px;z-index:31;background:var(--natt);display:flex;flex-direction:column;padding-top:var(--sat);overscroll-behavior:none}
+#lesson[hidden]{display:none}
+.lwrap{flex:1;overflow:hidden;position:relative}
+.ltrack{display:flex;height:100%;transition:transform .38s cubic-bezier(.3,.9,.3,1)}
+.lcard{flex:0 0 100%;height:100%;overflow-y:auto;padding:6px 20px 12px;display:flex;flex-direction:column}
+.lcard .kick{font:600 13px 'Space Grotesk';color:var(--lime);letter-spacing:.02em}
+.lcard h2{font-size:28px;line-height:1.08;margin:6px 0 10px}
+.lcard p{font-size:17px;line-height:1.45;color:#d6d5d2;margin:0 0 10px}
+.lcard .take{margin-top:auto;background:var(--card);border-radius:16px;padding:12px 14px;font:600 16px/1.35 'Space Grotesk'}
+.lcard .take b{color:var(--lime)}
+.dia{width:100%;border-radius:16px;background:radial-gradient(120% 60% at 50% 0%,#ffffff55,transparent 70%),var(--bane);margin:4px 0 14px;display:block}
+
+.dia circle.a{fill:var(--bla);stroke:#fff;stroke-width:1.6}.dia circle.d{fill:var(--fsp);stroke:#e9e7e2;stroke-width:1}.dia circle{filter:drop-shadow(0 1.2px 1px rgba(0,0,0,.5))}
+.dia text{fill:#fff;font:700 7px 'Space Grotesk';text-anchor:middle;dominant-baseline:central}
+.dia .du{fill:var(--glod);font-size:6.6px}
+.dia .arr{fill:none;stroke:var(--lime);stroke-width:2;filter:drop-shadow(0 0 1px var(--blekk));stroke-dasharray:4 3;stroke-linecap:round}
+.dia .key{fill:none;stroke:var(--lime);stroke-width:2;stroke-dasharray:3 2;filter:drop-shadow(0 0 1px var(--blekk))}
+.hero{width:100%;aspect-ratio:3/4;max-height:46dvh;object-fit:cover;object-position:50% 8%;border-radius:20px;margin:4px 0 16px;background:var(--card)}
+.loop{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
+.loop div{background:var(--card);border-radius:16px;padding:14px 12px;font:700 18px 'Space Grotesk';animation:lp 4s infinite}
+.loop div span{display:block;font:500 14px 'Inter';color:inherit;opacity:.72;margin-top:2px}
+.loop div:nth-child(2){animation-delay:1s}.loop div:nth-child(3){animation-delay:2s}.loop div:nth-child(4){animation-delay:3s}
+@keyframes lp{0%,20%{background:var(--lime);color:var(--blekk)}25%,100%{background:var(--card);color:var(--bein)}}
+.loop div{--x:0}
+.lfoot{padding:10px 16px calc(var(--sab) + 14px);display:flex;gap:10px}
+.lfoot .ghost{flex:0 0 auto}
+.qz{display:grid;gap:10px;margin-top:6px}
+.qz button{min-height:56px;border-radius:16px;border:2px solid #ffffff1f;background:var(--card2);color:var(--bein);font:600 17px 'Space Grotesk';text-align:left;padding:10px 14px}
+.qz button.ok{background:var(--lime);color:var(--blekk);border-color:var(--lime)}
+.qz button.no{background:var(--drom);color:#fff;border-color:var(--drom)}
+.qfb{min-height:48px;margin-top:12px;font-size:16px;line-height:1.4}
+.lnode .dot{background:var(--lime);color:var(--blekk)}
+@media (prefers-reduced-motion: reduce){.ltrack{transition:none}.loop div{animation:none}}
+/* Spill */
+#play{overscroll-behavior:none;touch-action:manipulation;position:fixed;top:0;bottom:0;left:0;right:0;margin:0 auto;max-width:520px;z-index:30;background:var(--natt);display:flex;flex-direction:column;padding-top:var(--sat)}
+#play[hidden]{display:none}
+.ptop{display:flex;align-items:center;gap:12px;padding:8px 14px}
+.seg{flex:1;display:flex;gap:5px}.seg i{flex:1;height:8px;border-radius:9px;background:#ffffff1a;transition:background .3s}
+.seg i.ok{background:var(--lime)}.seg i.no{background:var(--drom)}.seg i.cur{background:var(--bein)}
+.phead{padding:2px 18px 0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.phead small{font:600 13px 'Space Grotesk';color:var(--mut)}.phead{display:block!important}.phead small{display:block;margin-bottom:2px}.phead h2{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ppr{margin:0 0 12px;font-size:15px;line-height:1.4;color:#d6d5d2}
+.cbox{position:relative;flex:1;min-height:150px;margin:6px 12px 10px;display:flex;background:radial-gradient(120% 60% at 50% 0%,#ffffff55,transparent 70%),var(--bane);border-radius:12px;overflow:hidden}
+.cbox svg{width:100%;height:100%;display:block}
+.cbox.shake{animation:shake .35s}
+@keyframes shake{20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:fl .35s ease-out}
+@keyframes fl{0%{opacity:.3}100%{opacity:0}}
+.frz{position:absolute;top:8px;left:10px;background:var(--glod);color:var(--blekk);font:700 14px 'Space Grotesk';padding:5px 14px;border-radius:99px;white-space:nowrap;animation:popin .3s cubic-bezier(.3,1.6,.5,1)}
+.frz[hidden]{display:none}
+@keyframes popin{from{transform:scale(.5);opacity:0}}
+.xpf{position:absolute;left:50%;top:38%;font:700 30px 'Space Grotesk';color:var(--lime);background:var(--blekk);box-shadow:0 6px 20px #0008;padding:6px 16px;border-radius:99px;white-space:nowrap;transform:translate(-50%,0);pointer-events:none;animation:xpf 1.3s ease-out forwards}
+@keyframes xpf{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}20%{opacity:1;transform:translate(-50%,0) scale(1.1)}100%{opacity:0;transform:translate(-50%,-40px) scale(1)}}
+canvas.conf{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.zone{fill:var(--malsone)}.net{fill:#ffffff22}.ln{fill:none;stroke:#fff;stroke-width:1.3;filter:drop-shadow(0 0 .5px #2a7f96)}.ln.d{stroke-width:1.2;stroke-dasharray:4 3.2}.a circle.b,.d circle.b,.k circle.b{filter:drop-shadow(0 1.4px 1.2px rgba(0,0,0,.55))}.ball{filter:drop-shadow(0 0 2px rgba(255,77,56,.8))}
+.goalr{fill:none;stroke:var(--bein);stroke-width:1.4;transition:stroke .2s}.goalr.hit{stroke:var(--lime);stroke-width:2.4}
+.a circle.b{fill:var(--bla);stroke:#fff;stroke-width:1.6}.d circle.b{fill:var(--fsp);stroke:#e9e7e2;stroke-width:1}.k circle.b{fill:var(--lime);stroke:var(--lime-d);stroke-width:1}
+.a text{fill:#fff;font:700 6.4px 'Space Grotesk',sans-serif;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#0E1116;stroke-width:1.8px;stroke-linejoin:round}.shd{fill:#0E1116;opacity:.28}.dia .num{paint-order:stroke;stroke:#0E1116;stroke-width:1.8px;stroke-linejoin:round}
+text.du{fill:var(--glod);font:700 6.6px 'Space Grotesk';text-anchor:middle}
+.ring{fill:none;stroke:var(--glod);stroke-width:1.4}
+.keyr{fill:none;stroke:var(--lime);stroke-width:2;stroke-dasharray:3 2;filter:drop-shadow(0 0 1px var(--blekk))}
+.ball{fill:#fff;stroke:var(--glod);stroke-width:1.3}
+.trail{fill:none;stroke:var(--glod);stroke-width:1.4;stroke-linecap:round;opacity:.45}
+.sheet.rise{animation:rise .32s cubic-bezier(.2,1.25,.4,1)}
+@keyframes rise{from{transform:translateY(100%)}}
+.calm{display:block;margin:-4px 0 10px;border:0;background:none;padding:0;min-height:36px;font:600 15px 'Space Grotesk';text-decoration:underline;color:inherit}
+.sheet{background:var(--card);border-radius:24px 24px 0 0;padding:14px 16px calc(var(--sab) + 16px);transition:background .25s}
+.tline{display:flex;justify-content:space-between;align-items:center;font:600 14px 'Space Grotesk';margin-bottom:8px;min-height:20px;color:var(--mut)}
+.tline b{color:var(--bein);font-variant-numeric:tabular-nums}
+.timer{height:8px;border-radius:9px;background:#ffffff14;overflow:hidden;margin-bottom:12px}
+.timer i{display:block;height:100%;width:0;background:var(--lime);border-radius:9px}
+.timer i.hot{background:var(--glod)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{min-height:64px;border-radius:16px;border:2px solid #ffffff1f;background:var(--card2);color:var(--bein);font:600 16px/1.2 'Space Grotesk';padding:8px 10px;box-shadow:0 4px 0 #0b0d11;transition:transform .08s,box-shadow .08s,opacity .2s,border-color .2s}
+.opt:last-child:nth-child(odd){grid-column:1/-1}
+.opt:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #0b0d11}
+.opt:disabled{cursor:default;box-shadow:none;color:#d6d5d2}
+.opts:not(.live):not(.done) .opt{opacity:.5}.cbox.punch{animation:punch .32s cubic-bezier(.3,1.6,.5,1)}@keyframes punch{40%{transform:scale(1.03)}}.frz.rep{background:var(--lime)}
+.lvup{margin-top:14px;padding:12px 14px;border-radius:16px;background:var(--lime);color:var(--blekk);animation:popin .45s cubic-bezier(.3,1.6,.5,1)}.lvup[hidden]{display:none}.lvup small{display:block;font:600 13px 'Space Grotesk';opacity:.75}.lvup b{font:700 22px 'Space Grotesk'}
+.opts.live .opt{border-color:var(--lime);animation:lift .25s ease-out}
+@keyframes lift{from{transform:translateY(4px)}}
+.opt.pick{background:var(--bein);color:var(--blekk);border-color:var(--bein)}
+.opts.done .opt:not(.pick){opacity:.4}
+.opt.r2{background:var(--lime);color:var(--blekk);border-color:var(--lime);opacity:1;box-shadow:0 4px 0 var(--lime-d)}
+.opt.r1{background:var(--drom);color:#fff;border-color:var(--drom);opacity:1}
+.opt.r0{background:var(--glod);color:var(--blekk);border-color:var(--glod);opacity:1}
+.sheet.ok{background:var(--lime-l);color:var(--blekk)}.sheet.mid{background:var(--drom-l);color:var(--blekk)}.sheet.bad{background:var(--glod-l);color:var(--blekk)}
+.fbh{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.fbh svg{width:30px;height:30px;flex:none}
+.fbh h3{font-size:22px}
+.sheet.ok .fbh h3{color:var(--lime-d)}.sheet.mid .fbh h3{color:var(--drom-d)}.sheet.bad .fbh h3{color:var(--glod-dd)}
+.fbt{margin:0 0 6px;font-size:16px;line-height:1.45}
+.fbk{margin:0 0 12px;font-size:15px;line-height:1.45;opacity:.82}
+.fbk b{font-weight:600}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center}
+.sheet .ghost{color:var(--blekk);border:2px solid #0e111626;min-height:56px}
+.sheet.ok .big{background:var(--lime-d);color:#fff;box-shadow:0 4px 0 #3c4d00}
+.sheet.mid .big{background:var(--drom);color:#fff;box-shadow:0 4px 0 var(--drom-d)}
+.sheet.bad .big{background:var(--glod-dd);color:#fff;box-shadow:0 4px 0 #7d2013}
+/* Resultat */
+#res{text-align:center;padding-top:20px}
+#res .medal{width:120px;height:120px;margin:-62px auto 10px;display:block;position:relative;filter:drop-shadow(0 8px 18px #0009)}.celeb{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%;border-radius:22px;display:block;animation:popin .5s cubic-bezier(.3,1.4,.5,1)}
+#res h1{font-size:34px}
+.rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.rgrid .stat{text-align:center}
+.nb{display:flex;gap:12px;align-items:center;text-align:left;margin-bottom:10px;animation:popin2 .5s cubic-bezier(.3,1.5,.5,1) both}
+.nb svg{width:44px;height:44px;flex:none}
+@keyframes popin2{from{transform:scale(.7);opacity:0}}
+/* Ark */
+.modal{position:fixed;inset:0;z-index:50;background:#0008;display:flex;align-items:flex-end;justify-content:center}
+.modal[hidden]{display:none}
+.msheet{width:100%;max-width:480px;background:var(--card);border-radius:24px 24px 0 0;padding:20px 18px calc(var(--sab) + 20px);animation:up .28s cubic-bezier(.3,.85,.25,1)}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.set{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid var(--natt-e);gap:12px}
+.sw{appearance:none;-webkit-appearance:none;width:52px;height:32px;border-radius:99px;background:#ffffff26;position:relative;flex:none;cursor:pointer;transition:background .2s;margin:0}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw:checked{background:var(--lime)}.sw:checked::after{background:var(--blekk)}.sw:checked::after{transform:translateX(20px)}
+.danger{color:var(--glod);border:0;background:none;min-height:48px;font:600 15px 'Space Grotesk';padding:0 8px}
+.toast{position:fixed;left:50%;bottom:calc(var(--sab) + 84px);transform:translateX(-50%);background:var(--bein);color:var(--blekk);padding:10px 16px;border-radius:14px;font:600 15px 'Space Grotesk';z-index:60}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(min-width:700px){.app{padding-top:40px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.ring animate{display:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="mono" viewBox="0 0 100 100"><rect width="100" height="100" rx="28" fill="#FF4D38"/><g stroke="#0E1116" stroke-width="13" stroke-linecap="round" fill="none"><path d="M27 21v58"/><path d="M54 41L28 62"/><path d="M39 54l17 25"/></g><circle cx="72" cy="78.5" r="7" fill="#0E1116"/></symbol>
+ <symbol id="flame" viewBox="0 0 24 24"><path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.4 1.2-3.9 2.4-5 .2 1.6 1 2.6 2.1 3C11 8 11 5 12 2z" fill="#FF4D38"/><path d="M12 13c.8 1.6 2.2 2.2 2.2 4a2.2 2.2 0 0 1-4.4 0c0-1.3.9-2.2 2.2-4z" fill="#FFE3DD"/></symbol>
+ <symbol id="bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="#C8F03A"/></symbol>
+ <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="3" fill="none" stroke="#a9a8a4" stroke-width="2.2"/><path d="M8 10V8a4 4 0 0 1 8 0v2" fill="none" stroke="#a9a8a4" stroke-width="2.2"/></symbol>
+ <symbol id="chk" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#5A7300"/><path d="m9 16.5 4.5 4.5L23 11.5" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="half" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#7C5CE0"/><path d="M10 16h12" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></symbol>
+ <symbol id="xx" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#B8301D"/><path d="m11 11 10 10M21 11 11 21" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></symbol>
+</svg>
+
+<main class="app">
+ <section class="scr" id="onb" hidden>
+  <div>
+   <svg class="mono" style="width:64px;height:64px"><use href="#mono"/></svg>
+   <h1>Bli en bedre valgspiller.</h1>
+   <p class="mut" style="font-size:17px;margin:0">Fem situasjoner fra kamp. Banen fryser, du velger. Tre minutter om dagen.</p>
+   <div class="card" style="margin-top:26px;text-align:center">
+    <h2 style="font-size:19px">Hvilket draktnummer har du?</h2>
+    <div class="numpick"><button id="nm" aria-label="Lavere nummer">−</button><svg class="jersey" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 10 18 16 6 34l14 9 6-8v55h48V35l6 8 14-9-12-18-12-6c-2 6-9 10-20 10S32 16 30 10z" fill="#2F6FE4" stroke="#F0EFEC" stroke-width="2.5" stroke-linejoin="round"/><text id="jn" x="50" y="66" text-anchor="middle" fill="#fff" style="font:700 32px 'Space Grotesk'">10</text></svg><button id="np" aria-label="Høyere nummer">+</button><input class="numin" id="numin" inputmode="numeric" pattern="[0-9]*" maxlength="2" aria-label="Draktnummer, 1 til 99" value="10"></div>
+    <p class="mut" style="font-size:14px;margin:8px 0 0">Trykk på drakta for å skrive, eller bruk − og +. Du blir dette nummeret på banen.</p>
+    <label class="set" style="border:0;margin-top:6px;text-align:left"><span class="lv">Lyd og vibrasjon</span><input type="checkbox" class="sw" id="onbs"></label>
+   </div>
+  </div>
+  <div><button class="big" id="go">Kom i gang</button><button class="big alt" id="onbx" hidden style="margin-top:10px">Avbryt</button><p class="mut" style="font-size:13px;text-align:center;margin:12px 0 0">Ingen innlogging. Alt lagres bare på telefonen din.</p></div>
+ </section>
+
+ <section class="scr" id="home" hidden>
+  <div class="row hello"><div class="row"><svg class="mono"><use href="#mono"/></svg><h1 id="hi">Hei, nr. 10</h1></div><button class="ibtn" id="setb" aria-label="Innstillinger"><svg viewBox="0 0 24 24" fill="none" stroke="#F0EFEC" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>
+  <div class="stats">
+   <div class="stat"><svg class="ic"><use href="#flame"/></svg><b id="sd">0</b><span id="sdl">dager på rad</span><div class="week" id="week"></div></div>
+   <div class="stat"><svg class="ic"><use href="#bolt"/></svg><b id="xpv">0</b><span id="lvl">Nivå 1</span><div class="lvbar"><i id="lvb"></i></div></div>
+  </div>
+  <div class="card">
+   <div class="goal"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30" fill="none" stroke="#ffffff1a" stroke-width="8"/><circle id="gring" cx="36" cy="36" r="30" fill="none" stroke="#C8F03A" stroke-width="8" stroke-linecap="round" stroke-dasharray="188.5" stroke-dashoffset="188.5" transform="rotate(-90 36 36)" style="transition:stroke-dashoffset .8s"/><text id="gtx" x="36" y="41" text-anchor="middle" fill="#F0EFEC" style="font:700 16px 'Space Grotesk'">0/5</text></svg>
+   <div><h2 id="gh">Dagens mål</h2><p class="mut" id="gp">Spill fem momenter i dag.</p></div></div>
+   <button class="big" id="play1">Spill runde</button>
+  </div>
+  <div id="miss"></div><div id="inst"></div>
+  <p class="sech" id="temah">Valgskolen 1 · Les forsvaret</p>
+  <div class="path" id="path"></div>
+  <p class="sech">Flere temaer kommer</p>
+  <div class="path" id="snart"></div>
+ </section>
+
+ <section class="scr" id="learn" hidden>
+  <h1 style="font-size:28px;margin:6px 0 4px">Teori</h1>
+  <p class="mut" style="margin:0 0 16px">Det viktigste fra Valgskolen, på ett minutt.</p>
+  <button class="big" id="lagain" style="margin-bottom:14px">Ta leksjonen (1 min)</button><div id="tcards"></div>
+  <a class="card lnk" href="https://www.valgskolen.no/teori" target="_blank" rel="noopener"><span><b style="font:600 16px 'Space Grotesk'">Les hele teorien</b><br><span class="mut" style="font-size:14px">Valgskolen, Norges Håndballforbund</span></span><span aria-hidden="true" style="font-size:22px">→</span></a>
+  <p class="mut" style="font-size:13px;margin-top:18px">Situasjonene i spillet er forenklede tegninger. Spillerne er bare draktnumre.</p>
+ </section>
+
+ <section class="scr" id="badges" hidden>
+  <h1 style="font-size:28px;margin:6px 0 4px">Merker</h1>
+  <p class="mut" style="margin:0 0 16px" id="bcount"></p>
+  <div class="bg" id="bgrid"></div>
+ </section>
+
+ <section class="scr" id="res" hidden></section>
+</main>
+
+<nav class="tabs" id="tabs" hidden><div>
+ <button data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Hjem</button>
+ <button data-t="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>Teori</button>
+ <button data-t="badges"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg>Merker</button>
+</div></nav>
+
+<section id="lesson" hidden aria-label="Leksjon">
+ <div class="ptop"><button class="ibtn" id="lq" aria-label="Lukk leksjonen"><svg viewBox="0 0 24 24" stroke="#F0EFEC" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="seg" id="lseg"></div><span style="width:48px"></span></div>
+ <div class="lwrap" id="lwrap"><div class="ltrack" id="ltrack"></div></div>
+ <div class="lfoot"><button class="ghost" id="lb" style="background:var(--card2)">Tilbake</button><button class="big" id="ln">Neste</button></div>
+</section>
+
+<section id="play" hidden aria-label="Spill">
+ <div class="ptop"><button class="ibtn" id="quit" aria-label="Avslutt runden"><svg viewBox="0 0 24 24" stroke="#F0EFEC" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="seg" id="seg"></div><button class="ibtn" id="snd" aria-label="Lyd"></button></div>
+ <div class="phead"><small id="pcat"></small><h2 id="ptit"></h2></div>
+ <div class="cbox" id="cbox"><svg id="court" viewBox="0 -6 240 156" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Håndballbane sett ovenfra, angrep mot mål øverst"></svg><div class="flash" id="flash"></div><div class="frz" id="frz" hidden>Frys!</div></div>
+ <div class="sheet" id="sheet" aria-live="polite"></div>
+</section>
+
+<div class="modal" id="modal" hidden><div class="msheet" id="msheet" role="dialog" aria-modal="true" aria-label="Innstillinger"></div></div>
+<div class="sr" aria-live="assertive" id="sr"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dkey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>dkey(new Date());
+const BASE={VK:[18,38,3],VB:[58,124,7],MB:[120,140,9],HB:[184,124,10],HK:[222,38,14],L:[120,80,5],D1:[34,46],D2:[66,80],D3:[102,88],D4:[138,88],D5:[174,80],D6:[206,46],K:[120,8]};
+const M=[
+{id:'m1',cat:'Grunnleggende valg',t:'2 mot 1: den som velger sist',you:'HB',tf:3.2,
+ p:'Du får ballen i fart mot rommet mellom to forsvarere. Kanten din står ute på siden.',
+ intro:{MB:[[0,120,140],[3.2,118,132]],HB:[[0,186,134],[1.2,184,124],[3.2,186,98]],D6:[[0,206,46],[1.8,206,48],[3.2,194,72]],D5:[[0,174,80],[3.2,177,84]],HK:[[0,222,38],[3.2,226,44]]},
+ ball:[[0,'MB'],[.9,'MB'],[1.4,'HB'],[3.2,'HB']],kt:1.9,call:'Hun går inn. Kanten blir fri.',cue:'Kantforsvareren går inn mot deg. Kanten står ute på siden.',key:'D6',hint:'Kantforsvareren går inn for å tette hullet. Da står kanten alene.',
+ o:[['Skyt selv',0,'Forsvareren står allerede i hullet. Skuddet går rett i blokken.',{},[[0,'HB'],[.35,'D6'],[.9,212,116]]],
+    ['Gjennombrudd',0,'Du løper inn i to forsvarere, og angrepet stopper.',{HB:[[.8,190,86]],D6:[[.8,192,78]],D5:[[.8,184,84]]},null],
+    ['Spill til kanten',2,'Forsvareren valgte først. Du ventet med ditt valg, og da står kanten alene.',{HK:[[.6,224,50],[1.1,212,58]],K:[[1.2,108,10]]},[[0,'HB'],[.5,'HK'],[.8,'HK'],[1.4,128,-3]]]]},
+{id:'m2',cat:'Én mot én',t:'Forsvareren rygger',you:'VB',tf:3,
+ p:'Du får ballen på venstre back. Forsvareren foran deg trekker seg bakover og står lavt.',
+ intro:{VB:[[0,58,134],[1.2,60,126],[3,64,112]],D2:[[0,72,98],[1.8,72,98],[3,68,80]]},
+ ball:[[0,'MB'],[.6,'MB'],[1.1,'VB'],[3,'VB']],kt:2.4,call:'Hun rygger og står lavt.',cue:'Forsvareren foran deg trekker seg bakover mot seks meter.',key:'D2',hint:'Forsvareren rygger og står lavt. Det gir deg skuddrom.',
+ o:[['Skudd fra bakken',2,'Når forsvareren rygger, får du skuddet gratis. Skyt før hun rekker å komme ut igjen.',{K:[[.5,126,10]]},[[0,'VB'],[.6,110,-3]]],
+    ['Gjennombrudd',1,'Det kan gå, men nå møter hun deg ved 6 meter sammen med naboen. Skuddet var friere.',{VB:[[.8,76,92]],D2:[[.5,72,86]],D3:[[.8,88,90]]},null],
+    ['Spill til midten',1,'Trygt, men du slapp en gratis sjanse. Forsvaret får tid til å stille seg.',{},[[0,'VB'],[.6,'MB']]]]},
+{id:'m3',cat:'Grunnleggende valg',t:'Linja i samme sektor',you:'MB',tf:3.2,
+ p:'Du satser i midten. Linjespilleren din står i samme område, bak forsvaret.',
+ intro:{MB:[[0,120,140],[1,120,132],[3.2,124,106]],D4:[[0,138,88],[2,138,90],[3.2,128,96]],L:[[0,120,80],[1.6,124,80],[3.2,136,76]],D3:[[0,102,88],[3.2,110,90]]},
+ ball:[[0,'VB'],[.7,'VB'],[1.2,'MB'],[3.2,'MB']],kt:2.4,call:'Hun går ut. Linja er bak.',cue:'Forsvareren går ut mot deg. Linjespilleren glir inn bak henne.',key:'D4',hint:'Forsvareren går ut på deg og slipper linjespilleren bak seg.',
+ o:[['Skudd',0,'Forsvareren står rett foran deg. Skuddet går i blokken.',{},[[0,'MB'],[.3,'D4'],[.8,146,132]]],
+    ['Innspill til linja',2,'Hun gikk ut på deg, så linja står fri bak henne. To mot én i samme sektor.',{L:[[.6,134,68],[1,128,62]],K:[[1.1,108,10]]},[[0,'MB'],[.45,'L'],[.7,'L'],[1.3,126,-3]]],
+    ['Spill til høyre back',1,'Trygt og greit, men overtaket var her og nå. Linja var fri.',{},[[0,'MB'],[.6,'HB']]]]},
+{id:'m4',cat:'Komplekse valg',t:'6 mot 5: hvor er overtallet?',you:'MB',tf:3,
+ p:'De har en på utvisning. Du satser i midten. Hvor er den frie spilleren?',
+ out:['D6'],start:{D1:[30,44],D2:[62,78],D3:[98,84],D4:[132,88],D5:[166,82]},
+ intro:{MB:[[0,120,140],[3,126,112]],D4:[[0,132,88],[3,128,94]],D5:[[0,166,82],[3,178,94]],D3:[[0,98,84],[3,108,82]]},
+ ball:[[0,'VB'],[.7,'VB'],[1.2,'MB'],[3,'MB']],kt:2.2,call:'Ingen på kanten.',cue:'Fem forsvarere har trukket mot midten. Høyre kant har ingen foran seg.',key:'HK',hint:'Forsvaret har bare fem, og de har trukket mot ballen. Høyre kant har ingen å møte.',
+ o:[['Skudd',0,'Forsvareren er på deg. Overtallet er ikke her.',{},[[0,'MB'],[.3,'D4'],[.8,104,130]]],
+    ['Innspill til linja',0,'Linja er dekket av to. Overtallet er på den andre siden.',{},[[0,'MB'],[.4,'D3']]],
+    ['Vende til høyre back',1,'Godt, overtallet er på høyresiden. Men kanten var enda friere. Nå trengs én pasning til.',{},[[0,'MB'],[.6,'HB']]],
+    ['Rett til høyre kant',2,'Valg over flere soner: du så hvor overtallet var og spilte dit med én gang.',{HK:[[.8,222,50],[1.2,210,58]],K:[[1.3,108,10]]},[[0,'MB'],[.7,'HK'],[.9,'HK'],[1.5,128,-3]]]]},
+{id:'m5',cat:'Tålmodighet',t:'Velg å ikke avgjøre',you:'HB',tf:3,
+ p:'Du får ballen på høyre back. Forsvaret står samlet foran deg.',
+ intro:{HB:[[0,186,134],[1.2,184,126],[3,182,108]],D5:[[0,174,80],[3,180,94]],D4:[[0,138,88],[3,152,92]]},
+ ball:[[0,'MB'],[.8,'MB'],[1.3,'HB'],[3,'HB']],kt:2.2,call:'Alle står i balanse.',cue:'Forsvarerne står samlet og møter deg sammen.',key:'D5',hint:'Forsvaret står i balanse. Ingen er ute av posisjon, så ingen av dere er fri.',
+ o:[['Skudd over blokken',0,'To forsvarere står klare. Skuddet går i blokken.',{},[[0,'HB'],[.3,'D5'],[.8,200,132]]],
+    ['Gjennombrudd',0,'Du løper inn i to forsvarere. Angrepet stopper.',{HB:[[.8,176,98]],D5:[[.6,178,98]],D4:[[.8,164,98]]},null],
+    ['Spill videre i fart',2,'Et godt valg kan også være å ikke avgjøre. Hold ballen i gang i høy fart og vent på den beste muligheten.',{MB:[[.6,122,128]],VB:[[1.4,62,116]]},[[0,'HB'],[.6,'MB'],[.85,'MB'],[1.45,'VB']]]]}
+];
+// Temaer. Et nytt tema = en ny rad her + egne momenter (tema:'id') + egen leksjon i LESJONER.
+// Åpne et tema direkte med ?tema=id, for eksempel /kunnskap/?tema=les-forsvaret
+const TEMA=[
+ {id:'les-forsvaret',t:'Valgskolen 1 · Les forsvaret',s:'Grunnleggende valg',on:true},
+ {id:'flere-soner',t:'Valgskolen 2: Flere soner',s:'7 mot 6, lange pasninger, bearbeiding'},
+ {id:'uten-ball',t:'Uten ball',s:'Plassering, retning og fart'},
+ {id:'forsvar-keeper',t:'Forsvar og keeper',s:'Les angriperen, velg sist'}];
+const TEORI=[['Målet er riktig valg','Ikke å score selv for enhver pris, men å ta valget som gjør det lettere for neste spiller.','«Målet er ikke å lage mål. Målet er å ta rett beslutning, så det blir lettere for neste spiller.» Nerea Pena'],
+['Valgloopen','Se hva som skjer, kjenn igjen situasjonen, velg, og gjør det. Hele runden tar sekunder, noen ganger tideler.',''],
+['Les hint tidlig','Armer, vektfot og blikk hos forsvareren forteller hva hun gjør. De beste ser det et sekund før de andre.',''],
+['Bestem tidlig, velg sent','Finn de 2–4 mulighetene tidlig. Ta selve valget så sent du kan. Den som avslører seg sist, vinner ofte.','«Jeg bestemmer tidlig hvilke 2–4 muligheter som er aktuelle nå. Men jeg gjør valget mellom de mulighetene så sent som mulig.» Andy Schmid'],
+['Flest valg uten ball','Du har ballen en liten del av kampen. Plassering, retning og fart før du får den er også valg.',''],
+['Lik, over eller under?','Sjekk alltid antallet: likt, overtall eller undertall. Det bestemmer hvor den frie spilleren er.',''],
+['Det kan trenes','Spilleforståelse er ingen gave. Lek med ballen, prøv nye løsninger, og studer håndball på video.','«I utviklingen av unge spillere trengs det først og fremst mer lek med ballen.» Stine Bredal Oftedal']];
+const TITLES=['Rookie','Lagspiller','Spilleser','Playmaker','Kaptein','Legende'];
+const LV=l=>(l-1)*300+75*(l-1)*(l-2),lvlOf=xp=>{let l=1;while(LV(l+1)<=xp)l++;return l},lvPct=xp=>{const l=lvlOf(xp);return (xp-LV(l))/(LV(l+1)-LV(l))*100},toNext=xp=>LV(lvlOf(xp)+1)-xp,titleOf=l=>TITLES[Math.min(TITLES.length-1,l-1)];
+const dayCount=()=>((S.dm||{})[today()]||[]).length;
+const BI=(c,p)=>`<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="${c}"/>${p}</svg>`;
+const BADGES=[
+['Sist ute','Riktig i 2 mot 1',s=>s.best.m1>=100,BI('#FF4D38','<path d="M17 36l10-16 12 16" stroke="#0E1116" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="39" cy="18" r="5" fill="#0E1116"/>')],
+['Leser hint','Riktig når forsvareren rygger',s=>s.best.m2>=100,BI('#7C5CE0','<ellipse cx="28" cy="28" rx="15" ry="9" fill="#fff"/><circle cx="28" cy="28" r="5" fill="#0E1116"/>')],
+['Linjeblikk','Fant linja i samme sektor',s=>s.best.m3>=100,BI('#2F6FE4','<path d="M14 34h28" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="28" cy="22" r="6" fill="#C8F03A"/>')],
+['Overtallsøye','Fant den frie i 6 mot 5',s=>s.best.m4>=100,BI('#C8F03A','<text x="28" y="35" text-anchor="middle" style="font:700 19px Space Grotesk" fill="#0E1116">6:5</text>')],
+['Tålmodig','Valgte å ikke avgjøre',s=>s.best.m5>=100,BI('#E0D2FF','<circle cx="28" cy="28" r="12" fill="none" stroke="#3B1F8C" stroke-width="4"/><path d="M28 21v8l5 3" stroke="#3B1F8C" stroke-width="4" fill="none" stroke-linecap="round"/>')],
+['Lynrask','Riktig på under 1,5 sekund',s=>s.fast,BI('#0E1116','<path d="M30 12 18 31h9l-2 13 13-19h-9z" fill="#C8F03A"/>')],
+['Perfekt runde','5 av 5 riktige i én runde',s=>s.perfect,BI('#FF4D38','<path d="M28 13l4.4 9 9.8 1.4-7.1 6.9 1.7 9.8L28 35.5l-8.8 4.6 1.7-9.8-7.1-6.9 9.8-1.4z" fill="#0E1116"/>')],
+['Tre på rad','Spilt tre dager på rad',s=>streakDays(s)>=3,BI('#FFE3DD','<path d="M28 12c1.5 6 8 8 8 16a8 8 0 0 1-16 0c0-4 2-6 4-8 .3 2.5 1.5 4 3.2 4.6C26.5 20 26.6 16 28 12z" fill="#FF4D38"/>')],
+['Comeback','Riktig på et moment du bommet på',s=>s.comeback,BI('#5A7300','<path d="M20 30a9 9 0 1 0 3-9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M17 17v7h7" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')]];
+
+// Lagring (samme nøkkel som versjon 1, så poeng som alt er samlet blir med)
+let S={xp:0,best:{},fast:false,perfect:false,num:null,sound:false,calm:false,days:{},dm:{},missed:[],comeback:false,tut:false};
+try{const L0=JSON.parse(localStorage.getItem('knattKunnskap.v1')||'{}');if(L0.num&&L0.tut===undefined)L0.tut=true;if(L0.tut&&L0.lesson===undefined)L0.lesson=true;Object.assign(S,L0)}catch(e){}
+const save=()=>{try{localStorage.setItem('knattKunnskap.v1',JSON.stringify(S))}catch(e){}};
+function streakDays(s){let n=0;const d=new Date(),D=s.days||{};if(!D[dkey(d)])d.setDate(d.getDate()-1);while(D[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
+
+// Lyd og vibrasjon
+let ac=null;
+function A(){if(!S.sound)return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}}
+function tone(f,d,type='sine',g=.12,w=0,f2){const a=A();if(!a)return;const t=a.currentTime+w,o=a.createOscillator(),v=a.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.01);v.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(v).connect(a.destination);o.start(t);o.stop(t+d+.02)}
+function swish(){const a=A();if(!a)return;const n=a.sampleRate*.16|0,b=a.createBuffer(1,n,a.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n);const s=a.createBufferSource(),f=a.createBiquadFilter(),v=a.createGain();f.type='bandpass';f.frequency.value=1800;v.gain.value=.12;s.buffer=b;s.connect(f).connect(v).connect(a.destination);s.start()}
+const SFX={whistle:()=>{tone(2600,.09,'square',.04);tone(2600,.22,'square',.04,.12)},ok:()=>{tone(660,.12,'triangle',.14);tone(880,.12,'triangle',.14,.09);tone(1320,.3,'triangle',.12,.18)},mid:()=>{tone(520,.14,'triangle',.12);tone(660,.22,'triangle',.1,.1)},bad:()=>tone(190,.32,'sawtooth',.06,0,120),tick:()=>tone(1200,.04,'square',.03),tap:()=>tone(900,.03,'triangle',.05)};
+const buzz=p=>{try{if(S.sound&&navigator.vibrate)navigator.vibrate(p)}catch(e){}};
+
+// Skjermer
+function show(id){['onb','home','learn','badges','res'].forEach(s=>$(s).hidden=s!==id);$('tabs').hidden=!['home','learn','badges'].includes(id);
+ document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.t===id)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ window.scrollTo(0,0);if(id==='home')home();if(id==='badges')badges();if(id==='learn')learn()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{SFX.tap();show(b.dataset.t)});
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+
+// Onboarding
+let pick=S.num||10,editing=false;const setJ=()=>{$('jn').textContent=pick;$('numin').value=pick};
+$('numin').onfocus=e=>setTimeout(()=>e.target.select(),0);$('numin').onblur=()=>setJ();$('numin').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};$('numin').oninput=e=>{const v=parseInt(e.target.value.replace(/\D/g,''),10);if(v>=1&&v<=99){pick=v;$('jn').textContent=v}};
+$('nm').onclick=()=>{pick=pick<=1?99:pick-1;setJ();SFX.tap()};$('np').onclick=()=>{pick=pick>=99?1:pick+1;setJ();SFX.tap()};
+const HV='vibrate' in navigator;document.querySelectorAll('.lv').forEach(e=>e.textContent=HV?'Lyd og vibrasjon':'Lyd');$('onbx').onclick=()=>{editing=false;$('onbx').hidden=true;$('go').textContent='Kom i gang';pick=S.num||10;show('home')};$('onbs').checked=!!S.sound;$('onbs').onchange=e=>{S.sound=e.target.checked;save();SFX.tap()};
+$('go').onclick=()=>{S.num=pick;save();A();$('go').textContent='Kom i gang';const ed=editing;editing=false;$('onbx').hidden=true;if(!ed&&!S.tut){show('home');openLesson(()=>startRound(M.map((_,i)=>i)))}else show('home')};
+
+function home(){const tm=TEMA.find(x=>x.on);$('temah').textContent=tm.t;
+ $('snart').innerHTML=TEMA.filter(x=>!x.on).map(x=>`<div class="node lock" id="t-${x.id}"><span class="dot"><svg><use href="#lock"/></svg></span><div><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div><span class="sc" style="color:var(--mut)">Kommer</span></div>`).join('');
+const n=S.num||10;$('hi').textContent='Hei, nr. '+n;
+ const sd=streakDays(S);$('sd').textContent=sd?sd:'Start i dag';$('sd').style.fontSize=sd?'':'18px';$('sdl').textContent=sd?(sd===1?'dag på rad':'dager på rad'):'Spill i dag for å starte rekka';
+ const wd=new Date(),dow=(wd.getDay()+6)%7;$('week').innerHTML=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()-dow+i);return `<span class="wd ${i===dow?'tdy':''}"><i class="${(S.days||{})[dkey(d)]?'on':''} ${i===dow?'td':''}"></i><em>${'MTOTFLS'[i]}</em></span>`}).join('');
+ const lv=lvlOf(S.xp);$('xpv').textContent=S.xp.toLocaleString('nb-NO')+' XP';$('lvl').textContent='Nivå '+lv+' · '+titleOf(lv);$('lvb').style.width=lvPct(S.xp)+'%';
+ const g=Math.min(5,dayCount());$('gring').style.strokeDashoffset=188.5*(1-g/5);$('gtx').textContent=g+'/5';
+ $('gh').textContent=g>=5?'Dagens mål er nådd':'Dagens mål';$('gp').textContent=g>=5?'Sterkt! Spill mer for XP, eller kom tilbake i morgen.':g?`${5-g} momenter igjen i dag.`:'Spill fem momenter i dag.';
+ $('play1').textContent=g?'Spill en runde til':'Spill dagens runde';
+ const ms=(S.missed||[]).filter(id=>M.some(m=>m.id===id));
+ $('miss').innerHTML=ms.length?`<button class="node" id="rev" style="margin-top:10px"><span class="dot" style="background:var(--drom);color:#fff">${ms.length}</span><div><b>Øv på det du bommet på</b><span>${ms.length===1?'Ett moment':ms.length+' momenter'} venter på et nytt forsøk</span></div><span class="sc" style="color:var(--drom-l)">→</span></button>`:'';
+ if(ms.length)$('rev').onclick=()=>startRound(ms.map(id=>M.findIndex(m=>m.id===id)),true);
+ $('path').innerHTML=`<button class="node lnode ${S.lesson?'done':''}" id="lnode"><span class="dot">${S.lesson?'✓':'▶'}</span><div><b>Leksjon: Les forsvaret</b><span>Teorien på 1 minutt</span></div><span class="sc">${S.lesson?'Se igjen':'Start her'}</span></button>`+M.map((m,i)=>{const b=S.best[m.id],st=b>=100?'done':b!=null?'miss':'';return `<button class="node ${st}" data-i="${i}"><span class="dot">${b>=100?'✓':i+1}</span><div><b>${esc(m.t)}</b><span>${esc(m.cat)}</span></div><span class="sc" ${b!=null&&b<100?'style="color:var(--drom-l)"':''}>${b>=1?b+' XP':b===0?'Prøv igjen':''}</span></button>`}).join('');
+ $('path').querySelectorAll('.node[data-i]').forEach(b=>b.onclick=()=>needLesson(()=>startRound([+b.dataset.i])));$('lnode').onclick=()=>openLesson();
+ inst()}
+let deferred=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!$('home').hidden)inst()});
+function inst(){const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+ if(sa||S.hideInst||!S.xp){$('inst').innerHTML='';return}
+ $('inst').innerHTML=`<div class="card inst"><svg class="mono" style="width:34px;height:34px"><use href="#mono"/></svg><div style="flex:1"><b style="font:600 16px 'Space Grotesk'">Legg appen på hjemskjermen</b><p class="mut">${deferred?'Ett trykk, så åpner den som en vanlig app.':ios?'Trykk Del-knappen nederst i Safari og velg «Legg til på Hjem-skjerm».':'Velg «Installer app» eller «Legg til på startskjermen» i nettlesermenyen.'}</p>${deferred?'<button class="big" id="ib" style="margin-top:10px;min-height:48px">Installer</button>':''}</div><button class="ibtn" id="ix" aria-label="Skjul" style="background:none"><svg viewBox="0 0 24 24" stroke="#a9a8a4" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>`;
+ $('ix').onclick=()=>{S.hideInst=true;save();inst()};if(deferred)$('ib').onclick=async()=>{deferred.prompt();await deferred.userChoice;deferred=null;inst()}}
+function learn(){$('lagain').onclick=()=>openLesson();$('tcards').innerHTML=TEORI.map(([h,p,q])=>`<div class="card tc"><h3>${h}</h3><p>${p}</p>${q?`<p class="q">${q}</p>`:''}</div>`).join('')}
+function badges(){const on=BADGES.filter(b=>b[2](S)).length;$('bcount').textContent=`${on} av ${BADGES.length} låst opp`;
+ $('bgrid').innerHTML=BADGES.map(([n,d,f,ic])=>`<div class="bd ${f(S)?'on':''}">${ic}<b>${n}</b><span>${d}</span></div>`).join('')}
+
+// Innstillinger
+$('setb').onclick=()=>{SFX.tap();openSet()};
+let lastF=null;function closeSet(){$('modal').hidden=true;home();lastF&&lastF.focus&&lastF.focus({preventScroll:true})}
+function openSet(conf){if($('modal').hidden)lastF=document.activeElement;$('modal').hidden=false;$('msheet').setAttribute('aria-label','Innstillinger');$('msheet').innerHTML=`<h2 style="font-size:22px;margin-bottom:6px">Innstillinger</h2>
+ <label class="set"><span>${'vibrate' in navigator?'Lyd og vibrasjon':'Lyd'}</span><input type="checkbox" class="sw" id="s1" ${S.sound?'checked':''}></label>
+ <label class="set"><span>Rolig modus<br><span class="mut" style="font-size:13px">Ingen tidsfrist og ingen fartsbonus</span></span><input type="checkbox" class="sw" id="s2" ${S.calm?'checked':''}></label>
+ <div class="set"><span>Draktnummer</span><button class="ghost" id="s3" style="background:var(--card2)">Nr. ${S.num||10}</button></div>
+ <div class="set" style="border:0">${conf?`<span style="font-size:15px">Slette all fremgang?</span><span><button class="ghost" id="s5">Avbryt</button><button class="danger" id="s6">Slett</button></span>`:'<button class="danger" id="s4">Nullstill fremgang</button>'}</div>
+ <button class="big alt" id="sx" style="margin-top:10px">Ferdig</button>`;
+ $('s1').onchange=e=>{S.sound=e.target.checked;save();SFX.tap()};$('s2').onchange=e=>{S.calm=e.target.checked;save()};
+ $('s3').onclick=()=>{$('modal').hidden=true;pick=S.num||10;setJ();editing=true;$('go').textContent='Lagre nummer';$('onbx').hidden=false;show('onb')};
+ if(conf){$('s5').onclick=()=>openSet();$('s6').onclick=()=>{S={xp:0,best:{},fast:false,perfect:false,num:S.num,sound:S.sound,calm:S.calm,days:{},dm:{},missed:[],comeback:false,tut:true,lesson:true,_badges:[]};save();$('modal').hidden=true;show('home');toast('Fremgangen er nullstilt')}}else $('s4').onclick=()=>openSet(true);
+ $('sx').onclick=closeSet;$('sx').focus({preventScroll:true})}
+$('modal').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...$('msheet').querySelectorAll('button,input')];if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
+$('modal').onclick=e=>{if(e.target===$('modal')){if(!$('play').hidden)resumePlay();else closeSet()}};
+
+// Banen
+const svg=$('court');
+const SPR={a:['spr-a.webp',19,180],d:['spr-d.webp',20,0],k:['spr-k.webp',27,0]},spr=c=>{const[h,w,r]=SPR[c];return `<ellipse class="shd" rx="${w*.36}" ry="${w*.3}" cy="1.2"/><image href="${h}" x="${-w/2}" y="${-w/2}" width="${w}" height="${w}"${r?` transform="rotate(${r})"`:''}/>`};
+const LINES=`<rect x="0" y="-6" width="240" height="6" fill="var(--utenfor)"/><path class="zone" d="M30 0A72 72 0 0 0 102 72L138 72A72 72 0 0 0 210 0Z"/><path class="ln" d="M30 0A72 72 0 0 0 102 72L138 72A72 72 0 0 0 210 0"/><path class="ln d" d="M-6 0A108 108 0 0 0 102 108L138 108A108 108 0 0 0 246 0"/><path class="ln" d="M0 0H240M114 84H126M118 48H122"/><path class="ln" d="M.6 0V150M239.4 0V150"/><rect class="net" x="102" y="-4" width="36" height="4"/><rect class="goalr" id="goal" x="102" y="-4" width="36" height="4"/>`;
+let cur=null,T=0,phase='idle',paths={},bpath=[],run=0,last=0,speed=1,tStart=0,limit=4,order=[],idx=0,round=[],streak=0,chosen=null,review=false,trail=[];
+const ease=u=>u<.5?2*u*u:1-(-2*u+2)**2/2;
+function at(p,t){if(t<=p[0][0])return[p[0][1],p[0][2]];for(let k=1;k<p.length;k++){const a=p[k-1],b=p[k];if(t<=b[0]){const d=b[0]-a[0];if(d<=0)return[b[1],b[2]];const u=ease((t-a[0])/d);return[a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u]}}const z=p[p.length-1];return[z[1],z[2]]}
+const ent=(id,t)=>at(paths[id],t);
+function res(e,t){if(typeof e[1]==='string'){const p=ent(e[1],t??e[0]);return[p[0]+(cur&&cur.mir?-7:7),p[1]-6]}return[e[1],e[2]]}
+function ballAt(t){const p=bpath;if(t>=p[p.length-1][0]){const z=p[p.length-1];return typeof z[1]==='string'?res(z,t):[z[1],z[2]]}
+ for(let k=1;k<p.length;k++){const a=p[k-1],b=p[k];if(t<=b[0]){if(typeof a[1]==='string'&&a[1]===b[1])return res(a,t);const A2=res(a),B=res(b),d=b[0]-a[0];const u=d<=0?1:(t-a[0])/d;return[A2[0]+(B[0]-A2[0])*u,A2[1]+(B[1]-A2[1])*u]}}return res(p[0])}
+function mir(m){const X=x=>240-x,sw=t=>t.replace(/høyre|venstre|Høyre|Venstre/g,w=>({høyre:'venstre',venstre:'høyre',Høyre:'Venstre',Venstre:'Høyre'})[w]);
+ const P=o=>{const r={};for(const k in o)r[k]=o[k].map(([t,x,y])=>[t,X(x),y]);return r};const B=a=>a&&a.map(e=>typeof e[1]==='string'?[...e]:[e[0],X(e[1]),e[2]]);
+ const MAP={VK:'HK',HK:'VK',VB:'HB',HB:'VB',D1:'D6',D6:'D1',D2:'D5',D5:'D2',D3:'D4',D4:'D3'},id=k=>MAP[k]||k,PI=o=>{const r={};for(const k in o)r[id(k)]=o[k];return r},BI2=a=>a&&a.map(e=>typeof e[1]==='string'?[e[0],id(e[1])]:e);
+ const st={};if(m.start)for(const k in m.start)st[id(k)]=[X(m.start[k][0]),m.start[k][1]];
+ return {...m,mir:true,you:id(m.you),key:id(m.key),out:(m.out||[]).map(id),start:m.start?st:null,p:sw(m.p),hint:sw(m.hint),call:sw(m.call),cue:sw(m.cue),t:sw(m.t),intro:PI(P(m.intro)),ball:BI2(B(m.ball)),o:m.o.map(o=>[sw(o[0]),o[1],sw(o[2]),PI(P(o[3])),BI2(B(o[4]))])}}
+function setup(m){cur=m;paths={};trail=[];const ids=Object.keys(BASE).filter(id=>!(m.out||[]).includes(id));
+ const my=S.num||10,nums={};ids.forEach(id=>{if(BASE[id].length===3)nums[id]=BASE[id][2]});const clash=ids.find(id=>id!==m.you&&nums[id]===my);if(clash)nums[clash]=nums[m.you];nums[m.you]=my;
+ const bx=id=>{const b=BASE[id];if(!m.mir)return b;const o={VK:'HK',HK:'VK',VB:'HB',HB:'VB',D1:'D6',D6:'D1',D2:'D5',D5:'D2',D3:'D4',D4:'D3'}[id]||id;return[240-BASE[o][0],BASE[o][1],BASE[id][2]]};
+ ids.forEach(id=>{const b=(m.start&&m.start[id])||bx(id);paths[id]=m.intro[id]?m.intro[id].map(x=>[...x]):[[0,b[0],b[1]]]});
+ bpath=m.ball.map(x=>[...x]);
+ svg.innerHTML=LINES+`<path class="trail" id="trail"/>`+ids.map(id=>{const att=BASE[id].length===3,k=id==='K',you=id===m.you;
+  return `<g id="e-${id}" class="${k?'k':att?'a':'d'}">${you?`<circle class="ring" r="10"><animate attributeName="r" values="9.5;12;9.5" dur="1.4s" repeatCount="indefinite"/></circle><text class="du" y="18.5">DU</text>`:''}${spr(k?'k':att?'a':'d')}${att?`<text y="1.5">${nums[id]}</text>`:''}</g>`}).join('')+`<circle id="keyr" class="keyr" r="12" style="display:none"/><circle id="ball" class="ball" r="3"/><g id="call" style="display:none"><rect height="14" rx="7" fill="#C8F03A"/><text class="callout" x="5.5" y="9.8" fill="#0E1116">${esc(m.call)}</text></g>`;
+ draw(0)}
+function draw(t){for(const id in paths){const p=ent(id,t);$('e-'+id).setAttribute('transform',`translate(${p[0].toFixed(2)} ${p[1].toFixed(2)})`)}
+ const b=ballAt(t);$('ball').setAttribute('cx',b[0]);$('ball').setAttribute('cy',b[1]);
+ trail.push(b);if(trail.length>9)trail.shift();$('trail').setAttribute('d','M'+trail.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L'));
+ if(b[1]<1&&b[0]>102&&b[0]<138)$('goal').classList.add('hit');
+ const cg=$('call');if(cg.style.display!=='none')posCall(t);
+ const kr=$('keyr');if(kr.style.display!=='none'){const p=ent(cur.key,t);kr.setAttribute('cx',p[0]);kr.setAttribute('cy',p[1])}}
+let pauseAt=null,holdMs=0,ramp=false;
+function play(from,to,done){const my=++run;T=from;last=performance.now();let held=0;const passes=bpath.filter((e,i)=>i>0&&typeof e[1]==='string'&&bpath[i-1][1]!==e[1]&&e[0]>from).map(e=>e[0]);
+ const step=now=>{if(my!==run)return;const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(paused){draw(T);requestAnimationFrame(step);return}
+  if(pauseAt!==null&&T>=pauseAt&&held<holdMs){if(!held)showCall(true);held+=dt*1000;if(held>=holdMs&&phase==='replay')showCall(false);draw(T);requestAnimationFrame(step);return}
+  const prev=T;let sp=speed;if(ramp&&to-T<.4)sp*=Math.max(.2,(to-T)/.4);T+=dt*sp;if(pauseAt!==null&&prev<pauseAt&&T>pauseAt)T=pauseAt;
+  if(passes.some(pt=>pt>prev&&pt<=T))swish();
+  if(T>=to){T=to;draw(T);done&&done();return}draw(T);requestAnimationFrame(step)};requestAnimationFrame(step)}
+function outEnd(o){const ts=[0];Object.values(o[3]).forEach(p=>p.forEach(x=>ts.push(x[0])));(o[4]||[]).forEach(x=>ts.push(x[0]));return Math.max(...ts)+.5}
+function applyOutcome(o){const tf=cur.tf;for(const id in o[3]){const pre=paths[id].filter(x=>x[0]<=tf),p=at(paths[id],tf);paths[id]=[...pre,[tf,p[0],p[1]],...o[3][id].map(([d,x,y])=>[tf+d,x,y])]}
+ if(o[4])bpath=[...bpath.filter(x=>x[0]<=tf),...o[4].map(e=>[tf+e[0],...e.slice(1)])]}
+function posCall(t){const g=$('call'),p=ent(cur.key,t),w=cur.call.length*4.05+11,x=Math.min(236-w,Math.max(4,p[0]-w/2)),y=p[1]>30?p[1]-30:p[1]+16;g.setAttribute('transform',`translate(${x.toFixed(1)} ${y.toFixed(1)})`);g.querySelector('rect').setAttribute('width',w)}
+function showCall(on){const g=$('call');if(!g)return;g.style.display=on?'':'none';if(on){posCall(T);$('keyr').style.display=''}}
+function punch(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('cbox');c.classList.remove('punch');void c.offsetWidth;c.classList.add('punch')}
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=document.createElement('canvas');c.className='conf';$('cbox').appendChild(c);const r=c.getBoundingClientRect(),dpr=devicePixelRatio||1;c.width=r.width*dpr;c.height=r.height*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);
+ const C=['#C8F03A','#FF4D38','#F0EFEC','#2F6FE4','#7C5CE0'],P=Array.from({length:70},()=>({x:r.width/2,y:r.height*.25,vx:(Math.random()-.5)*9,vy:-Math.random()*7-2,s:4+Math.random()*5,c:C[Math.random()*5|0],a:Math.random()*6,va:(Math.random()-.5)*.4}));let f=0;
+ const fr=()=>{x.clearRect(0,0,r.width,r.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.28;p.vx*=.98;p.a+=p.va;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});if(++f<70)requestAnimationFrame(fr);else c.remove()};requestAnimationFrame(fr)}
+
+
+// Leksjon: teorien først, kort og visuelt
+const DC=`<rect x="0" y="-6" width="240" height="6" fill="var(--utenfor)"/><path class="zone" d="M30 0A72 72 0 0 0 102 72L138 72A72 72 0 0 0 210 0Z"/><path class="ln" d="M30 0A72 72 0 0 0 102 72L138 72A72 72 0 0 0 210 0"/><path class="ln d" d="M-6 0A108 108 0 0 0 102 108L138 108A108 108 0 0 0 246 0"/><path class="ln" d="M0 0H240M114 84H126M118 48H122"/><path class="ln" d="M.6 0V150M239.4 0V150"/><rect class="net" x="102" y="-4" width="36" height="4"/><rect x="102" y="-4" width="36" height="4" fill="none" stroke="#fff" stroke-width="1.4"/>`;
+const mv=(vals,dur=4)=>`<animateTransform attributeName="transform" type="translate" values="${vals}" keyTimes="0;.35;.75;1" dur="${dur}s" repeatCount="indefinite"/>`;
+const fade=(dur=4)=>`<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.4;.6;1" dur="${dur}s" repeatCount="indefinite"/>`;
+const pl=(x,y,c,t,extra='',du)=>`<g transform="translate(${x} ${y})"><g>${extra}${spr(c)}${t?`<text y="1.5" class="num">${t}</text>`:''}${du?'<circle r="10" fill="none" stroke="var(--glod)" stroke-width="1.4"/><text class="du" y="18.5">DU</text>':''}</g></g>`;
+const DIA={
+ inn:`<svg class="dia" viewBox="0 -6 240 126" role="img" aria-label="Kantforsvareren går inn mot deg, og kanten blir fri">${DC}
+  ${pl(226,24,'a','14')}${pl(160,96,'a','',``,1)}
+  <g transform="translate(196 40)"><g>${mv('0 0;0 0;-16 22;-16 22')}${spr('d')}<circle class="key" r="11"/></g></g>
+  <path class="arr" d="M167 90 Q205 60 220 32">${fade()}</path>
+  <g opacity="0"><rect x="150" y="2" width="84" height="13" rx="6.5" fill="var(--lime)"/><text x="192" y="8.6" style="fill:var(--blekk);font-size:7px">Kanten er fri!</text>${fade()}</g></svg>`,
+ rygg:`<svg class="dia" viewBox="0 -6 240 126" role="img" aria-label="Forsvareren rygger, og du får skuddrom">${DC}
+  ${pl(120,100,'a','',``,1)}
+  <g transform="translate(120 82)"><g>${mv('0 0;0 0;0 -12;0 -12')}${spr('d')}<circle class="key" r="11"/></g></g>
+  <path class="arr" d="M126 92 L122 4">${fade()}</path>
+  <g opacity="0"><rect x="140" y="40" width="74" height="13" rx="6.5" fill="var(--lime)"/><text x="177" y="46.6" style="fill:var(--blekk);font-size:7px">Skuddrom!</text>${fade()}</g></svg>`,
+ tell:`<svg class="dia" viewBox="0 -6 240 126" role="img" aria-label="Seks angripere mot fem forsvarere. Én angriper står fri">${DC}
+  ${pl(16,26,'a','3')}${pl(70,96,'a','7')}${pl(120,108,'a','',``,1)}${pl(170,96,'a','10')}${pl(120,70,'a','5')}${pl(226,26,'a','14','<circle class="key" r="11"><animate attributeName="r" values="10;13;10" dur="1.2s" repeatCount="indefinite"/></circle>')}
+  ${pl(34,46,'d')}${pl(76,66,'d')}${pl(104,76,'d')}${pl(136,76,'d')}${pl(164,66,'d')}
+  <rect x="6" y="104" width="44" height="13" rx="6.5" fill="var(--card)"/><text x="28" y="110.6" style="font-size:7px">6 mot 5</text></svg>`,
+ bal:`<svg class="dia" viewBox="0 -6 240 126" role="img" aria-label="Forsvaret står samlet og i balanse. Du spiller videre">${DC}
+  ${pl(120,100,'a','',``,1)}${pl(64,92,'a','7')}
+  <g>${mv('0 0;0 0;0 6;0 6')}${pl(100,74,'d')}${pl(120,80,'d')}${pl(140,74,'d')}</g>
+  <path class="arr" d="M112 98 Q90 100 72 94">${fade()}</path>
+  <g opacity="0"><rect x="150" y="96" width="80" height="13" rx="6.5" fill="var(--lime)"/><text x="190" y="102.6" style="fill:var(--blekk);font-size:7px">Spill videre</text>${fade()}</g></svg>`};
+const LES=[
+ {k:'Leksjon 1 · 1 minutt',h:'Les forsvaret',b:'<img class="hero" src="lesson-hero.webp" alt="Illustrasjon av en håndballspiller i hopp med ballen over hodet">',p:'Fire ting å ha i hodet før du spiller momentene. Så fryser banen, og du velger.'},
+ {k:'1 av 4',h:'Valgloopen',b:'<div class="loop" aria-hidden="true"><div>Se<span>hva skjer?</span></div><div>Kjenn igjen<span>har jeg sett dette før?</span></div><div>Velg<span>2–4 muligheter</span></div><div>Gjør<span>uten å nøle</span></div></div>',p:'Hele runden tar sekunder. Jo flere situasjoner du har sett før, jo raskere går den.',t:'Bestem tidlig hvilke muligheter du har. <b>Velg så sent du kan.</b>'},
+ {k:'2 av 4',h:'Følg forsvareren, ikke ballen',b:DIA.inn,p:'Går forsvareren inn mot deg, har hun forlatt noen. Det er den spilleren som er fri.',t:'Hun går inn → <b>spill til den hun forlot.</b>'},
+ {k:'3 av 4',h:'Rygger hun? Ta skuddet.',b:DIA.rygg,p:'Trekker forsvareren seg bakover og står lavt, får du rom og tid. Da er skuddet ditt.',t:'Hun rygger → <b>skudd fra bakken.</b>'},
+ {k:'4 av 4',h:'Tell, og vær tålmodig',b:DIA.tell+DIA.bal,p:'Er dere flere enn dem, finnes det alltid en fri spiller. Står alle i balanse, er det smart å spille videre.',t:'Overtall → <b>finn den frie.</b> Balanse → <b>spill videre.</b>'},
+ {k:'Sjekk',h:'Forsvareren foran deg går inn mot deg. Hva gjør du?',q:[['Skyter med én gang',0,'Hun står jo i veien. Se etter den hun forlot.'],['Spiller til den hun forlot',1,'Riktig! Den som er forlatt, er fri.'],['Venter og ser',0,'Venter du for lenge, rekker forsvaret å stille seg. Spill til den hun forlot.']]}];
+let li=0,lnext=null;
+function openLesson(after){lnext=after||null;li=0;$('lesson').hidden=false;document.body.style.overflow='hidden';
+ $('ltrack').innerHTML=LES.map((c,i)=>`<article class="lcard" aria-hidden="${i?'true':'false'}"><span class="kick">${c.k}</span><h2>${c.h}</h2>${c.b||''}${c.p?`<p>${c.p}</p>`:''}${c.q?`<div class="qz" id="qz">${c.q.map((o,k)=>`<button data-k="${k}">${o[0]}</button>`).join('')}</div><p class="qfb" id="qfb" aria-live="polite"></p>`:''}${c.t?`<div class="take">${c.t}</div>`:''}</article>`).join('');
+ $('qz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=LES[LES.length-1].q[+b.dataset.k];
+  $('qz').querySelectorAll('button').forEach(x=>{x.classList.remove('ok','no')});b.classList.add(o[1]?'ok':'no');$('qfb').textContent=o[2];
+  if(o[1]){SFX.ok();buzz(20);$('ln').disabled=false;$('ln').textContent=lnext?'Start momentene':'Ferdig'}else{SFX.bad();buzz([40,40,40])}};
+ lgo(0)}
+function lgo(i){li=Math.max(0,Math.min(LES.length-1,i));$('ltrack').style.transform=`translateX(${-li*100}%)`;
+ [...$('ltrack').children].forEach((c,k)=>{c.setAttribute('aria-hidden',k===li?'false':'true');c.inert=k!==li});
+ $('lseg').innerHTML=LES.map((_,k)=>`<i class="${k<li?'ok':k===li?'cur':''}"></i>`).join('');
+ $('lb').style.visibility=li?'visible':'hidden';const last=li===LES.length-1;
+ $('ln').textContent=last?(lnext?'Start momentene':'Ferdig'):li?'Neste':'Start leksjonen';$('ln').disabled=last&&!$('qz').querySelector('.ok')}
+function closeLesson(done){$('lesson').hidden=true;document.body.style.overflow='';if(done){S.lesson=true;save()}}
+$('ln').onclick=()=>{SFX.tap();if(li<LES.length-1)return lgo(li+1);closeLesson(true);if(lnext)lnext();else show('home')};
+$('lb').onclick=()=>{SFX.tap();lgo(li-1)};
+$('lq').onclick=()=>{closeLesson(false);show('home')};
+{let x0=null,y0=0;$('lwrap').addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+ $('lwrap').addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3){if(dx<0&&li<LES.length-1&&!(li===LES.length-2&&false))lgo(li+1);else if(dx>0)lgo(li-1)}},{passive:true})}
+const needLesson=fn=>{if(!S.lesson)openLesson(fn);else fn()};
+// Runden
+$('snd').onclick=()=>{S.sound=!S.sound;save();sndI();if(S.sound)SFX.tap()};
+function sndI(){$('snd').innerHTML=S.sound?'<svg viewBox="0 0 24 24" fill="none" stroke="#F0EFEC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="#a9a8a4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="m17 9 5 5M22 9l-5 5"/></svg>';$('snd').setAttribute('aria-label',S.sound?'Slå av lyd':'Slå på lyd')}
+$('play1').onclick=()=>needLesson(()=>{const first=!Object.keys(S.best).length;const o=M.map((_,i)=>i);if(!first)for(let i=o.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}startRound(o)});
+function quitNow(){run++;paused=false;phase='idle';pauseAt=null;$('modal').hidden=true;$('play').hidden=true;document.body.style.overflow='';show('home')}
+function resumePlay(){$('modal').hidden=true;paused=false;const f=document.querySelector('.opts.live .opt')||$('nx')||$('quit');f&&f.focus({preventScroll:true})}
+$('quit').onclick=()=>{if(!round.length&&phase==='idle')return quitNow();paused=true;$('modal').hidden=false;$('msheet').setAttribute('aria-label','Avslutte runden');$('msheet').innerHTML=`<h2 style="font-size:22px">Avslutte runden?</h2><p class="mut" style="margin:6px 0 16px">XP-en du har fått så langt er lagret.</p><div style="display:grid;gap:10px"><button class="big" id="qy">Fortsett å spille</button><button class="big alt" id="qn">Avslutt</button></div>`;$('qy').onclick=resumePlay;$('qn').onclick=quitNow;$('qy').focus({preventScroll:true})};
+let roundXp=0,lvStart=1,xpStart=0;
+function startRound(list,rev){if(!S.tut&&list[0]!==0)list=[0,...list.filter(i=>i!==0)];A();paused=false;order=list;idx=0;round=[];streak=0;roundXp=0;xpStart=S.xp;review=!!rev;sndI();$('play').hidden=false;document.body.style.overflow='hidden';next()}
+function seg(){$('seg').innerHTML=order.map((_,i)=>`<i class="${i<round.length?(round[i]?'ok':'no'):i===idx?'cur':''}"></i>`).join('')}
+let tut=false,assist=false,paused=false;
+function next(){if(idx>=order.length)return finish();tut=!S.tut&&idx===0;let m=M[order[idx]];if(!tut&&Math.random()<.5)m=mir(m);chosen=null;phase='intro';const fz0=$('frz');fz0.textContent='Frys!';fz0.classList.remove('rep');speed=1;ramp=true;pauseAt=tut?m.kt:null;holdMs=tut?2200:0;setup(m);seg();$('goal').classList.remove('hit');
+ assist=!tut&&!review&&(S.ringN||0)<2;if(assist)$('keyr').style.display='';
+ $('pcat').textContent=tut?'Prøverunde':(review?'Nytt forsøk · ':'')+m.cat;$('ptit').textContent=m.t;$('frz').hidden=true;
+ const sh=$('sheet');sh.className='sheet';sh.innerHTML=`<p class="ppr">${esc(m.p)}${tut?' <b>Følg med på den grønne ringen.</b>':''}</p><div class="tline"><span id="tl">${tut?'Ingen tid denne gangen':'Les valgene mens du ser'}</span><b id="tn"></b></div><div class="timer"><i id="tbar"></i></div><div class="opts" id="opts">${m.o.map((o,k)=>`<button class="opt" data-k="${k}" disabled>${esc(o[0])}</button>`).join('')}</div>`;
+ $('opts').onclick=e=>{const b=e.target.closest('.opt');if(b&&!b.disabled)answer(+b.dataset.k)};
+ play(0,m.tf,()=>{showCall(false);if(!tut&&!assist)$('keyr').style.display='none';decide()})}
+function decide(){phase='decide';$('frz').hidden=false;const f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');punch();SFX.whistle();buzz(30);
+ $('opts').classList.add('live');document.querySelectorAll('.opt').forEach(b=>b.disabled=false);const calm=S.calm||tut;$('tl').textContent=tut?'Nå velger du. Ta den tiden du trenger.':calm?'Ta den tiden du trenger':'Velg nå!';$('sr').textContent=`Banen er frosset. Du er nummer ${S.num||10}. ${cur.cue} Velg: ${cur.o.map(o=>o[0]).join(', ')}.`;tStart=performance.now();
+ if(calm){$('tbar').style.width='100%';return}const my=run;let lastS=-1,lt=tStart;
+ const tick=now=>{if(my!==run||phase!=='decide')return;const gap=now-lt;lt=now;if(paused||gap>250){tStart+=paused?gap:gap-16;requestAnimationFrame(tick);return}const el=(now-tStart)/1000,f2=1-el/limit;$('tbar').style.width=Math.max(0,f2*100)+'%';$('tbar').classList.toggle('hot',f2<.3);
+  const s=Math.ceil(limit-el);if(s!==lastS){lastS=s;$('tn').textContent=Math.max(0,s)+' s';if(s<=2&&s>0)SFX.tick()}
+  if(f2<=0)return answer(-1);requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+function answer(k){if(phase!=='decide')return;phase='out';$('frz').hidden=true;$('opts').classList.remove('live');const el=(performance.now()-tStart)/1000,m=cur;
+ document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.k===k)b.classList.add('pick')});$('opts').classList.add('done');
+ $('tl').textContent='';$('tn').textContent='';
+ if(k<0){SFX.bad();buzz([40,40,40]);feedback(null,el);return}
+ const o=m.o[k];chosen=o;applyOutcome(o);SFX.tap();ramp=false;pauseAt=null;
+ play(m.tf,m.tf+outEnd(o),()=>feedback(o,el))}
+function feedback(o,el){const m=cur;let pts=0,h,txt,cls,ic;const g=o?o[1]:-1;const calm=S.calm||tut;if(tut){S.tut=true}else if(assist)S.ringN=(S.ringN||0)+1;
+ if(g===2){pts=100+(calm?0:Math.round(50*Math.max(0,1-el/limit)));streak++;if(!calm&&el<1.5)S.fast=true;h=['Riktig!','Sånn ja!','Lest perfekt!','Helt rått!'][Math.random()*4|0];cls='ok';ic='chk';txt=o[2];SFX.ok();buzz(20);confetti();punch();
+  if((S.missed||[]).includes(m.id))S.comeback=true;S.missed=(S.missed||[]).filter(x=>x!==m.id)}
+ else{streak=0;if(!(S.missed||[]).includes(m.id))S.missed=[...(S.missed||[]),m.id];
+  txt=o?o[2]:'Vent med valget, men ikke så lenge at muligheten forsvinner.';
+  if(g===1){pts=40;h='Greit, men ikke best';cls='mid';ic='half';SFX.mid()}else{h=o?'Ikke denne gangen':'For sent!';cls='bad';ic='xx';$('cbox').classList.remove('shake');void $('cbox').offsetWidth;$('cbox').classList.add('shake');if(o){SFX.bad();buzz([40,40,40])}}}
+ const bonus=streak>=3&&pts?20:0;pts+=bonus;const pb=S.best[m.id]||0,dl0=(S.dm||{})[today()]||[];if(pb>=100&&pts)pts=Math.round(pts*(dl0.includes(m.id)?.2:.5));round.push(g===2);S.xp+=pts;S.best[m.id]=Math.max(S.best[m.id]||0,pts);S.days=S.days||{};S.days[today()]=(S.days[today()]||0)+1;S.dm=S.dm||{};const dl=S.dm[today()]||[];if(!dl.includes(m.id))S.dm[today()]=[...dl,m.id];for(const k in S.dm)if(k!==today())delete S.dm[k];roundXp+=pts;save();
+ if(pts){const f=document.createElement('div');f.className='xpf';f.textContent='+'+pts+' XP';$('cbox').appendChild(f);setTimeout(()=>f.remove(),1200)}
+ $('keyr').style.display='';draw(T);seg();
+ const best=m.o.find(x=>x[1]===2)[0];
+ const sh=$('sheet');sh.className='sheet rise '+cls;sh.innerHTML=`<div class="fbh"><svg aria-hidden="true"><use href="#${ic}"/></svg><h3>${h}</h3></div><p class="fbt">${esc(txt)}${g!==2?` Beste valg: <b>${esc(best)}</b>.`:''}</p><p class="fbk"><b>Hintet:</b> ${esc(m.hint)}${streak>=3?` · ${streak} riktige på rad!`:''}</p>
+ ${!o&&!S.calm?'<button class="calm" id="cm">Vil du ha mer tid? Slå på rolig modus</button>':''}<div class="facts"><button class="ghost" id="rep">${g===2?'Se igjen':'Se riktig valg'}</button><button class="big" id="nx">${idx<order.length-1?'Fortsett':'Se resultatet'}</button></div>`;
+ $('sr').textContent=h+'. '+txt;$('rep').onclick=replay;if($('cm'))$('cm').onclick=()=>{S.calm=true;save();$('cm').remove();toast('Rolig modus er på')};$('nx').onclick=()=>{SFX.tap();idx++;next()};$('nx').focus({preventScroll:true})}
+function replay(){const m=cur;phase='replay';const o=m.o.find(x=>x[1]===2);setup(m);const fz=$('frz');fz.textContent='Reprise: '+o[0];fz.classList.add('rep');fz.hidden=false;$('keyr').style.display='';applyOutcome(o);speed=.55;ramp=false;pauseAt=m.kt;holdMs=1800;$('goal').classList.remove('hit');
+ play(0,m.tf+outEnd(o),()=>{phase='out';speed=1;pauseAt=null;showCall(false);fz.hidden=true;fz.classList.remove('rep');fz.textContent='Frys!'})}
+function finish(){run++;phase='idle';const r=round.filter(Boolean).length,n=order.length;if(!review&&n===M.length&&r===n)S.perfect=true;
+ const before=S._badges||[];const now=BADGES.filter(b=>b[2](S)).map(b=>b[0]);const fresh=now.filter(b=>!before.includes(b));S._badges=now;save();
+ $('play').hidden=true;document.body.style.overflow='';show('res');
+ $('res').innerHTML=`<img class="celeb" src="celebrate.webp" alt="Tre lagvenninger i blå drakter hopper og jubler"><svg class="medal" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="${r===n?'#C8F03A':r>=n/2?'#7C5CE0':'#272c37'}"/><circle cx="60" cy="60" r="42" fill="none" stroke="#0E111633" stroke-width="4"/><text x="60" y="72" text-anchor="middle" style="font:700 36px 'Space Grotesk'" fill="${r===n?'#0E1116':'#F0EFEC'}">${r}/${n}</text></svg>
+ <h1>${r===n&&n===M.length&&!review?'Perfekt runde!':r===n?'Alle riktige!':r>=n*.6?'Sterk runde!':r?'Godt i gang':'Hold ut, det løsner'}</h1><p class="mut" style="margin:8px 0 0">${r===n?(n===1?'Du leste forsvaret riktig.':'Du leste forsvaret hver eneste gang.'):'Momentene du bommet på venter på hjemskjermen.'}</p>
+ <div class="card" style="margin:22px 0 10px;text-align:left"><div class="row" style="justify-content:space-between"><b style="font:700 30px 'Space Grotesk';color:var(--lime)" id="rx">+0 XP</b><span class="mut" style="font-size:14px" id="rlv"></span></div><div class="lvup" id="lvup" hidden><small>Nytt nivå</small><b>Nivå ${lvlOf(S.xp)} · ${titleOf(lvlOf(S.xp))}</b></div><div class="lvbar" style="height:10px;margin-top:10px"><i id="rlb" style="width:${lvPct(xpStart)}%"></i></div><p class="mut" style="font-size:14px;margin:8px 0 0" id="rnx"></p></div>
+ <div class="rgrid" style="grid-template-columns:1fr 1fr;margin-top:0"><div class="stat"><b>${streakDays(S)}</b><span>${streakDays(S)===1?'dag':'dager'} på rad</span></div><div class="stat"><b>${Math.min(5,dayCount())}/5</b><span>dagens mål</span></div></div>
+ ${fresh.length?`<p class="sech" style="text-align:left">Nye merker</p>`+fresh.map((f,i)=>{const b=BADGES.find(x=>x[0]===f);return `<div class="card nb" style="animation-delay:${.3+i*.2}s">${b[3]}<div><b style="font:600 17px 'Space Grotesk'">${b[0]}</b><br><span class="mut" style="font-size:14px">${b[1]}</span></div></div>`}).join(''):''}
+ <div style="display:grid;gap:12px;margin-top:20px">${(S.missed||[]).filter(id=>M.some(m=>m.id===id)).length?'<button class="big" id="rr">Øv på det du bommet på</button>':''}<button class="big ${(S.missed||[]).filter(id=>M.some(m=>m.id===id)).length?'alt':''}" id="rh">Til hjem</button></div>`;
+ if(r===n)SFX.ok();
+ const L=lvlOf(S.xp),up=L>lvlOf(xpStart);$('rlv').textContent='Nivå '+L+' · '+titleOf(L);$('rnx').textContent=`${toNext(S.xp)} XP til nivå ${L+1}`;
+ const st=performance.now(),cnt=now=>{const u=Math.min(1,(now-st)/1000),e2=1-(1-u)**3;$('rx').textContent='+'+Math.round(roundXp*e2)+' XP';const p0=lvPct(xpStart),p1=lvPct(S.xp);$('rlb').style.width=(up?(u<.5?p0+(100-p0)*(u/.5):p1*((u-.5)/.5)):p0+(p1-p0)*e2)+'%';if(u<1)requestAnimationFrame(cnt);else if(up){const v=$('lvup');v.hidden=false;$('rlv').textContent='';SFX.ok();buzz([30,60,30])}};setTimeout(()=>requestAnimationFrame(cnt),350);
+ if($('rr'))$('rr').onclick=()=>startRound(S.missed.filter(id=>M.some(m=>m.id===id)).map(id=>M.findIndex(m=>m.id===id)),true);$('rh').onclick=()=>show('home')}
+document.addEventListener('keydown',e=>{if(phase==='decide'&&$('modal').hidden&&/^[1-4]$/.test(e.key)&&cur.o[e.key-1])answer(+e.key-1);if(e.key==='Escape'&&!$('modal').hidden){if(!$('play').hidden)resumePlay();else closeSet()}});
+
+S._badges=S._badges||BADGES.filter(b=>b[2](S)).map(b=>b[0]);
+if(S.num)show('home');else{setJ();show('onb')}
+{const q=new URLSearchParams(location.search).get('tema'),tq=q&&TEMA.find(x=>x.id===q);if(tq&&!tq.on&&S.num){setTimeout(()=>{const n=$('t-'+tq.id);if(n){n.scrollIntoView({block:'center'});toast(tq.t+' kommer snart')}},300)}}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
+}
+</script>
+</body>
+</html>

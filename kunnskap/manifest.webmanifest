@@ -1,0 +1,35 @@
+{
+  "id": "/kunnskap/",
+  "name": "Knatt-kunnskap",
+  "short_name": "Knatt-kunnskap",
+  "description": "Håndball-læring på mobilen: kort leksjon, så fryser banen og du velger.",
+  "lang": "nb",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#15181E",
+  "theme_color": "#15181E",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": [
+    "education",
+    "sports"
+  ]
+}

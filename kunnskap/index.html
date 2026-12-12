@@ -265,7 +265,8 @@ text.du{fill:var(--glod);font:700 6.6px 'Space Grotesk';text-anchor:middle}
 .big.danger2{background:var(--glod-dd);color:#fff;box-shadow:0 4px 0 #7d2013}
 .chcard{background:linear-gradient(160deg,#2a2550 0%,var(--card) 55%);border:1px solid #7C5CE055;margin-top:10px}
 .chk{display:inline-block;font:700 12px 'Space Grotesk';letter-spacing:.06em;text-transform:uppercase;color:var(--blekk);background:var(--lime);padding:3px 10px;border-radius:99px}
-.chrec{text-align:right;flex:none}.chrec b{display:block;font:700 24px 'Space Grotesk';font-variant-numeric:tabular-nums;color:var(--lime)}.chrec span{font-size:12px;color:var(--mut)}
+.chrec{text-align:right;flex:none}
+.posb{width:100%;text-align:left;margin-top:0}.posb>span:first-child{flex:1}.posb b{font:600 17px 'Space Grotesk'}.posb .mut{font-size:14px;line-height:1.35}.posb.on{outline:2px solid var(--lime)}.chrec b{display:block;font:700 24px 'Space Grotesk';font-variant-numeric:tabular-nums;color:var(--lime)}.chrec span{font-size:12px;color:var(--mut)}
 .chsub{font:600 13px 'Space Grotesk';color:var(--mut);margin:14px 0 6px}
 .chjoin{display:flex;gap:12px;align-items:center;width:100%;margin-top:12px;background:var(--card2);border:0;border-radius:14px;padding:12px;color:var(--bein);text-align:left;font-size:14px}
 .chjoin>span:first-child{font-size:24px}.chjoin>span:nth-child(2){flex:1}.chjoin b{font:600 15px 'Space Grotesk'}
@@ -678,6 +679,110 @@ const MG=[
     ['Gi ballen til nærmeste forsvarer',1,'Trygt, men kontringen var borte.',{D4:[[.4,130,30]]},[[0,'K'],[.5,'D4']]],
     ['Hold ballen og vent',0,'Motstanderne rakk tilbake. Ingen kontring.',{VB:[[.8,60,100]],MB:[[.8,120,110]]},null]]}];
 const ALL=[...M1,...MX,...MK,...ML,...MF,...MS,...MG];
+// Posisjonsmomenter: brukes bare i posisjons-challengen.
+const MP=[
+{id:'pk1',cat:'Kant',t:'Keeperen står på stolpen',you:'HK',tf:3,
+ p:'Du får ballen på høyre kant og går opp for å skyte. Keeperen har gått helt bort til nærmeste stolpe.',
+ intro:{HK:[[0,222,38],[1.2,222,44],[3,212,54]],HB:[[0,184,124],[3,182,116]],D6:[[0,206,46],[3,200,66]],K:[[0,120,8],[1.6,124,8],[3,134,7]]},
+ ball:[[0,'HB'],[1,'HB'],[1.5,'HK'],[3,'HK']],kt:2.3,call:'Hun dekker stolpen.',cue:'Keeperen står tett på nærmeste stolpe. Det lange hjørnet er åpent.',key:'K',hint:'Se på keeperen før du skyter. Dekker hun nærmeste stolpe, er det lange hjørnet åpent.',
+ o:[['Skyt i det lange hjørnet',2,'Du så at keeperen dekket stolpen og skjøt i det lange hjørnet. Mål.',{HK:[[.3,206,50]]},[[0,'HK'],[.6,108,-3]]],
+    ['Skyt ved nærmeste stolpe',0,'Keeperen sto akkurat der. Enkel redning.',{HK:[[.3,206,50]]},[[0,'HK'],[.5,'K']]],
+    ['Spill tilbake til back',1,'Trygt, men du hadde et åpent hjørne.',{},[[0,'HK'],[.6,'HB']]]]},
+{id:'pk2',cat:'Kant',t:'Keeperen kommer ut',you:'VK',tf:3,
+ p:'Du er alene på venstre kant og går opp for å skyte. Keeperen kommer langt ut mot deg.',
+ intro:{VK:[[0,18,38],[1.2,20,46],[3,30,56]],VB:[[0,58,124],[3,60,116]],D1:[[0,34,46],[3,48,74]],K:[[0,120,8],[1.6,112,12],[3,98,22]]},
+ ball:[[0,'VB'],[1,'VB'],[1.5,'VK'],[3,'VK']],kt:2.3,call:'Hun kommer ut.',cue:'Keeperen har gått langt ut og gjort seg stor. Over henne er det åpent.',key:'K',hint:'Kommer keeperen langt ut, er det rom over henne. Et løft eller en lobb er ofte riktig.',
+ o:[['Lobb over henne',2,'Keeperen kom for langt ut. Ballen gikk over henne og inn.',{VK:[[.3,34,52]]},[[0,'VK'],[.7,116,-3]]],
+    ['Skyt hardt rett fram',0,'Skuddet gikk rett på keeperen, som sto og ventet.',{VK:[[.3,34,52]]},[[0,'VK'],[.4,'K']]],
+    ['Spill tilbake til back',1,'Trygt, men hun ga deg en sjanse.',{},[[0,'VK'],[.6,'VB']]]]},
+{id:'pk3',cat:'Kant',t:'Gå inn i vinkelen',you:'VK',tf:3,
+ p:'Du står ute på venstre kant og får ballen. Forsvareren din står inne for å hjelpe, og du har litt tid.',
+ intro:{VK:[[0,18,38],[3,16,36]],VB:[[0,58,124],[1,62,116],[3,64,110]],D1:[[0,34,46],[1.4,42,60],[3,46,64]],D2:[[0,66,80],[3,70,90]]},
+ ball:[[0,'MB'],[.6,'MB'],[1.1,'VB'],[1.8,'VB'],[2.3,'VK'],[3,'VK']],kt:2.6,call:'Du har tid.',cue:'Ballen kom ut til deg. Forsvareren står inne, og du har god tid.',key:'D1',hint:'Står du helt ute i hjørnet, er vinkelen liten. Har du tid, går du inn i banen før du skyter.',
+ o:[['Gå inn og skyt fra bedre vinkel',2,'Du brukte tiden og gikk inn i banen. Vinkelen ble større, og du scoret.',{VK:[[.4,26,48],[.7,32,54]],K:[[.7,112,8]]},[[0,'VK'],[.5,'VK'],[.9,126,-3]]],
+    ['Skyt fra hjørnet med én gang',1,'Vinkelen var for liten. Keeperen dekket stolpen og reddet.',{K:[[.3,108,8]]},[[0,'VK'],[.5,'K']]],
+    ['Dribl ned mot dødlinja',0,'Du løp bort fra målet. Nå er vinkelen enda mindre.',{VK:[[.5,10,24]]},null]]},
+{id:'pk4',cat:'Kant',t:'Rommet bak forsvareren',you:'HK',tf:3,
+ p:'Du står på høyre kant. Forsvareren din har trukket inn og ser på ballen på motsatt side.',
+ intro:{HK:[[0,222,38],[3,222,40]],D6:[[0,206,46],[1.4,196,56],[3,190,66]],D5:[[0,174,80],[3,164,84]],VB:[[0,58,124],[3,64,112]],MB:[[0,120,140],[3,118,132]]},
+ ball:[[0,'HB'],[.6,'HB'],[1.1,'MB'],[1.8,'MB'],[2.3,'VB'],[3,'VB']],kt:2.5,call:'Hun ser på ballen.',cue:'Kantforsvareren ser på ballen. Ingen passer på rommet bak henne.',key:'D6',hint:'Ser forsvareren på ballen, kan kanten løpe inn bak henne langs seks meter.',
+ o:[['Løp inn bak henne langs seks',2,'Hun så deg ikke. Du kom fri på seks meter og fikk ballen.',{HK:[[.5,198,44],[1,170,46]],K:[[1.2,130,10]]},[[0,'VB'],[.4,'MB'],[1,'HK'],[1.4,128,-3]]],
+    ['Stå ute og vent',1,'Du holder bredden, men rommet bak henne var åpent akkurat nå.',{},null],
+    ['Løp ut mot ballen',0,'Du løp inn i rommet til backen og trakk forsvareren med deg.',{HK:[[.6,206,96]],D6:[[.6,200,82]]},null]]},
+{id:'pl1',cat:'Linje',t:'Sperre for backen',you:'L',tf:3,
+ p:'Du er linjespiller. Høyre back får ballen, og forsvareren ved siden av henne står klar til å hjelpe.',
+ intro:{L:[[0,120,80],[3,128,82]],HB:[[0,184,124],[1.2,184,118],[3,176,112]],D4:[[0,138,88],[3,142,92]],D5:[[0,174,80],[3,170,90]]},
+ ball:[[0,'MB'],[.8,'MB'],[1.3,'HB'],[3,'HB']],kt:2.3,call:'Back har ballen.',cue:'Back vil angripe mellomrommet. Forsvareren ved siden av står klar til å hjelpe.',key:'D4',hint:'Sett sperre på forsvareren som skal hjelpe. Da får back et rom å gå i.',
+ o:[['Sett sperre på hjelperen',2,'Sperra stengte hjelperen. Back gikk inn i rommet og scoret.',{L:[[.4,150,88]],HB:[[.6,160,90],[1,156,76]],K:[[1.1,132,10]]},[[0,'HB'],[.6,'HB'],[1.2,128,-3]]],
+    ['Stå i ro midt i forsvaret',1,'Du binder én forsvarer, men back får ingen hjelp.',{},null],
+    ['Løp ut til ni meter',0,'Du forlot seks meter og tok plassen back skulle bruke.',{L:[[.6,150,110]]},null]]},
+{id:'pl2',cat:'Linje',t:'Rull etter sperra',you:'L',tf:3,
+ p:'Du har satt sperre på forsvareren foran midtbacken. Nå forlater hun deg og går ut mot ballen.',
+ intro:{L:[[0,110,84],[3,108,82]],D3:[[0,100,90],[1.6,104,94],[3,114,104]],D4:[[0,138,88],[3,134,92]],MB:[[0,120,140],[1.2,118,128],[3,112,116]]},
+ ball:[[0,'VB'],[.8,'VB'],[1.3,'MB'],[3,'MB']],kt:2.4,call:'Hun går ut.',cue:'Forsvareren forlot deg for å ta midtbacken. Rommet mot mål er åpent.',key:'D3',hint:'Når forsvareren forlater sperra, ruller du inn mot mål. Da er du fri.',
+ o:[['Rull inn mot mål',2,'Du rullet inn i rommet. Midtbacken spilte deg, og du var alene med keeperen.',{L:[[.4,104,72],[.8,106,62]],K:[[1,112,10]]},[[0,'MB'],[.6,'L'],[.9,'L'],[1.3,118,-3]]],
+    ['Bli stående i sperra',1,'Sperra var bra, men nå sperrer du ingen. Ta et steg videre.',{},null],
+    ['Gå ut mot ballen',0,'Du løp inn i rommet til midtbacken. Dere står i veien for hverandre.',{L:[[.6,104,104]]},null]]},
+{id:'pl3',cat:'Linje',t:'Ballen kommer til deg',you:'L',tf:3,
+ p:'Du får innspill på seks meter. Forsvarerne snur seg mot deg.',
+ intro:{L:[[0,120,80],[3,120,72]],D3:[[0,102,88],[3,104,82]],D4:[[0,138,88],[3,136,82]],MB:[[0,120,140],[3,120,124]]},
+ ball:[[0,'MB'],[1.4,'MB'],[2,'L'],[3,'L']],kt:2.4,call:'Du har ballen.',cue:'Du har ballen på seks meter. Forsvarerne er på vei inn mot deg.',key:'L',hint:'På seks meter er det kort vei til mål. Ta imot, snu deg og avslutt med én gang.',
+ o:[['Snu og avslutt med én gang',2,'Du tok imot og avsluttet før forsvarerne lukket. Mål.',{L:[[.3,118,64]],K:[[.4,112,10]]},[[0,'L'],[.5,128,-3]]],
+    ['Sprett ballen først',0,'Mens du sprettet ballen, rakk forsvarerne å lukke. Sjansen er borte.',{D3:[[.4,110,76]],D4:[[.4,130,76]]},null],
+    ['Spill ballen ut igjen',1,'Trygt, men du var i den beste posisjonen på banen.',{},[[0,'L'],[.6,'MB']]]]},
+{id:'pl4',cat:'Linje',t:'Gjemt bak forsvareren',you:'L',tf:3,
+ p:'Du står rett bak en forsvarer. Midtbacken leter etter deg, men finner ingen vei.',
+ intro:{L:[[0,120,80],[3,102,78]],D3:[[0,102,88],[3,102,90]],D4:[[0,138,88],[3,136,90]],MB:[[0,120,140],[3,120,126]]},
+ ball:[[0,'HB'],[.8,'HB'],[1.3,'MB'],[3,'MB']],kt:2.3,call:'Hun finner deg ikke.',cue:'Du står gjemt bak en forsvarer. Mellom de to forsvarerne er det åpent.',key:'D3',hint:'Linja skal stå der backen ser henne. Flytt deg til mellomrommet mellom to forsvarere.',
+ o:[['Flytt deg til mellomrommet',2,'Du stilte deg mellom de to. Midtbacken så deg og spilte inn.',{L:[[.5,120,78]],K:[[.9,118,10]]},[[0,'MB'],[.6,'L'],[.9,'L'],[1.3,110,-3]]],
+    ['Stå der du står',0,'Forsvareren står mellom deg og ballen. Ingen kan spille deg.',{},null],
+    ['Gå ut og be om ballen',1,'Du får ballen, men langt fra mål og med ryggen mot det.',{L:[[.6,108,106]]},[[0,'MB'],[.6,'L']]]]},
+{id:'pl5',cat:'Linje',t:'Sperre for skuddet',you:'L',tf:3,
+ p:'Venstre back skal skyte fra ni meter. Forsvareren nærmest deg gjør seg klar til å gå ut og blokkere.',
+ intro:{L:[[0,120,80],[3,100,82]],VB:[[0,58,124],[1.2,62,120],[3,74,112]],D2:[[0,66,80],[3,62,84]],D3:[[0,102,88],[3,90,94]]},
+ ball:[[0,'MB'],[.7,'MB'],[1.2,'VB'],[3,'VB']],kt:2.3,call:'Hun skal blokkere.',cue:'Forsvareren nærmest deg skal gå ut og blokkere skuddet.',key:'D3',hint:'Hold forsvareren igjen med en sperre, så kommer hun ikke ut og blokkerer.',
+ o:[['Sett sperre på henne',2,'Sperra holdt henne igjen. Back fikk skyte uten blokk.',{L:[[.3,86,98]]},[[0,'VB'],[.6,114,-3]]],
+    ['Be om ballen',0,'Du ba om ballen mens forsvareren gikk ut. Skuddet ble blokkert.',{D3:[[.3,78,104]]},[[0,'VB'],[.3,'D3'],[.8,60,140]]],
+    ['Stå i ro',1,'Hun kom ut og forstyrret skuddet. Keeperen reddet.',{D3:[[.4,82,100]]},[[0,'VB'],[.6,'K']]]]},
+{id:'pg1',def:true,cat:'Keeper',t:'Sjumeter',you:'K',tf:3,
+ p:'Det er sjumeter mot dere. Skytteren står klar på streken.',
+ intro:{MB:[[0,120,140],[1.4,120,92],[3,120,68]],K:[[0,120,8],[3,120,10]],L:[[0,120,80],[3,150,116]],D1:[[0,34,46],[3,30,100]],D2:[[0,66,80],[3,64,108]],D3:[[0,102,88],[3,96,112]],D4:[[0,138,88],[3,166,112]],D5:[[0,174,80],[3,184,106]],D6:[[0,206,46],[3,212,100]],VK:[[0,18,38],[3,16,96]],HK:[[0,222,38],[3,226,96]]},
+ ball:[[0,'MB'],[3,'MB']],kt:2.4,call:'Sjumeter.',cue:'Skytteren står på streken og venter på fløyta.',key:'MB',hint:'På sjumeter venter du så lenge du kan. Den som går først, taper ofte.',
+ o:[['Stå stor og vent',2,'Du sto stor og ventet. Hun måtte velge, og skuddet traff deg.',{K:[[.3,120,16]]},[[0,'MB'],[.5,'K']]],
+    ['Kast deg tidlig mot et hjørne',0,'Du gikk først. Hun så det og la ballen i det andre hjørnet.',{K:[[.3,108,10]]},[[0,'MB'],[.6,132,-3]]],
+    ['Stå helt bakerst på streken',1,'Du ventet, men sto så langt bak at hjørnene ble store. Hun scoret i hjørnet.',{K:[[.3,120,6]]},[[0,'MB'],[.6,108,-3]]]]},
+{id:'pg2',def:true,cat:'Keeper',t:'Snakk med forsvaret',you:'K',tf:3,
+ p:'Du ser hele banen. Linjespilleren deres glir inn bak forsvaret, og ingen av forsvarerne ser henne.',
+ intro:{L:[[0,120,80],[3,154,72]],D4:[[0,138,88],[3,134,96]],D5:[[0,174,80],[3,180,90]],HB:[[0,184,124],[3,178,116]],K:[[0,120,8],[3,124,8]]},
+ ball:[[0,'MB'],[.8,'MB'],[1.3,'HB'],[3,'HB']],kt:2.3,call:'Ingen ser linja.',cue:'Linjespilleren står fri bak forsvarerne. Bare du ser henne.',key:'L',hint:'Keeperen ser alt. Rop tidlig og tydelig til forsvaret, så kan de stenge.',
+ o:[['Rop til forsvaret',2,'Du ropte. Forsvareren snudde seg, fant linja og stengte innspillet.',{D4:[[.4,148,80]]},[[0,'HB'],[.7,'HB'],[1.1,'MB']]],
+    ['Si ingenting og gjør deg klar',0,'Ingen visste om henne. Innspill og mål fra seks meter.',{L:[[.5,148,64]]},[[0,'HB'],[.5,'L'],[.9,'L'],[1.3,128,-3]]],
+    ['Løp ut og ta henne selv',0,'Du forlot målet. Hun la ballen i det tomme målet.',{K:[[.4,140,44]]},[[0,'HB'],[.5,'L'],[.9,'L'],[1.3,118,-3]]]]},
+{id:'pg3',def:true,cat:'Keeper',t:'Linjespilleren snur seg',you:'K',tf:3,
+ p:'Linjespilleren deres får ballen på seks meter rett foran deg og snur seg.',
+ intro:{L:[[0,120,80],[3,120,70]],D3:[[0,102,88],[3,104,82]],D4:[[0,138,88],[3,136,82]],MB:[[0,120,140],[3,120,128]],K:[[0,120,8],[3,120,8]]},
+ ball:[[0,'MB'],[1.2,'MB'],[1.8,'L'],[3,'L']],kt:2.4,call:'Hun snur seg.',cue:'Linjespilleren har ballen og snur seg mot mål, tett på deg.',key:'L',hint:'Tett på deg: ta ett steg fram, gjør deg stor og vent. Ikke gå ned før hun skyter.',
+ o:[['Ett steg fram, stor og vent',2,'Du gjorde målet lite og ventet. Skuddet traff deg.',{K:[[.3,120,18]]},[[0,'L'],[.5,'K']]],
+    ['Gå ned på knærne med én gang',0,'Du gikk ned før hun skjøt. Hun la ballen høyt over deg.',{K:[[.3,120,12]]},[[0,'L'],[.6,126,-3]]],
+    ['Bli stående på streken',1,'Du ventet, men ga henne mye mål å skyte på. Hun scoret i hjørnet.',{},[[0,'L'],[.6,108,-3]]]]},
+{id:'pf1',def:true,cat:'Forsvar',t:'Hun finter',you:'D5',tf:3,
+ p:'Høyre back deres kommer mot deg og gjør en finte mot innsiden.',
+ intro:{HB:[[0,184,124],[1.2,182,114],[2.2,170,102],[3,172,100]],D5:[[0,174,80],[2.2,172,88],[3,168,88]]},
+ ball:[[0,'MB'],[.7,'MB'],[1.2,'HB'],[3,'HB']],kt:2.4,call:'Hun finter.',cue:'Backen gjør en finte inn. Vekta hennes er fortsatt på yttersiden.',key:'HB',hint:'Se på hoftene og vektfoten, ikke ballen. Stå rolig og la henne komme til deg.',
+ o:[['Stå rolig og se på hoftene',2,'Du kjøpte ikke finten. Hun gikk ut, og du var der.',{HB:[[.4,184,96]],D5:[[.4,180,88]]},[[0,'HB'],[.7,'HB'],[1.1,'MB']]],
+    ['Hopp etter finten',0,'Du kjøpte finten. Hun gikk forbi deg på yttersiden.',{D5:[[.3,158,90]],HB:[[.5,186,86],[.9,170,68]],K:[[1,132,10]]},[[0,'HB'],[.9,'HB'],[1.3,126,-3]]],
+    ['Gå for ballen',1,'Du var nær, men jakter du ballen, er det lett å bli slått.',{D5:[[.3,176,98]]},[[0,'HB'],[.7,'HB'],[1.1,'MB']]]]},
+{id:'pf2',def:true,cat:'Forsvar',t:'Sperre mot deg',you:'D3',tf:3,
+ p:'Linjespilleren deres setter sperre på deg. Midtbacken kommer i fart på innsiden.',
+ intro:{L:[[0,120,80],[3,110,96]],D3:[[0,102,88],[3,100,88]],D4:[[0,138,88],[3,138,90]],MB:[[0,120,140],[1.4,120,128],[3,118,112]]},
+ ball:[[0,'HB'],[.8,'HB'],[1.3,'MB'],[3,'MB']],kt:2.4,call:'Du blir sperret.',cue:'Linja sperrer deg. Midtbacken går mot rommet ved siden av.',key:'L',hint:'Blir du sperret, snakk med naboen og bytt. Den som er nærmest ballen, tar henne.',
+ o:[['Rop og bytt med naboen',2,'Dere byttet. Naboen tok midtbacken, du tok linja. Angrepet stoppet.',{D4:[[.4,124,102]],D3:[[.4,104,84]]},[[0,'MB'],[.7,'MB'],[1.1,'VB']]],
+    ['Prøv å komme rundt sperra',0,'Du kom deg ikke rundt i tide. Midtbacken var alene.',{D3:[[.6,92,100]],MB:[[.5,120,92]],K:[[.8,124,10]]},[[0,'MB'],[.6,'MB'],[1,112,-3]]],
+    ['Bli stående og vent',1,'Linja ble tatt, men ingen tok midtbacken med én gang. Hun fikk skyte.',{MB:[[.5,118,100]]},[[0,'MB'],[.7,'K']]]]}];
+// Posisjoner for posisjons-challengen. Et moment hører til posisjonen til «du».
+const POSN={back:['Bakspiller','Venstre back, midtback og høyre back'],kant:['Kant','Venstre og høyre kant'],linje:['Linje','Linjespiller'],forsvar:['Forsvar','Forsvarsspiller i 6-0'],keeper:['Keeper','Målvakt']};
+const posOf=m=>m.you==='K'?['keeper']:m.def?(['D1','D6'].includes(m.you)?['forsvar','kant']:['forsvar']):m.you==='L'?['linje']:['VK','HK'].includes(m.you)?['kant']:['back'];
+const posPool=p=>[...ALL,...MP].filter(m=>posOf(m).includes(p));
 let M=M1;
 // Temaer. Et nytt tema = en ny rad her + egne momenter + egen leksjon, koblet sammen i TD.
 // Åpne et tema direkte med ?tema=id, for eksempel /kunnskap/?tema=les-forsvaret
@@ -713,6 +818,7 @@ const BADGES=[
 ['Lynrask','Riktig på under 1,5 sekund',s=>s.fast,BI('#0E1116','<path d="M30 12 18 31h9l-2 13 13-19h-9z" fill="#C8F03A"/>')],
 ['Perfekt runde','5 av 5 riktige i én runde',s=>s.perfect,BI('#FF4D38','<path d="M28 13l4.4 9 9.8 1.4-7.1 6.9 1.7 9.8L28 35.5l-8.8 4.6 1.7-9.8-7.1-6.9 9.8-1.4z" fill="#0E1116"/>')],
 ['Tre på rad','Spilt tre dager på rad',s=>streakDays(s)>=3,BI('#FFE3DD','<path d="M28 12c1.5 6 8 8 8 16a8 8 0 0 1-16 0c0-4 2-6 4-8 .3 2.5 1.5 4 3.2 4.6C26.5 20 26.6 16 28 12z" fill="#FF4D38"/>')],
+['Spesialist','Over 1 500 poeng i en posisjons-challenge',s=>Object.values(s.chPos||{}).some(v=>v>=1500),BI('#7C5CE0','<circle cx="28" cy="28" r="13" fill="none" stroke="#fff" stroke-width="4"/><circle cx="28" cy="28" r="5" fill="#fff"/><path d="M28 9v6M28 41v6M9 28h6M41 28h6" stroke="#fff" stroke-width="4" stroke-linecap="round"/>')],
 ['Klokkeknuser','Over 5 000 poeng i challengen',s=>(s.chBest||0)>=5000,BI('#C8F03A','<circle cx="28" cy="31" r="12" fill="none" stroke="#0E1116" stroke-width="4"/><path d="M28 25v6l4 3M24 14h8" stroke="#0E1116" stroke-width="4" fill="none" stroke-linecap="round"/>')],
 ['Comeback','Riktig på et moment du bommet på',s=>s.comeback,BI('#5A7300','<path d="M20 30a9 9 0 1 0 3-9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M17 17v7h7" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')]];
 
@@ -812,7 +918,7 @@ function openSet(conf){if($('modal').hidden)lastF=document.activeElement;$('moda
  <button class="big alt" id="sx" style="margin-top:10px">Ferdig</button>`;
  $('s1').onchange=e=>{S.sound=e.target.checked;save();SFX.tap()};$('s2').onchange=e=>{S.calm=e.target.checked;save()};
  $('s3').onclick=()=>{$('modal').hidden=true;pick=S.num||10;setJ();editing=true;$('go').textContent='Lagre nummer';$('onbx').hidden=false;show('onb')};
- if(conf){$('s5').onclick=()=>openSet();$('s6').onclick=()=>{S={xp:0,best:{},fast:false,perfect:false,num:S.num,sound:S.sound,calm:S.calm,days:{},dm:{},missed:[],comeback:false,tut:true,lesson:true,les:{'les-forsvaret':true},tema:S.tema,_badges:[],kk:S.kk,kn:S.kn,koe:S.koe};save();$('modal').hidden=true;show('home');toast('Fremgangen er nullstilt')}}else $('s4').onclick=()=>openSet(true);
+ if(conf){$('s5').onclick=()=>openSet();$('s6').onclick=()=>{S={xp:0,best:{},fast:false,perfect:false,num:S.num,sound:S.sound,calm:S.calm,days:{},dm:{},missed:[],comeback:false,tut:true,lesson:true,les:{'les-forsvaret':true},tema:S.tema,pos:S.pos,chMode:S.chMode,_badges:[],kk:S.kk,kn:S.kn,koe:S.koe};save();$('modal').hidden=true;show('home');toast('Fremgangen er nullstilt')}}else $('s4').onclick=()=>openSet(true);
  $('s7').onclick=()=>openJoin();if($('s8'))$('s8').onclick=openLeave;
  $('sx').onclick=closeSet;$('sx').focus({preventScroll:true})}
 $('modal').addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...$('msheet').querySelectorAll('button,input')];if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
@@ -1061,12 +1167,17 @@ async function api(body){const c=new AbortController(),t=setTimeout(()=>c.abort(
 async function flush(){if(!S.kn||!(S.koe||[]).length||!navigator.onLine)return;const k=[...S.koe];for(const r of k){const s=await api({handling:'resultat',...r});if(s.ok||s.feil!=='nett'){S.koe=(S.koe||[]).filter(x=>x.at!==r.at);save()}else break}}
 
 // Hjem: challenge-kortet
-function chHome(){const el=$('chc');if(!el)return;const open=S.lesson&&S.tut;
- el.innerHTML=`<div class="card chcard"><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="chk">4 min · alle åpne baner</span><h2 style="font-size:21px;margin-top:6px">Challenge</h2><p class="mut" style="margin:2px 0 0;font-size:14px">${open?'Så mange riktige valg du rekker. Fart og rekker gir ekstra poeng.':'Åpner når du har tatt leksjonen og spilt prøverunden.'}</p></div><div class="chrec"><b>${S.chBest?nb(S.chBest):'–'}</b><span>din rekord</span></div></div>
- <div id="chtop" class="chtop"></div><button class="big lime" id="chgo" style="margin-top:12px">${open?'Start challenge':'Ta leksjonen først'}</button></div>`;
- $('chgo').onclick=()=>{SFX.tap();(S.lesson?f=>f():openLesson)(()=>{if(!S.tut){toast('Spill prøverunden først');startRound(M.map((_,i)=>i));return}chCount()})};
+function chHome(){const el=$('chc');if(!el)return;const open=S.lesson&&S.tut,pm=S.chMode==='pos'&&S.pos&&POSN[S.pos],pn=pm?POSN[S.pos][0]:'',rek=pm?(S.chPos||{})[S.pos]:S.chBest;
+ el.innerHTML=`<div class="card chcard"><div class="segc" role="tablist" aria-label="Velg challenge"><button role="tab" aria-selected="${!pm}" data-cm="alle">Hele spillet</button><button role="tab" aria-selected="${!!pm}" data-cm="pos">Min posisjon</button></div><div class="row" style="justify-content:space-between;align-items:flex-start;gap:10px"><div><span class="chk">${pm?`2 min · ${posPool(S.pos).length} momenter`:'4 min · alle åpne baner'}</span><h2 style="font-size:21px;margin-top:6px">${pm?'Challenge: '+pn:'Challenge'}</h2><p class="mut" style="margin:2px 0 0;font-size:14px">${!open?'Åpner når du har tatt leksjonen og spilt prøverunden.':pm?'Bare situasjoner fra din plass på banen. Drill dem til de sitter.':'Så mange riktige valg du rekker. Fart og rekker gir ekstra poeng.'}</p></div><div class="chrec"><b>${rek?nb(rek):'–'}</b><span>${pm?'rekord som '+pn.toLowerCase():'din rekord'}</span></div></div>
+ ${pm?`<button class="ghost" id="chpos" style="width:100%;margin-top:10px">Bytt posisjon</button><p class="mut" style="font-size:13px;margin:10px 0 0">Posisjons-challengen teller ikke på lagets toppliste.</p>`:'<div id="chtop" class="chtop"></div>'}<button class="big lime" id="chgo" style="margin-top:12px">${open?(pm?'Start '+pn.toLowerCase()+'-challenge':'Start challenge'):'Ta leksjonen først'}</button></div>`;
+ el.querySelectorAll('[data-cm]').forEach(b=>b.onclick=()=>{SFX.tap();if(b.dataset.cm==='pos'&&!S.pos)return openPos();S.chMode=b.dataset.cm;save();chHome()});if($('chpos'))$('chpos').onclick=()=>openPos();
+ $('chgo').onclick=()=>{SFX.tap();(S.lesson?f=>f():openLesson)(()=>{if(!S.tut){toast('Spill prøverunden først');startRound(M.map((_,i)=>i));return}chCount(pm?S.pos:null)})};
+ if(pm)return;
  if(S.kn){$('chtop').innerHTML='<p class="mut" style="font-size:14px;margin:12px 0 0">Henter topplista …</p>';flush().then(()=>api({handling:'toppliste',periode:'uke'})).then(r=>{if(!$('chtop'))return;$('chtop').innerHTML=r.ok?miniList(r):`<p class="mut" style="font-size:14px;margin:12px 0 0">${esc(r.melding||'')}</p>`;const a=$('chall');if(a)a.onclick=()=>openBoard()})}
  else $('chtop').innerHTML=`<button class="chjoin" id="chj"><span>🏆</span><span><b>Lagets toppliste</b><br><span class="mut">Har du fått lagkoden? Bli med.</span></span><span aria-hidden="true">→</span></button>`,$('chj').onclick=()=>openJoin()}
+function openPos(){if($('modal').hidden)lastF=document.activeElement;$('modal').hidden=false;$('msheet').setAttribute('aria-label','Velg posisjon');
+ $('msheet').innerHTML=`<h2 style="font-size:22px;margin-bottom:6px">Hvor spiller du?</h2><p class="mut" style="margin:0 0 14px;font-size:15px">Posisjons-challengen gir deg bare situasjoner fra din plass. Du kan bytte når du vil.</p><div style="display:grid;gap:10px">${Object.entries(POSN).map(([k,v])=>`<button class="chjoin posb${S.pos===k?' on':''}" data-pos="${k}" aria-pressed="${S.pos===k}"><span><b>${v[0]}</b><br><span class="mut">${v[1]} · ${posPool(k).length} momenter</span></span><span aria-hidden="true">${S.pos===k?'✓':'→'}</span></button>`).join('')}</div><button class="big alt" id="px" style="margin-top:14px">Lukk</button>`;
+ $('msheet').querySelectorAll('[data-pos]').forEach(b=>b.onclick=()=>{SFX.tap();S.pos=b.dataset.pos;S.chMode='pos';save();closeSet();chHome();toast('Posisjon: '+POSN[S.pos][0])});$('px').onclick=closeSet;$('px').focus({preventScroll:true})}
 function miniList(r){const rows=(r.rader||[]).slice(0,3);if(!rows.length)return '<p class="mut" style="font-size:14px;margin:12px 0 0">Ingen har spilt denne uka ennå. Bli den første!</p>';
  const me=r.meg&&!rows.some(x=>x.meg)?`<li class="me"><span class="pl">${r.meg.plass}</span><span class="nm">${esc(r.meg.kallenavn)}</span><b>${nb(r.meg.poeng)}</b></li>`:'';
  return `<p class="chsub">Denne uka</p><ol class="board mini">${rows.map(x=>`<li class="${x.meg?'me':''}"><span class="pl">${medal(x.plass)}</span><span class="nm">${esc(x.kallenavn)}</span><b>${nb(x.poeng)}</b></li>`).join('')}${me}</ol><button class="ghost" id="chall" style="width:100%;margin-top:4px">Se hele lista</button>`}
@@ -1096,14 +1207,14 @@ function openJoin(after){if($('modal').hidden)lastF=document.activeElement;$('mo
   if(!r.ok)return $('je').textContent=r.melding||'Det gikk ikke.';S.kn=r.kallenavn||navn;S.lagKode=null;save();SFX.ok();buzz(20);toast(med?'Kallenavnet er endret':'Du er med på topplista!');await flush();closeSet();after&&after()}}
 
 // Nedtelling og spillet
-function chCount(){A();paused=false;CH={score:0,n:0,ok:0,rk:0,best:0,miss:[],bag:[],last:null,end:0,times:[]};review=false;
- $('play').hidden=false;$('play').classList.add('chm');document.body.style.overflow='hidden';sndI();$('pcat').textContent='Challenge';$('ptit').textContent='Gjør deg klar';
- $('seg').innerHTML=`<div class="hud"><span class="htime" id="cht">4:00</span><span class="hbar"><i id="chb"></i></span><span class="hsc" id="chs">0</span></div>`;
+function chCount(pos){A();paused=false;pos=pos&&POSN[pos]?pos:null;CH={score:0,n:0,ok:0,rk:0,best:0,miss:[],bag:[],last:null,end:0,times:[],pos,ms:pos?120000:CH_MS};review=false;
+ $('play').hidden=false;$('play').classList.add('chm');document.body.style.overflow='hidden';sndI();$('pcat').textContent=pos?'Challenge · '+POSN[pos][0]:'Challenge';$('ptit').textContent='Gjør deg klar';
+ $('seg').innerHTML=`<div class="hud"><span class="htime" id="cht">${pos?'2:00':'4:00'}</span><span class="hbar"><i id="chb"></i></span><span class="hsc" id="chs">0</span></div>`;
  setup(ALL[0]);svg.querySelectorAll('g[id^="e-"],#ball').forEach(g=>g.style.opacity=.25);$('sheet').className='sheet';$('sheet').innerHTML=`<p class="ppr" style="text-align:center">Les forsvaret og velg raskt. Fart og rekker gir ekstra poeng.</p>`;
- const cd=document.createElement('div');cd.className='cdown';$('cbox').appendChild(cd);let i=3;const step=()=>{if(!CH){cd.remove();return}cd.textContent=i||'Kjør!';cd.classList.remove('go');void cd.offsetWidth;cd.classList.add('go');if(i){SFX.tick();i--;setTimeout(step,700)}else{SFX.whistle();setTimeout(()=>{cd.remove();if(CH){CH.end=performance.now()+CH_MS;chClock();chNext()}},450)}};step()}
-function chClock(){const my=CH;const tk=()=>{if(CH!==my||!CH)return;const left=CH.end-performance.now();$('cht').textContent=fmtT(left);$('chb').style.width=Math.max(0,left/CH_MS*100)+'%';$('cht').classList.toggle('hot',left<30000);
+ const cd=document.createElement('div');cd.className='cdown';$('cbox').appendChild(cd);let i=3;const step=()=>{if(!CH){cd.remove();return}cd.textContent=i||'Kjør!';cd.classList.remove('go');void cd.offsetWidth;cd.classList.add('go');if(i){SFX.tick();i--;setTimeout(step,700)}else{SFX.whistle();setTimeout(()=>{cd.remove();if(CH){CH.end=performance.now()+CH.ms;chClock();chNext()}},450)}};step()}
+function chClock(){const my=CH;const tk=()=>{if(CH!==my||!CH)return;const left=CH.end-performance.now();$('cht').textContent=fmtT(left);$('chb').style.width=Math.max(0,left/CH.ms*100)+'%';$('cht').classList.toggle('hot',left<30000);
   if(left<=0){chFinish();return}requestAnimationFrame(tk)};requestAnimationFrame(tk)}
-function pickNext(){if(!CH.pool)CH.pool=[...M1,...MX,...apneBaner().filter(id=>id!=='les-forsvaret').flatMap(id=>TD[id].M)];if(!CH.bag.length){CH.bag=CH.pool.map((_,i)=>i);for(let i=CH.bag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[CH.bag[i],CH.bag[j]]=[CH.bag[j],CH.bag[i]]}if(CH.bag[CH.bag.length-1]===CH.last&&CH.bag.length>1)CH.bag.unshift(CH.bag.pop())}
+function pickNext(){if(!CH.pool)CH.pool=CH.pos?posPool(CH.pos):[...M1,...MX,...apneBaner().filter(id=>id!=='les-forsvaret').flatMap(id=>TD[id].M)];if(!CH.bag.length){CH.bag=CH.pool.map((_,i)=>i);for(let i=CH.bag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[CH.bag[i],CH.bag[j]]=[CH.bag[j],CH.bag[i]]}if(CH.bag[CH.bag.length-1]===CH.last&&CH.bag.length>1)CH.bag.unshift(CH.bag.pop())}
  const i=CH.bag.pop();CH.last=i;let m=CH.pool[i];if(Math.random()<.5)m=mir(m);const o=[...m.o];for(let k=o.length-1;k>0;k--){const j=Math.random()*(k+1)|0;[o[k],o[j]]=[o[j],o[k]]}return {...m,o}}
 function chNext(){if(!CH)return;if(performance.now()>=CH.end)return chFinish();const m=pickNext();chosen=null;phase='intro';speed=1.7;ramp=true;pauseAt=null;holdMs=0;setup(m);$('goal').classList.remove('hit');$('keyr').style.display='none';
  $('pcat').textContent=m.cat+(CH.rk>=3?` · ${CH.rk} på rad`:'');$('ptit').textContent=m.t;$('frz').hidden=true;
@@ -1125,25 +1236,25 @@ function chAnswer(k){if(phase!=='decide'||!CH)return;phase='out';$('frz').hidden
  if(o){applyOutcome(o);ramp=false;speed=2.4;play(m.tf,m.tf+Math.min(outEnd(o),1.8),()=>setTimeout(chNext,g===2?200:550))}else setTimeout(chNext,650)}
 function chQuit(){CH=null;run++;phase='idle';$('modal').hidden=true;$('play').hidden=true;$('play').classList.remove('chm');document.body.style.overflow='';show('home')}
 function chFinish(){if(!CH)return;const c=CH;CH=null;run++;phase='idle';$('modal').hidden=true;$('play').hidden=true;$('play').classList.remove('chm');document.body.style.overflow='';
- const b0=S._badges||[];const prev=S.chBest||0,rec=c.score>prev&&c.score>0;S.chBest=Math.max(prev,c.score);S.chN=(S.chN||0)+1;const xp=c.ok*10;S.xp+=xp;if(c.n){S.days=S.days||{};S.days[today()]=(S.days[today()]||0)+1}const bnow=BADGES.filter(b=>b[2](S)).map(b=>b[0]),fresh=bnow.filter(b=>!b0.includes(b));S._badges=bnow;save();
- const res={poeng:c.score,riktige:c.ok,forsok:Math.max(1,c.n),beste_rekke:c.best,at:Date.now()};const send=c.n>0;
+ const b0=S._badges||[];const pk=c.pos;S.chPos=S.chPos||{};const prev=pk?(S.chPos[pk]||0):(S.chBest||0),rec=c.score>prev&&c.score>0;if(pk)S.chPos[pk]=Math.max(prev,c.score);else S.chBest=Math.max(prev,c.score);const rekNå=pk?S.chPos[pk]:S.chBest;S.chN=(S.chN||0)+1;const xp=c.ok*10;S.xp+=xp;if(c.n){S.days=S.days||{};S.days[today()]=(S.days[today()]||0)+1}const bnow=BADGES.filter(b=>b[2](S)).map(b=>b[0]),fresh=bnow.filter(b=>!b0.includes(b));S._badges=bnow;save();
+ const res={poeng:c.score,riktige:c.ok,forsok:Math.max(1,c.n),beste_rekke:c.best,at:Date.now()};const send=c.n>0&&!pk;
  show('res');const avg=c.times.length?(c.times.reduce((a,b)=>a+b,0)/c.times.length).toFixed(1).replace('.',','):'–';
- $('res').innerHTML=`<div class="chres"><span class="chk">Tiden er ute</span><b class="bigsc" id="bsc">0</b><p class="mut" style="margin:0">poeng</p>${rec?'<div class="lvup" style="margin:14px auto 0;max-width:260px"><small>Ny personlig rekord</small><b>Rått!</b></div>':`<p class="mut" style="margin:10px 0 0;font-size:15px">Rekorden din: ${nb(S.chBest)}</p>`}</div>
+ $('res').innerHTML=`<div class="chres"><span class="chk">${pk?POSN[pk][0]+' · ':''}Tiden er ute</span><b class="bigsc" id="bsc">0</b><p class="mut" style="margin:0">poeng</p>${rec?'<div class="lvup" style="margin:14px auto 0;max-width:260px"><small>Ny personlig rekord</small><b>Rått!</b></div>':`<p class="mut" style="margin:10px 0 0;font-size:15px">${pk?'Rekorden din som '+POSN[pk][0].toLowerCase():'Rekorden din'}: ${nb(rekNå)}</p>`}</div>
  <div class="rgrid"><div class="stat"><b>${c.ok}/${c.n}</b><span>riktige</span></div><div class="stat"><b>${c.best}</b><span>beste rekke</span></div><div class="stat"><b>${avg} s</b><span>snitt på riktige</span></div></div>
- <div class="card" style="text-align:left"><div class="row" style="justify-content:space-between"><h2 style="font-size:19px">Lagets toppliste</h2><span class="mut" style="font-size:13px">denne uka</span></div><div id="rboard" style="margin-top:8px">${S.kn?'<p class="mut">Sender resultatet …</p>':''}</div></div>
+ <div class="card" style="text-align:left"><div class="row" style="justify-content:space-between"><h2 style="font-size:19px">${pk?'Din posisjon':'Lagets toppliste'}</h2><span class="mut" style="font-size:13px">${pk?POSN[pk][0].toLowerCase():'denne uka'}</span></div><div id="rboard" style="margin-top:8px">${S.kn?'<p class="mut">Sender resultatet …</p>':''}</div></div>
  ${fresh.length?`<p class="sech" style="text-align:left">Nye merker</p>`+fresh.map((f,i)=>{const b=BADGES.find(x=>x[0]===f);return `<div class="card nb" style="animation-delay:${.3+i*.2}s">${b[3]}<div><b style="font:600 17px 'Space Grotesk'">${b[0]}</b><br><span class="mut" style="font-size:14px">${b[1]}</span></div></div>`}).join(''):''}
  ${c.miss.length?`<p class="sech" style="text-align:left">Lær av bommene</p>`+c.miss.slice(0,5).map(x=>`<div class="card lmiss"><b>${esc(x.t)}</b><p>${esc(x.hint)}</p><span>Beste valg: <b>${esc(x.best)}</b></span></div>`).join(''):''}
  <div style="display:grid;gap:12px;margin-top:20px"><button class="big lime" id="chag">Spill igjen</button><button class="big alt" id="rh">Til hjem</button></div>
  <p class="mut" style="font-size:13px;text-align:center;margin:12px 0 0">+${xp} XP til nivået ditt</p>`;
  const st=performance.now(),cnt=now=>{const u=Math.min(1,(now-st)/900);if(!$('bsc'))return;$('bsc').textContent=nb(Math.round(c.score*(1-(1-u)**3)));if(u<1)requestAnimationFrame(cnt);else if(rec){SFX.ok();buzz([30,60,30])}};requestAnimationFrame(cnt);
- $('chag').onclick=()=>{SFX.tap();chCount()};$('rh').onclick=()=>show('home');
+ $('chag').onclick=()=>{SFX.tap();chCount(pk)};$('rh').onclick=()=>show('home');
  const rb=()=>$('rboard');
  const joinCard=()=>{rb().innerHTML=`<p class="mut" style="margin:0 0 10px;font-size:15px">Har du fått lagkoden? Bli med, så kommer resultatet ditt på lista.</p><button class="big" id="rjoin">Bli med på topplista</button>`;$('rjoin').onclick=()=>openJoin(()=>{if(S.kn)submit()})};
  const submit=async()=>{rb().innerHTML='<p class="mut">Sender resultatet …</p>';const r=await api({handling:'resultat',...res,at:undefined});if(!rb())return;
   if(r.ok){rb().innerHTML=(r.meg?`<p style="margin:0 0 8px;font:600 16px 'Space Grotesk'">Du er nr. ${r.meg.plass} denne uka${r.meg.poeng>c.score?` (beste: ${nb(r.meg.poeng)})`:''}</p>`:'')+boardHtml(r)}
   else if(r.feil==='nett'){S.koe=[...(S.koe||[]),res].slice(-10);save();rb().innerHTML='<p class="mut">Ingen nett nå. Resultatet sendes neste gang du åpner appen med nett.</p>'}
   else if(r.feil==='ukjent_spiller')joinCard();else rb().innerHTML=`<p class="mut">${esc(r.melding||'')}</p>`};
- if(!send)rb().innerHTML='<p class="mut">Ingen svar denne gangen, så ingenting å sende.</p>';else if(S.kn)submit();else joinCard()}
+ if(pk)rb().innerHTML='<p class="mut" style="margin:0">Posisjons-challengen er for å drille din plass, og den teller ikke på lagets toppliste. Vil du på lista, spiller du «Hele spillet».</p>';else if(!send)rb().innerHTML='<p class="mut">Ingen svar denne gangen, så ingenting å sende.</p>';else if(S.kn)submit();else joinCard()}
 
 function openLeave(){$('modal').hidden=false;$('msheet').setAttribute('aria-label','Forlat topplista');$('msheet').innerHTML=`<h2 style="font-size:22px">Forlate topplista?</h2><p class="mut" style="margin:6px 0 16px">Kallenavnet ditt og alle poengene dine fra challengen slettes fra lagets liste. Fremgangen i appen beholder du.</p><p class="jerr" id="le" role="alert"></p><div style="display:grid;gap:10px"><button class="big danger2" id="ly">Forlat og slett</button><button class="big alt" id="ln2">Avbryt</button></div>`;
  $('ln2').onclick=()=>openSet();$('ln2').focus({preventScroll:true});$('ly').onclick=async()=>{$('ly').disabled=true;const r=await api({handling:'slett-meg'});$('ly').disabled=false;if(!r.ok&&r.feil==='nett')return $('le').textContent=r.melding;S.kn=null;S.kk=null;S.koe=[];save();closeSet();toast('Du er fjernet fra topplista')}}

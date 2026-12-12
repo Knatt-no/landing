@@ -155,7 +155,7 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:0;l
 .dia .du{fill:var(--glod);font-size:6.6px}
 .dia .arr{fill:none;stroke:var(--lime);stroke-width:2;filter:drop-shadow(0 0 1px var(--blekk));stroke-dasharray:4 3;stroke-linecap:round}
 .dia .key{fill:none;stroke:var(--lime);stroke-width:2;stroke-dasharray:3 2;filter:drop-shadow(0 0 1px var(--blekk))}
-.hero{width:100%;aspect-ratio:3/4;max-height:46dvh;object-fit:cover;object-position:50% 8%;border-radius:20px;margin:4px 0 16px;background:var(--card)}
+.hero{width:100%;aspect-ratio:3/4;max-height:46dvh;object-fit:cover;object-position:50% 8%;border-radius:20px;margin:4px 0 16px;background:var(--card)}.hero.wide{aspect-ratio:4/3;object-position:50% 50%}
 .loop{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 14px}
 .loop div{background:var(--card);border-radius:16px;padding:14px 12px;font:700 18px 'Space Grotesk';animation:lp 4s infinite}
 .loop div span{display:block;font:500 14px 'Inter';color:inherit;opacity:.72;margin-top:2px}
@@ -841,7 +841,7 @@ const DIA2={
  linje:dsvg('Linja står bak deg. Du holder kontakt og stenger innspillet',`${pl(130,114,'da')}${pl(106,64,'da','',ring)}${pl(104,88,'ad','',``,1)}${pl(138,88,'ad','5')}${lab(176,50,'Steng innspillet')}`)};
 const HERO='<img class="hero" src="lesson-hero.webp" alt="Illustrasjon av en håndballspiller i hopp med ballen over hodet">';
 const LES2=[
- {k:'Leksjon 2 · 1 minutt',h:'Bakspiller og kant',b:HERO,p:'Back og kant spiller sammen på samme side. Fire ting å ha i hodet før momentene.'},
+ {k:'Leksjon 2 · 1 minutt',h:'Bakspiller og kant',b:'<img class="hero wide" src="hero-kant.webp" alt="Illustrasjon av en kantspiller i blå drakt som stuper inn mot mål med ballen">',p:'Back og kant spiller sammen på samme side. Fire ting å ha i hodet før momentene.'},
  {k:'1 av 4',h:'Angrip mellomrommet',b:DIA2.gap,p:'Løper du rett på en forsvarer, slipper hun å velge. Angriper du rommet mellom to, må begge ta stilling til deg.',t:'Angrip <b>mellom to</b>, ikke rett på én.'},
  {k:'2 av 4',h:'To på deg? Én er fri.',b:DIA2.to,p:'Trekker du to forsvarere, står en lagvenninne alene. Ofte er det kanten.',t:'To på deg → <b>spill til den frie.</b>'},
  {k:'3 av 4',h:'Kanten holder bredden',b:DIA2.bredde,p:'Som kant står du bredt og venter. Løper du inn, tar du rommet fra back og slipper forsvareren løs.',t:'Kant → <b>hold bredden og vær klar.</b>'},

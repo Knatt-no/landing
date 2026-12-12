@@ -1,6 +1,6 @@
 // Knatt-kunnskap: appskallet fungerer uten nett etter første besøk.
 // Sider: vis lagret versjon med én gang, hent ny i bakgrunnen (stale-while-revalidate).
-const C='knatt-kunnskap-v16';
+const C='knatt-kunnskap-v17';
 const SHELL=['./','index.html','manifest.webmanifest','fonts.css','icon-192.png','icon-512.png','icon-180.png','icon-maskable-512.png','lesson-hero.webp','hero-kant.webp','hero-linja.webp','hero-forsvar.webp','spr-a.webp','spr-d.webp','spr-k.webp','celebrate.webp',
  'fonts/Inter-latin-85f3b6.woff2','fonts/Inter-latin-ext-8db985.woff2','fonts/SpaceGrotesk-latin-a57c94.woff2','fonts/SpaceGrotesk-latin-ext-e911c2.woff2'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});

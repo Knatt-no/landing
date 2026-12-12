@@ -83,7 +83,7 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.03em;margin:0;l
 .node .bn{font:700 11px 'Space Grotesk';letter-spacing:.06em;text-transform:uppercase;color:var(--lime);display:block;margin-bottom:2px}
 .node.lock .bn{color:var(--mut)}
 .bbar{height:5px;border-radius:3px;background:var(--card2);margin-top:7px;overflow:hidden}.bbar i{display:block;height:100%;background:var(--lime);border-radius:3px}
-.bsek{margin-top:28px}
+.bsek{margin-top:28px}.bsek.lock{margin-top:12px}
 .bban{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;background:var(--card);border-radius:20px;padding:14px 16px;box-shadow:inset 4px 0 0 var(--bc)}
 .bban .bnr{grid-row:span 2;width:44px;height:44px;border-radius:14px;background:var(--bc);color:var(--blekk);display:grid;place-items:center;font:700 20px 'Space Grotesk'}
 .bban .bn{font:700 11px 'Space Grotesk';letter-spacing:.06em;text-transform:uppercase;color:var(--mut);grid-column:2}
@@ -304,6 +304,36 @@ text.du{fill:var(--glod);font:700 6.6px 'Space Grotesk';text-anchor:middle}
 .chres{text-align:center;padding-top:18px}.bigsc{display:block;font:700 72px/1 'Space Grotesk';font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin-top:12px;color:var(--lime)}
 .lmiss{text-align:left;margin-bottom:8px}.lmiss>b{font:600 16px 'Space Grotesk'}.lmiss p{margin:4px 0 6px;font-size:14px;color:var(--bein)}.lmiss span{font-size:13px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){.cdown.go,.verd,.hsc.bump,.htime.hot{animation:none}}
+#txr{position:fixed;inset:0;margin:0 auto;max-width:520px;z-index:31;background:var(--natt);display:flex;flex-direction:column;padding-top:var(--sat);overscroll-behavior:none}
+.twrap{flex:1;overflow-y:auto;padding:4px 18px calc(var(--sab) + 24px)}
+.tsc{display:flex;gap:12px;align-items:center;margin:6px 0 14px}
+.tsc small{font:600 13px 'Space Grotesk';color:var(--mut)}
+.tcard h2{font-size:24px;line-height:1.12;margin:2px 0 0}
+.tic{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:var(--uc);color:var(--blekk)}
+.tic svg{width:28px;height:28px}
+.tic.big{width:76px;height:76px;border-radius:24px;margin:14px auto 14px}.tic.big svg{width:40px;height:40px}
+.tp{font-size:18px;line-height:1.5;margin:0 0 16px;background:var(--card);border-radius:18px;padding:14px 16px}
+.tqh{font:600 14px 'Space Grotesk';color:var(--lime);margin:0 0 8px}
+.topts{display:grid;gap:10px}
+.topt{min-height:58px;border-radius:16px;border:2px solid #ffffff1f;background:var(--card2);color:var(--bein);font:600 17px/1.25 'Space Grotesk';text-align:left;padding:10px 14px;box-shadow:0 4px 0 #0b0d11;transition:transform .08s,opacity .2s}
+.topt:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #0b0d11}
+.topt:disabled{opacity:.5}
+.topt.r2{background:var(--lime);color:var(--blekk);border-color:var(--lime);opacity:1}
+.topt.r1{background:var(--drom);color:var(--bein);border-color:var(--drom);opacity:1}
+.topt.r0{background:var(--glod);color:var(--blekk);border-color:var(--glod);opacity:1}
+.topt.right{border-color:var(--lime);opacity:1}
+.tfb{margin-top:16px;border-radius:20px;padding:14px 16px;animation:rise .32s cubic-bezier(.2,1.25,.4,1);color:var(--blekk)}
+.tfb.ok{background:var(--lime-l)}.tfb.mid{background:var(--drom-l)}.tfb.bad{background:var(--glod-l)}
+.tfb.ok h3{color:var(--lime-d)}.tfb.mid h3{color:var(--drom-d)}.tfb.bad h3{color:var(--glod-dd)}
+.txp{margin-left:auto;font:700 15px 'Space Grotesk';color:var(--lime-d)}
+.tend{text-align:center}.tend .card{text-align:left}.tend .sech{text-align:left}
+.utc{display:flex;gap:12px;align-items:center;width:100%;background:var(--card);border:0;border-radius:18px;padding:12px 14px;color:var(--bein);text-align:left;margin-bottom:10px;min-height:76px}
+.uti{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--uc);color:var(--blekk)}.uti svg{width:26px;height:26px}
+.utt{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.utt b{font:600 16px 'Space Grotesk'}.utt>span:not(.utp){font-size:13.5px;color:var(--mut)}
+.utp{height:5px;background:var(--card2);border-radius:9px;overflow:hidden;margin-top:7px}.utp i{display:block;height:100%;background:var(--uc)}
+.utn{font:700 14px 'Space Grotesk';color:var(--mut);flex:none}.utn svg{width:24px;height:24px;color:var(--lime)}
+.lic{width:116px;height:116px;border-radius:32px;display:grid;place-items:center;background:var(--card);color:var(--lime);margin:8px 0 18px}.lic svg{width:60px;height:60px}
+#txr[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -348,6 +378,7 @@ text.du{fill:var(--glod);font:700 6.6px 'Space Grotesk';text-anchor:middle}
   <div id="miss"></div><div id="inst"></div>
   <p class="sech" id="temah">Banekartet</p>
   <div id="kart"></div>
+  <p class="sech" id="uth">Utenfor banen</p><p class="mut" style="margin:-4px 2px 12px;font-size:14px">Hode, kropp og regler. Ingen bane, bare deg og valgene.</p><div id="ut"></div>
   
  </section>
 
@@ -385,6 +416,11 @@ text.du{fill:var(--glod);font:700 6.6px 'Space Grotesk';text-anchor:middle}
  <div class="phead"><small id="pcat"></small><h2 id="ptit"></h2></div>
  <div class="cbox" id="cbox"><svg id="court" viewBox="0 -6 240 156" preserveAspectRatio="xMidYMin meet" role="img" aria-label="Håndballbane sett ovenfra, angrep mot mål øverst"></svg><div class="flash" id="flash"></div><div class="frz" id="frz" hidden>Frys!</div></div>
  <div class="sheet" id="sheet" aria-live="polite"></div>
+</section>
+
+<section id="txr" hidden aria-label="Utenfor banen">
+ <div class="ptop"><button class="ibtn" id="tq" aria-label="Lukk"><svg viewBox="0 0 24 24" stroke="#F0EFEC" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="seg" id="tseg"></div><span style="width:48px"></span></div>
+ <div class="twrap" id="twrap"></div>
 </section>
 
 <div class="modal" id="modal" hidden><div class="msheet" id="msheet" role="dialog" aria-modal="true" aria-label="Innstillinger"></div></div>
@@ -678,7 +714,166 @@ const MG=[
  o:[['Langt pass til kanten',2,'Du så fram med én gang. Kanten tok imot alene og fikk en enkel kontring.',{D1:[[.6,30,138],[1,34,146]]},[[0,'K'],[.9,'D1']]],
     ['Gi ballen til nærmeste forsvarer',1,'Trygt, men kontringen var borte.',{D4:[[.4,130,30]]},[[0,'K'],[.5,'D4']]],
     ['Hold ballen og vent',0,'Motstanderne rakk tilbake. Ingen kontring.',{VB:[[.8,60,100]],MB:[[.8,120,110]]},null]]}];
-const ALL=[...M1,...MX,...MK,...ML,...MF,...MS,...MG];
+const MV=[
+{id:'v1',cat:'Valg før ballen',t:'Pasningen kommer',you:'HB',tf:3,
+ p:'Midtbacken snur seg mot deg og skal spille. Du står langt ute på høyre back.',
+ intro:{VB:[[0,58,124],[3,60,124]],MB:[[0,120,140],[1.4,122,134],[3,134,128]],HB:[[0,184,124],[3,186,130]],D5:[[0,174,80],[1.6,174,80],[3,178,86]]},
+ ball:[[0,'VB'],[1,'VB'],[1.4,'MB'],[3,'MB']],kt:2.3,call:'Hun skal spille nå.',cue:'Midtbacken ser mot deg og skal spille. Forsvareren foran deg har tatt et steg ut, så rommet mellom de to forsvarerne er åpent.',key:'MB',hint:'Start løpet før pasningen og løp mot rommet. Da tar du imot i fart, og forsvaret rekker ikke å stille seg.',
+ o:[['Løp nå, rett mot forsvareren',0,'Du tar imot rett foran henne. Hun står klar og stopper deg, og du må spille tilbake.',{HB:[[.6,180,102]],D5:[[.6,178,86]]},[[0,'MB'],[.6,'HB'],[1.1,'HB'],[1.6,'MB']]],
+    ['Vent og ta imot stående',1,'Du får ballen trygt, men står stille langt ute. Forsvareren rekker å komme ut, og du er ingen trussel.',{D5:[[.7,180,94]]},[[0,'MB'],[.6,'HB']]],
+    ['Løp nå, inn i luka',2,'Du startet før pasningen og møtte ballen i full fart i rommet. Forsvarerne kom for sent, og du scoret.',{HB:[[.4,176,114],[.8,164,98],[1.2,156,82]],D4:[[.8,136,90]],K:[[1.1,136,12]]},[[0,'MB'],[.6,'HB'],[1.2,'HB'],[1.6,108,-3]]]]},
+{id:'v2',cat:'Valg før ballen',t:'Ballen er i lufta',you:'VB',tf:3,
+ p:'Midtbacken har spilt ballen til deg. Den er fortsatt i lufta.',
+ intro:{MB:[[0,120,140],[1.3,122,134],[2.4,118,128],[3,104,114]],VB:[[0,58,124],[3,60,120]],D2:[[0,66,80],[2.2,66,82],[3,64,94]],D3:[[0,102,88],[3,100,90]]},
+ ball:[[0,'HB'],[.8,'HB'],[1.3,'MB'],[2.4,'MB'],[3.4,'VB']],kt:2.3,call:'Hun kommer ut i fart.',cue:'Forsvareren foran deg løper ut mot deg. Midtbacken løper videre inn i rommet hun forlater.',key:'D2',hint:'Se på forsvaret mens ballen er i lufta, og se så ballen inn i hendene. Da vet du hva du skal gjøre når du har den.',
+ o:[['Se bare på ballen',1,'Du tar imot sikkert. Men når du ser opp, står hun allerede på deg. Du må spille tilbake.',{D2:[[.5,62,100]],D3:[[.7,90,96]],MB:[[.8,108,118]]},[[0,90,117],[.4,'VB'],[1,'VB'],[1.5,'MB']]],
+    ['Skyt så fort du får den',0,'Du bestemte deg uten å se. Hun står rett foran deg og blokkerer skuddet.',{D2:[[.4,62,100]]},[[0,90,117],[.4,'VB'],[.55,'VB'],[.75,'D2'],[1.2,38,130]]],
+    ['Se forsvaret, så ballen inn',2,'Du så henne komme før ballen var framme. Du spilte rett videre til midtbacken i rommet, og hun scoret.',{D2:[[.5,62,100]],MB:[[.5,94,104],[.9,84,96]],D3:[[.8,104,86]],K:[[1,106,5]]},[[0,90,117],[.35,'VB'],[.45,'VB'],[.8,'MB'],[1,'MB'],[1.4,132,-3]]]]},
+{id:'v3',cat:'Valg før ballen',t:'Ballen kommer til deg',you:'MB',tf:3,
+ p:'Venstre back skal spille til deg. Forsvareren rett foran deg har ikke bestemt seg ennå.',
+ intro:{MB:[[0,120,140],[1.2,124,138],[3,132,130]],VB:[[0,58,124],[1.2,60,122],[3,68,118]],HB:[[0,184,124],[3,182,118]],D4:[[0,138,88],[3,136,90]]},
+ ball:[[0,'MB'],[.6,'MB'],[1.1,'VB'],[3,'VB']],kt:2.3,call:'Går hun ut?',cue:'Forsvareren foran deg kan gå ut på deg eller bli stående ved linja. Det ser du først når ballen kommer.',key:'D4',hint:'Ha to til fire muligheter klare før du tar imot. Velg mellom dem når du ser hva forsvaret gjør.',
+ o:[['Spill til linja uansett',0,'Du hadde bestemt deg på forhånd. Forsvareren ble stående ved linja og tok pasningen.',{MB:[[.5,132,120]],D4:[[.6,133,90]]},[[0,'VB'],[.45,'MB'],[.6,'MB'],[.85,'D4'],[1.2,'D4']]],
+    ['Ta imot og les forsvareren',2,'Hun ble stående ved linja. Du så det, satte opp farten og gikk gjennom i rommet ved siden av henne.',{MB:[[.45,132,120],[.9,150,100],[1.2,152,78]],D5:[[1,172,84]],K:[[1.2,136,12]]},[[0,'VB'],[.45,'MB'],[1.2,'MB'],[1.6,108,-3]]],
+    ['Spill rett videre til høyre',1,'Pasningen går før noen forsvarer er trukket ut. Høyre back møter et samlet forsvar.',{D5:[[.6,178,92]],HB:[[.6,182,112]]},[[0,'VB'],[.45,'MB'],[.5,'MB'],[.9,'HB']]]]},
+{id:'v4',cat:'Valg før ballen',t:'Back har ballen',you:'HK',tf:3,
+ p:'Du står i hjørnet på høyre kant. Back har akkurat fått ballen langt ute.',
+ intro:{HB:[[0,184,124],[1.3,186,126],[3,188,124]],HK:[[0,222,38],[3,226,32]],D6:[[0,206,46],[3,206,48]],D5:[[0,174,80],[3,176,84]]},
+ ball:[[0,'MB'],[.8,'MB'],[1.3,'HB'],[3,'HB']],kt:2.3,call:'Back har ikke gått ennå.',cue:'Back står langt ute og har ikke begynt å angripe. Forsvareren din står og venter.',key:'HB',hint:'Start løpet når back går på og trekker forsvareren. Da kommer du og ballen fram samtidig, og du tar imot i fart.',
+ o:[['Bli stående i hjørnet',1,'Du får ballen, men uten fart og fra spiss vinkel. Keeperen tar skuddet.',{HB:[[.5,192,104]],D6:[[.6,212,46]],K:[[.6,132,8]]},[[0,'HB'],[.5,'HB'],[.85,'HK'],[1.1,'HK'],[1.5,'K']]],
+    ['Løp inn når back går på',2,'Back trakk forsvareren inn. Du løp akkurat da, skar inn bak henne og scoret fra god vinkel.',{HB:[[.5,204,110]],D5:[[.5,166,94]],D6:[[.6,204,94]],HK:[[.4,226,34],[.9,206,54],[1.2,182,78]],K:[[.9,137,2]]},[[0,'HB'],[.6,'HB'],[.95,'HK'],[1.15,'HK'],[1.5,108,-3]]],
+    ['Løp inn mot vinkelen nå',0,'Du kom fram før ballen og står stille. Forsvareren dekker både deg og back, så back må spille tilbake.',{HK:[[.6,214,58]],D6:[[.7,198,64]],HB:[[.5,194,104],[1.1,190,112]],D5:[[.6,180,88]]},[[0,'HB'],[.9,'HB'],[1.4,'MB']]]]},
+{id:'v5',cat:'Valg før ballen',t:'Uten ball på back',you:'VB',tf:3,
+ p:'Du står uten ball på venstre back. Midtbacken har ballen og ser etter et rom på din side.',
+ intro:{VB:[[0,58,124],[1.2,64,120],[3,76,114]],D2:[[0,66,80],[3,74,84]],D3:[[0,102,88],[3,100,88]],MB:[[0,120,140],[1.3,120,134],[3,112,124]]},
+ ball:[[0,'HB'],[.8,'HB'],[1.3,'MB'],[3,'MB']],kt:2.3,call:'Hun står inne ved deg.',cue:'Du har kommet inn mot midten. Forsvareren din har fulgt med og står tett ved rommet midtbacken vil bruke.',key:'D2',hint:'Uten ball kan du lage rom for andre. Går du bredt, må forsvareren din følge med, og rommet blir større.',
+ o:[['Kom inn mot midtbacken',0,'Du tok med deg forsvareren inn i rommet. Nå står fire spillere der, og midtbacken må stoppe.',{VB:[[.6,90,106]],D2:[[.6,84,90]],MB:[[.6,110,118]]},null],
+    ['Gå bredt ut mot sidelinja',2,'Forsvareren måtte følge deg ut. Rommet mellom henne og naboen ble stort, og midtbacken gikk gjennom og scoret.',{VB:[[.7,46,118]],D2:[[.7,58,90]],D3:[[.5,98,90]],MB:[[.5,92,112],[1,78,84]],K:[[1.1,104,5]]},[[0,'MB'],[1,'MB'],[1.4,132,-3]]],
+    ['Bli stående der du er',1,'Rommet er trangt. Midtbacken skyter fra ni meter, og keeperen tar skuddet.',{MB:[[.6,106,116]],D3:[[.5,100,98]],K:[[.6,114,10]]},[[0,'MB'],[.6,'MB'],[1.1,'K']]]]}];
+const MJ=[
+{id:'j1',cat:'Trekk og send',t:'Neste ledd i kjeden',you:'MB',tf:3,
+ p:'Venstre back gjør et pådrag, og forsvareren foran deg går ut for å hjelpe. Nå får du ballen.',
+ intro:{VB:[[0,58,124],[1.2,70,108],[2,72,106],[3,70,112]],D2:[[0,66,80],[1.2,62,90],[3,58,94]],D3:[[0,102,88],[1.4,84,96],[3,82,98]],MB:[[0,120,140],[2,120,128],[3,118,116]],L:[[0,120,80],[3,160,74]],D4:[[0,138,88],[3,148,88]],D5:[[0,174,80],[3,176,84]],HB:[[0,184,124],[3,186,118]]},
+ ball:[[0,'VB'],[1.9,'VB'],[2.35,'MB'],[3,'MB']],kt:2.2,call:'Hun er ute hos backen.',cue:'Forsvareren foran deg er ute hos venstre back. Luka foran deg er åpen.',key:'D3',hint:'Pådraget til venstre back var første ledd. Nå er det din tur: gå mot mål, så må neste forsvarer ta deg.',
+ o:[['Spill rett videre til høyre',1,'Ballen går fort, men ingen måtte ta deg. Forsvareren foran høyre back er klar og møter henne.',{HB:[[.7,184,112]],D5:[[.6,178,94]]},[[0,'MB'],[.5,'HB']]],
+    ['Spill tilbake til venstre back',0,'To forsvarere står rundt henne. Pasningen blir snappet, og luka foran deg lukker seg.',{D3:[[.3,88,102]]},[[0,'MB'],[.4,'D3']]],
+    ['Gå mot mål i luka',2,'Forsvareren til høyre måtte forlate plassen sin for å stoppe deg. Da kom høyre back fri i fart.',{MB:[[.5,120,100]],D4:[[.5,136,84]],HB:[[.5,180,108],[1.1,166,98]],K:[[1.2,134,8]]},[[0,'MB'],[.5,'MB'],[.8,'HB'],[1.1,'HB'],[1.45,108,-3]]]]},
+{id:'j2',cat:'Trekk og send',t:'To mot én med linja',you:'HB',tf:3,
+ p:'Du får ballen på høyre back. Linjespilleren står bak forsvareren foran deg.',
+ intro:{MB:[[0,120,140],[3,128,130]],L:[[0,120,80],[1.5,160,72],[3,170,68]],D4:[[0,138,88],[3,140,90]],D5:[[0,174,80],[3,174,84]],HB:[[0,184,124],[1.4,186,128],[3,184,114]]},
+ ball:[[0,'MB'],[1.4,'MB'],[1.9,'HB'],[3,'HB']],kt:2.2,call:'Hun holder linja.',cue:'Forsvareren foran deg står hjemme og passer på linja bak seg.',key:'D5',hint:'To mot én med linja virker bare når du truer mål. Må forsvareren ut på deg, er linja fri bak henne.',
+ o:[['Spill inn til linja nå',0,'Forsvareren står mellom deg og linja. Hun tar pasningen.',{D5:[[.3,174,92]]},[[0,'HB'],[.4,'D5']]],
+    ['Tru mål, så inn til linja',2,'Du gikk mot mål, og forsvareren måtte ut på deg. Da sto linja fri bak henne.',{HB:[[.5,186,108]],D5:[[.5,198,98]],L:[[.6,162,70]],K:[[1.1,136,8]]},[[0,'HB'],[.5,'HB'],[.75,'L'],[1.05,'L'],[1.4,106,-3]]],
+    ['Spill tilbake til midtbacken',1,'Trygt, men forsvareren måtte ikke flytte seg. Dere starter på nytt.',{},[[0,'HB'],[.6,'MB']]]]},
+{id:'j3',cat:'Trekk og send',t:'Følg pasningen',you:'VB',tf:3,
+ p:'Forsvareren gikk høyt ut på deg, og du spilte til midtbacken. Nå har du ikke ballen.',
+ intro:{MB:[[0,120,140],[1.4,118,132],[3,112,120]],VB:[[0,58,124],[1.2,56,118],[2.2,52,120],[3,52,120]],D2:[[0,66,80],[1.4,62,96],[2.2,58,104],[3,68,100]],D3:[[0,102,88],[3,100,90]]},
+ ball:[[0,'MB'],[.8,'MB'],[1.25,'VB'],[2.2,'VB'],[2.65,'MB'],[3,'MB']],kt:2.3,call:'Hun ser på ballen.',cue:'Forsvareren som gikk ut på deg, snur seg og ser etter ballen. Bak henne er det tomt.',key:'D2',hint:'Etter pasningen er du ikke ferdig. Gå videre, så blir du et nytt valg, og kjeden fortsetter.',
+ o:[['Løp inn mot midtbacken',0,'Du løper inn der midtbacken skal gå, og forsvareren følger med deg. Nå har midtbacken to forsvarere mot seg.',{VB:[[.8,92,112]],D2:[[.4,70,96],[.8,80,98]],D3:[[.6,104,100]]},null],
+    ['Gå forbi henne og få den igjen',2,'Hun så etter ballen og slapp deg. Du gikk forbi på baksiden og inn i luka, fikk ballen tilbake og scoret.',{VB:[[.3,50,96],[.6,62,84],[.9,78,84]],D2:[[.5,68,101],[.9,62,104]],MB:[[.4,96,118]],K:[[1,104,10]]},[[0,'MB'],[.5,'MB'],[.9,'VB'],[1.1,'VB'],[1.45,132,-3]]],
+    ['Gå tilbake til plassen din',1,'Du er klar for en ny pasning, men ingen forsvarer måtte følge deg. Kjeden stopper opp.',{VB:[[.8,58,128]],D2:[[.8,64,90]]},null]]},
+{id:'j4',cat:'Trekk og send',t:'Hun presser høyt',you:'MB',tf:3,
+ start:{D1:[38,50],D2:[76,72],D3:[120,106],D4:[120,80],D5:[164,72],D6:[202,50],L:[144,74]},
+ p:'De spiller med én forsvarer høyt foran de fem andre. Hun går rett på deg når du får ballen.',
+ intro:{VB:[[0,58,124],[3,60,118]],MB:[[0,120,140],[1.5,120,132],[3,120,124]],D3:[[0,120,106],[1.5,120,106],[3,120,108]],HB:[[0,184,124],[3,184,116]]},
+ ball:[[0,'VB'],[1,'VB'],[1.5,'MB'],[3,'MB']],kt:2.2,call:'Hun presser, fem venter.',cue:'Eneren presser deg, og de fem bak henne står jevnt fordelt. Ingen er ute av posisjon.',key:'D3',hint:'Står forsvaret i balanse, finnes det ingen sjanse ennå. Flytt ballen raskt videre og vent til noen må flytte seg.',
+ o:[['Spill raskt videre til høyre',2,'Eneren er spilt ut av situasjonen. Høyre back får ballen med god plass, og forsvaret må flytte seg.',{HB:[[.6,182,110],[1.2,176,102]],D3:[[.9,140,114]],D5:[[1.2,170,86]]},[[0,'MB'],[.5,'HB'],[1.2,'HB']]],
+    ['Skudd over eneren',0,'Hun står rett foran deg med armene oppe. Skuddet går i blokken.',{},[[0,'MB'],[.25,'D3'],[.8,150,134]]],
+    ['Finte og gå forbi henne',1,'Det kan gå, men bak henne står fem forsvarere klare. Du kommer forbi og møter en ny vegg.',{MB:[[.3,110,118],[.8,106,100]],D3:[[.2,132,110]],D4:[[.8,118,86]]},null]]},
+{id:'j5',cat:'Trekk og send',t:'Hun går med linja',you:'HK',tf:3,
+ p:'Du går inn med ballen fra høyre kant. Linja flytter seg ut, og forsvareren hennes går med henne.',
+ intro:{HB:[[0,184,124],[3,192,120]],HK:[[0,222,38],[1.3,224,46],[3,204,84]],D6:[[0,206,46],[1.5,212,54],[3,214,66]],L:[[0,120,80],[1.6,156,72],[3,172,64]],D5:[[0,174,80],[1.6,180,78],[3,186,74]],D4:[[0,138,88],[3,142,88]],MB:[[0,120,140],[1.5,128,132],[3,150,116]]},
+ ball:[[0,'HB'],[.9,'HB'],[1.35,'HK'],[3,'HK']],kt:2.3,call:'Hun går med linja.',cue:'Forsvareren går med linja ut mot deg. Luka mellom henne og naboen er stor.',key:'D5',hint:'Slipper ingen linja, blir noen andre fri. Se etter den som kommer i fart.',
+ o:[['Spill inn til linja',0,'Forsvareren gikk med linja og står mellom dere. Hun tar pasningen.',{},[[0,'HK'],[.4,'D5']]],
+    ['Spill til midtbacken i fart',2,'Midtbacken kom i fart inn i luka mellom de to. Ingen rakk å ta henne.',{MB:[[.45,164,104],[.8,168,96]],K:[[1,134,8]]},[[0,'HK'],[.45,'MB'],[.8,'MB'],[1.15,108,-3]]],
+    ['Spill tilbake til høyre back',1,'Trygt, men ingen måtte flytte seg. Midtbacken var fri akkurat nå.',{},[[0,'HK'],[.6,'HB']]]]}
+];
+const MO=[
+{id:'o1',cat:'Finn overtallet',t:'Én pasning til',you:'VB',tf:3,
+ p:'Dere er seks mot fem. Du får ballen på venstre back. Forsvaret har flyttet seg mot deg.',
+ out:['D6'],start:{D1:[40,50],D2:[74,80],D3:[120,90],D4:[164,82],D5:[192,74],L:[142,72]},
+ intro:{VB:[[0,58,124],[1.2,58,120],[3,62,108]],D2:[[0,74,80],[1.4,74,84],[3,68,94]],D1:[[0,40,50],[3,36,56]],D3:[[0,120,90],[3,104,92]],D4:[[0,164,82],[3,152,88]],D5:[[0,192,74],[1.4,210,52],[2.2,208,56],[3,200,66]],HB:[[0,184,124],[1.5,184,116],[3,184,106]]},
+ ball:[[0,'MB'],[.7,'MB'],[1.2,'VB'],[3,'VB']],kt:2.2,call:'Hun dekker to.',cue:'Forsvareren til høyre står mellom høyre back og kanten. Hun rekker begge.',key:'D5',hint:'Overtallet er på høyre side, men ingen er fri ennå. Står det en forsvarer som rekker kanten, spiller du én pasning til.',
+ o:[['Luftpasning til høyre kant',1,'Riktig side, men ballen henger lenge i lufta. Forsvareren rekker ut, og kanten får en spiss vinkel.',{D5:[[.9,212,48]],HK:[[.9,224,42]]},[[0,'VB'],[1,'HK']]],
+    ['Skudd fra ni meter',0,'Forsvareren står rett foran deg. Skuddet går i blokken.',{},[[0,'VB'],[.3,'D2'],[.8,44,128]]],
+    ['Pasning til midtbacken',2,'Ballen går mot overtallet. Forsvareren i midten går ut, og hun til høyre blir hos kanten. Høyre back er fri.',{MB:[[.4,124,120]],D3:[[.6,114,98]],D4:[[.8,130,100]],D5:[[1.2,210,52]],HB:[[1.3,180,102]],K:[[1.5,131,5]]},[[0,'VB'],[.45,'MB'],[.7,'MB'],[1.15,'HB'],[1.3,'HB'],[1.65,107,-3]]]]},
+{id:'o2',cat:'Finn overtallet',t:'Ingen tar linja',you:'L',tf:3,
+ p:'Dere er seks mot fem. Du er linjespiller og står mellom to forsvarere. Midtbacken får ballen.',
+ out:['D3'],start:{D1:[38,50],D2:[74,80],D4:[124,88],D5:[168,80],D6:[202,52],L:[98,74]},
+ intro:{MB:[[0,120,140],[1.2,120,132],[3,120,120]],D4:[[0,124,88],[1.4,124,92],[3,122,106]],VB:[[0,58,124],[3,62,112]],D2:[[0,74,80],[3,70,94]],L:[[0,98,74],[3,100,76]],D5:[[0,168,80],[3,160,86]]},
+ ball:[[0,'HB'],[.7,'HB'],[1.2,'MB'],[3,'MB']],kt:2.3,call:'Hun går ut.',cue:'Forsvareren nærmest deg går helt ut på midtbacken. Ingen er igjen hos deg.',key:'D4',hint:'Fem forsvarere skal dekke seks. Når de går ut mot backene, blir ofte linja den ledige.',
+ o:[['Sett sperre for midtbacken',1,'Godt ment, men da drar du en forsvarer med deg. Du var selv den ledige.',{L:[[.6,112,96]]},null],
+    ['Vis deg og be om ballen',2,'Ingen tok deg. Midtbacken legger ballen inn, og du er alene foran keeperen.',{L:[[.35,104,72]],K:[[1,108,10]]},[[0,'MB'],[.45,'L'],[.75,'L'],[1.3,133,-3]]],
+    ['Gå ut mot ni meter',0,'Du går ut av rommet du hadde. Nå står forsvaret tett igjen.',{L:[[.8,96,100]],D4:[[.8,118,94]]},null]]},
+{id:'o3',cat:'Finn overtallet',t:'Kanten står alene',you:'HB',tf:3,
+ p:'Dere er seks mot fem. Du får ballen på høyre back. Forsvaret flytter seg mot deg.',
+ out:['D3'],start:{D1:[34,46],D2:[70,80],D4:[120,90],D5:[168,80],D6:[204,50],L:[128,72]},
+ intro:{D1:[[0,34,46],[1,40,54],[3,70,88]],D2:[[0,70,80],[3,108,104]],D4:[[0,120,90],[3,142,80]],D5:[[0,168,80],[3,176,98]],D6:[[0,204,50],[3,210,56]],VB:[[0,58,124],[3,62,104]],K:[[0,120,8],[3,126,8]],MB:[[0,120,140],[3,116,118]],HB:[[0,184,124],[1.2,184,120],[3,184,114]]},
+ ball:[[0,'MB'],[.8,'MB'],[1.3,'HB'],[3,'HB']],kt:2.3,call:'Hun forlot kanten.',cue:'Kantforsvareren har gått ut på venstre back. Venstre kant står alene.',key:'D1',hint:'De mangler en forsvarer, så alle flytter mot ballen. Kantforsvareren går ut på venstre back for å tette hullet. Står kanten helt alene, spiller du henne med en gang.',
+ o:[['Lang pasning til venstre kant',2,'Kantforsvareren rekker ikke fram. Keeperen sto mot din side og rekker ikke over. Kanten skyter i det korte hjørnet.',{VK:[[.9,24,48],[1.3,30,54]],D1:[[.6,70,88],[1.3,60,68]],K:[[1.0,126,8],[1.9,120,7]]},[[0,'HB'],[.5,92,78],[1,'VK'],[1.3,'VK'],[1.7,107,-3]]],
+    ['Gjennombrudd',0,'To forsvarere møter deg. Du løper inn der de er flest.',{HB:[[.7,180,106]],D5:[[.5,176,98]],D4:[[.7,164,96]]},null],
+    ['Pasning til midtbacken',1,'Greit, men midtbacken har en forsvarer tett på seg. Kanten var helt fri nå.',{D1:[[1,50,56]]},[[0,'HB'],[.6,'MB']]]]},
+{id:'o4',cat:'Finn overtallet',t:'Hun kommer inn igjen',you:'MB',tf:3,
+ p:'Motstanderen har hatt en spiller på utvisning. Tiden er akkurat ute. Du får ballen i midten.',
+ out:[],start:{D1:[40,50],D2:[80,82],D3:[112,90],D4:[150,84],D5:[186,74],D6:[236,146],L:[132,72]},
+ intro:{D6:[[0,236,146],[.7,236,142],[1.8,228,104],[3,214,62]],D2:[[0,80,82],[3,94,88]],D3:[[0,112,90],[3,118,94]],D4:[[0,150,84],[3,152,88]],D1:[[0,40,50],[3,44,56]],D5:[[0,186,74],[3,184,80]],VB:[[0,58,124],[3,60,114]],MB:[[0,120,140],[1.2,120,132],[3,122,116]]},
+ ball:[[0,'HB'],[.7,'HB'],[1.2,'MB'],[3,'MB']],kt:2.2,call:'Hun er tilbake.',cue:'Hun som satt ute, kommer inn fra innbytterområdet og er nærmest kanten.',key:'D6',hint:'Se etter den som var ute, før du spiller til kanten. Er hun på vei inn, er kanten ikke fri lenger. Spill dit forsvaret ikke er klart.',
+ o:[['Lang pasning til høyre kant',0,'Hun som kom inn, er på plass. Ballen blir snappet.',{D6:[[.5,218,50]]},[[0,'MB'],[.7,'D6']]],
+    ['Spill til venstre back',2,'Forsvaret har flyttet seg til høyre. Venstre back får ballen i fart, går på rommet og scorer.',{VB:[[.5,64,108],[1,70,100]],D2:[[1,90,92]],K:[[1.2,106,10]]},[[0,'MB'],[.45,'VB'],[.95,'VB'],[1.35,132,-3]]],
+    ['Hold ballen og vent',1,'Du mister ikke ballen, men forsvaret får tid til å sette seg. Sjansen på venstre side forsvinner.',{D2:[[1,78,86]],D3:[[1,108,90]]},null]]},
+{id:'o5',cat:'Finn overtallet',t:'Armen er oppe',you:'HB',tf:3,
+ p:'Dere er fem mot seks. Dommeren har varslet passivt spill, så dere har fire pasninger igjen. Du får ballen på høyre back.',
+ out:['VK'],start:{D1:[56,64],D2:[78,84],L:[94,72]},
+ intro:{D4:[[0,138,88],[.6,132,100],[1.2,130,104],[3,138,98]],MB:[[0,120,140],[.6,124,120],[3,122,124]],HB:[[0,184,124],[1.3,180,118],[3,166,110]],D5:[[0,174,80],[3,184,84]],D6:[[0,206,46],[3,210,52]]},
+ ball:[[0,'MB'],[1,'MB'],[1.4,'HB'],[3,'HB']],kt:2.3,call:'Rommet åpnet seg.',cue:'Forsvareren i midten gikk ut på midtbacken. Nå er det et rom mellom henne og forsvareren foran deg.',key:'D4',hint:'Etter varselet har dere bare fire pasninger igjen. Ta det gode skuddet når det kommer.',
+ o:[['Spill videre til midten',1,'Trygt, men det koster en av de fire pasningene. Rommet lukker seg igjen.',{D4:[[.6,150,92]]},[[0,'HB'],[.6,'MB']]],
+    ['Innspill til linja',0,'Linja står tett inntil en forsvarer. Ballen blir snappet, og de går i kontring mot dere som er færre.',{D3:[[.4,108,80]]},[[0,'HB'],[.5,'D3']]],
+    ['Gå på og skyt nå',2,'Du skyter mens rommet er åpent. Angrepet ender med et godt skudd før pasningene er brukt opp.',{HB:[[.3,162,104]],K:[[.4,129,5]]},[[0,'HB'],[.6,107,-3]]]]}
+];
+const MH=[
+{id:'h1',cat:'Hvilken fase?',t:'De er ikke klare',you:'VB',tf:3,
+ p:'Dere har vunnet ballen og løper fram. Du får ballen på venstre side. Bare noen få forsvarere er hjemme.',
+ out:['D1','VK','L'],
+ intro:{VB:[[0,64,170],[1.4,72,142],[3,86,114]],MB:[[0,112,166],[1.4,108,148],[3,104,140]],HB:[[0,176,178],[3,172,128]],
+  D2:[[0,82,118],[3,70,82]],D4:[[0,154,112],[3,146,86]],D3:[[0,140,172],[1.5,136,150],[3,130,126]],D5:[[0,208,190],[3,202,146]]},
+ ball:[[0,'MB'],[1.7,'MB'],[2.1,'VB'],[3,'VB']],kt:2.3,call:'Hun er ikke hjemme.',cue:'Midtforsvareren løper fortsatt hjem. Rommet mellom de to foran deg er åpent.',key:'D3',hint:'Kommer dere fram før forsvaret er klart, angrip med en gang. Hvert sekund du venter, kommer en forsvarer til.',
+ o:[['Skyt fra ni meter',1,'Mulig, men keeperen var klar og så skuddet. Du hadde rom til å gå helt inn.',{K:[[.4,110,10]]},[[0,'VB'],[.7,'K']]],
+    ['Gå på mål med en gang',2,'Du gikk før forsvaret var klart. Midtforsvareren kom for sent, og du skjøt fra kort hold. Mål.',{VB:[[.5,92,94],[.9,96,80]],D3:[[.9,118,100]],D2:[[.7,78,80]],K:[[.9,106,10]]},[[0,'VB'],[.9,'VB'],[1.3,131,-3]]],
+    ['Stopp og vent på laget',0,'Alle rakk hjem. Overtallet ble borte.',{D3:[[1,104,88]],D5:[[1.3,176,82]],MB:[[1,112,128]]},[[0,'VB'],[.6,'MB']]]]},
+{id:'h2',cat:'Hvilken fase?',t:'Skuddet ble reddet',you:'HK',tf:3,
+ p:'Du skjøt fra høyre kant, og keeperen tok ballen. Kanten deres snur og løper.',
+ intro:{HK:[[0,222,38],[.8,216,44],[1.2,206,32],[3,204,30]],K:[[0,120,8],[1.2,130,8],[3,128,10]],
+  D6:[[0,206,46],[1.4,206,48],[1.9,212,54],[3,220,70]],D1:[[0,34,46],[1.6,34,50],[3,30,70]]},
+ ball:[[0,'HB'],[.4,'HB'],[.8,'HK'],[1.1,'HK'],[1.4,'K'],[3,'K']],kt:2.3,call:'Hun løper!',cue:'Kanten deres startet i det keeperen tok ballen. Keeperen ser etter henne.',key:'D6',hint:'Mister dere ballen, er det hjem først. Snu med en gang og hold øye med ballen mens du løper.',
+ o:[['Løp hjem uten å se ballen',1,'Du kom hjem, men så ikke ballen. Keeperen kastet over deg, og kanten tok imot på innsiden. Back måtte redde situasjonen.',{HK:[[.6,214,80],[1.5,216,128]],D6:[[1,210,104],[1.5,198,126]],HB:[[1.3,184,140]]},[[0,'K'],[1.2,'D6']]],
+    ['Løp hjem og se ballen',2,'Du snudde med en gang og så ballen hele veien. Du kom på innsiden av kanten deres og stengte pasningen, så keeperen fant ingen å kaste til.',{HK:[[.5,204,60],[1.5,198,108]],D6:[[1.5,218,122]],HB:[[1.2,176,140]]},null],
+    ['Jogg hjem',0,'For sakte. Kanten deres fikk langt pass og er alene foran deg.',{HK:[[1.5,208,78]],D6:[[1,218,116],[1.5,214,136]]},[[0,'K'],[1,'D6']]]]},
+{id:'h3',def:true,cat:'Hvilken fase?',t:'Innspill til linja',you:'D6',tf:3,
+ p:'Du forsvarer ute til høyre. Midtbacken deres prøver et innspill til linja.',
+ intro:{MB:[[0,120,140],[1,120,120],[1.4,120,116],[3,120,118]],L:[[0,120,80],[1.4,124,78],[3,124,72]],
+  D3:[[0,102,88],[1.4,108,86],[1.8,114,90],[3,110,94]],D6:[[0,206,46],[3,202,50]],HK:[[0,222,38],[3,222,42]]},
+ ball:[[0,'VB'],[.6,'VB'],[1,'MB'],[1.4,'MB'],[1.8,'D3'],[3,'D3']],kt:2.3,call:'Hvem har ballen?',cue:'Midtforsvareren din tok innspillet. Laget ditt har ballen.',key:'D3',hint:'I det laget vinner ballen, er du angriper. Se fram og start løpet med en gang. De første sekundene avgjør.',
+ o:[['Bli og vokt kanten',0,'Du sto igjen i forsvaret. Ballen var vunnet, men ingen løp. Kontringen ble borte.',{HK:[[1.2,220,74]],MB:[[1.2,124,140]]},null],
+    ['Vent til hun ser deg',1,'Hun så deg til slutt, men da hadde kanten deres snudd og løpt med deg.',{D6:[[.6,206,52],[1.4,210,102]],HK:[[.6,222,52],[1.4,226,94]]},[[0,'D3'],[.8,'D4']]],
+    ['Sprint fram med en gang',2,'Du startet i det ballen ble vunnet. Du var foran kanten deres og fikk ballen i fart.',{D6:[[.5,212,80],[1.2,214,136]],HK:[[1.2,222,100]],MB:[[1.2,130,142]]},[[0,'D3'],[.6,'D3'],[1.1,'D6']]]]},
+{id:'h4',def:true,cat:'Hvilken fase?',t:'Først hjemme',you:'D1',tf:3,
+ p:'Dere mistet ballen, og alle løper hjem. Du er den første som kommer hjem.',
+ out:['D2','D5','D6','VB','HK','L'],
+ intro:{D1:[[0,70,168],[1.6,74,120],[3,84,78]],MB:[[0,128,176],[1.6,124,140],[3,122,112]],VK:[[0,30,170],[1.6,26,120],[3,22,80]],
+  HB:[[0,204,180],[3,198,140]],D3:[[0,110,196],[3,104,142]],D4:[[0,156,196],[3,158,140]]},
+ ball:[[0,'MB'],[3,'MB']],kt:2.3,call:'Rett mot mål.',cue:'Midtbacken deres fører ballen rett mot mål. Ingen andre fra laget ditt er hjemme ennå.',key:'MB',hint:'Den første som kommer hjem, tar den farligste. Det er som regel hun med ballen nærmest mål. Plassen din kan vente.',
+ o:[['Løp ut til kanten din',0,'Du tok plassen din, men midten sto tom. Hun løp inn og skjøt fra kort hold. Mål.',{D1:[[.8,40,52]],MB:[[.8,114,92],[1.1,110,84]],K:[[1.1,110,10]]},[[0,'MB'],[1.1,'MB'],[1.4,132,-3]]],
+    ['Gå ut mot ballføreren',2,'Du møtte henne før ni meter og holdt deg foran henne. Hun måtte stoppe opp, og laget rakk hjem.',{D1:[[.5,112,98],[1.1,118,100]],MB:[[.5,124,114],[1.1,140,122]],D3:[[1.3,92,100]],D4:[[1.3,150,104]],HB:[[1,186,126]]},[[0,'MB'],[1.2,'MB'],[1.6,'HB']]],
+    ['Rygg ned foran mål',1,'Du sto ved seks meter, så ingen presset henne. Hun fikk skyte i ro fra ni meter. Keeperen reddet så vidt.',{D1:[[.6,114,74]],MB:[[.5,122,108]],K:[[.8,124,10]]},[[0,'MB'],[.6,'MB'],[1,'K']]]]},
+{id:'h5',cat:'Hvilken fase?',t:'Kontring i midten',you:'MB',tf:3,
+ p:'Dere kontrer, og du kommer opp med ballen i midten. Forsvaret har løpt hjem.',
+ intro:{D2:[[0,92,150],[2.2,68,82],[3,66,80]],D3:[[0,128,160],[2.4,104,90],[3,102,88]],D4:[[0,152,140],[2.2,140,90],[3,138,88]],D5:[[0,192,150],[2.4,176,82],[3,174,80]],
+  MB:[[0,118,178],[1.5,120,152],[3,120,128]],VB:[[0,48,172],[3,58,130]],HB:[[0,196,176],[3,184,130]],L:[[0,146,188],[3,140,106]]},
+ ball:[[0,'MB'],[3,'MB']],kt:2.3,call:'Tell forsvarerne.',cue:'Alle seks forsvarerne har kommet hjem og står på plass.',key:'D3',hint:'Står alle seks på plass, er det ikke noe hull å løpe i. Hold tempo i ballen, men gå inn i angrepet dere har avtalt.',
+ o:[['Skyt fra langt hold',0,'Seks forsvarere og en klar keeper. Skuddet var lett å ta.',{K:[[.4,118,10]]},[[0,'MB'],[.7,'K']]],
+    ['Gå alene i gjennombrudd',1,'Modig, men to forsvarere klemte deg. Du fikk frikast, men ingen sjanse.',{MB:[[.6,120,104]],D3:[[.5,110,96]],D4:[[.5,130,96]],L:[[.5,140,104]]},null],
+    ['Hold tempo, gå inn i angrepet',2,'Riktig lest: alle seks var hjemme. Dere holdt farten i ballen og gikk rett inn i angrepet dere har avtalt.',{MB:[[.4,122,132],[1.4,126,124]],HB:[[.5,184,128],[1.4,176,114]],L:[[1.4,128,96]],VB:[[1.4,64,120]]},[[0,'MB'],[.5,'HB'],[1.4,'HB']]]]}];
+const ALL=[...M1,...MX,...MK,...ML,...MF,...MS,...MG,...MV,...MJ,...MO,...MH];
 // Posisjonsmomenter: brukes bare i posisjons-challengen.
 const MP=[
 {id:'pk1',cat:'Kant',t:'Keeperen står på stolpen',you:'HK',tf:3,
@@ -792,7 +987,11 @@ const TEMA=[
  {id:'spill-med-linja',t:'Spill med linja',s:'Innspill, sperre og rull',on:true},
  {id:'forsvar',t:'Forsvar: les angriperen',s:'Møt, blokker og hjelp',on:true},
  {id:'flere-soner',t:'Valgskolen 2: Flere soner',s:'Bytt side, innløp og kryss',on:true},
- {id:'keeper',t:'Keeper',s:'Vinkler, blokk og kontring',on:true}];
+ {id:'keeper',t:'Keeper',s:'Vinkler, blokk og kontring',on:true},
+ {id:'for-ballen',t:'Valg før ballen',s:'Blikk, mottak og løp',on:true},
+ {id:'gi-videre',t:'Trekk og send',s:'Tru mål, gi videre, hold ballen i gang',on:true},
+ {id:'overtall',t:'Finn overtallet',s:'Tell spillerne, over- og undertall',on:true},
+ {id:'faser',t:'Hvilken fase?',s:'Ankomst, returstart, startfase og returforsvar',on:true}];
 const TEORI=[['Målet er riktig valg','Ikke å score selv for enhver pris, men å ta valget som gjør det lettere for neste spiller.','«Målet er ikke å lage mål. Målet er å ta rett beslutning, så det blir lettere for neste spiller.» Nerea Pena'],
 ['Valgloopen','Se hva som skjer, kjenn igjen situasjonen, velg, og gjør det. Hele runden tar sekunder, noen ganger tideler.',''],
 ['Les hint tidlig','Armer, vektfot og blikk hos forsvareren forteller hva hun gjør. De beste ser det et sekund før de andre.',''],
@@ -815,6 +1014,16 @@ const BADGES=[
 ['Muren','Alle riktige i Forsvar',s=>['f1','f2','f3','f4','f5'].every(i=>s.best[i]>=100),BI('#F0EFEC','<path d="M14 20h28v18H14z" fill="#2F6FE4"/><path d="M14 29h28M23 20v9M33 20v9M28 29v9M19 29v9M37 29v9" stroke="#F0EFEC" stroke-width="2"/>')],
 ['Banebytter','Alle riktige i Flere soner',s=>['s1','s2','s3','s4','s5'].every(i=>s.best[i]>=100),BI('#FFC2B8','<path d="M12 24h28M34 18l6 6-6 6M44 34H16M22 28l-6 6 6 6" stroke="#0E1116" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')],
 ['Siste skanse','Alle riktige i Keeper',s=>['g1','g2','g3','g4','g5'].every(i=>s.best[i]>=100),BI('#E3F99A','<path d="M12 40V16h32v24" stroke="#0E1116" stroke-width="4" fill="none" stroke-linejoin="round"/><circle cx="28" cy="30" r="6" fill="#FF4D38"/>')],
+['Blikk opp','Alle riktige i Valg før ballen',s=>['v1','v2','v3','v4','v5'].every(i=>s.best[i]>=100),BI('#2F6FE4','<path d="M14 38c6-14 18-20 28-20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="2 7"/><path d="M34 12l9 6-6 9" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="15" cy="39" r="5" fill="#C8F03A"/>')],
+['Viderespiller','Alle riktige i Trekk og send',s=>['j1','j2','j3','j4','j5'].every(i=>s.best[i]>=100),BI('#F2A048','<path d="M12 34h20M26 26l8 8-8 8M18 18h26M38 12l6 6-6 6" stroke="#0E1116" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')],
+['Overtallsjeger','Alle riktige i Finn overtallet',s=>['o1','o2','o3','o4','o5'].every(i=>s.best[i]>=100),BI('#E0D2FF','<text x="28" y="36" text-anchor="middle" style="font:700 20px Space Grotesk" fill="#3B1F8C">+1</text>')],
+['Fasefinner','Alle riktige i Hvilken fase?',s=>['h1','h2','h3','h4','h5'].every(i=>s.best[i]>=100),BI('#8ED8E8','<path d="M16 24a13 13 0 0 1 23-5M40 32a13 13 0 0 1-23 5" stroke="#0E1116" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M40 12v8h-8M16 44v-8h8" stroke="#0E1116" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')],
+['Kald i hodet','Alle riktige i Nerver',s=>TX_NERVER.every(m=>s.best[m.id]>=100),BI('#7C5CE0','<path d="M14 24h18a5 5 0 1 0-5-5M14 32h24a5 5 0 1 1-5 5" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>')],
+['Egen målestokk','Alle riktige i Mål du kan styre',s=>TX_MAL.every(m=>s.best[m.id]>=100),BI('#C8F03A','<circle cx="28" cy="28" r="14" fill="none" stroke="#0E1116" stroke-width="4"/><circle cx="28" cy="28" r="5" fill="#0E1116"/>')],
+['Snert','Alle riktige i Skuddarmen',s=>TX_SKUDD.every(m=>s.best[m.id]>=100),BI('#FF4D38','<circle cx="30" cy="30" r="11" fill="#fff"/><path d="M10 20h10M8 28h8M10 36h10" stroke="#fff" stroke-width="4" stroke-linecap="round"/>')],
+['Klar kropp','Alle riktige i Hel gjennom sesongen',s=>TX_KROPP.every(m=>s.best[m.id]>=100),BI('#2F6FE4','<path d="M28 42s-13-8-13-17a7 7 0 0 1 13-4 7 7 0 0 1 13 4c0 9-13 17-13 17z" fill="#fff"/>')],
+['Regelrett','Alle riktige i Frimerkeforbudet',s=>TX_REGLER.every(m=>s.best[m.id]>=100),BI('#F2A048','<path d="M16 14h24v28H16z" fill="none" stroke="#0E1116" stroke-width="4" stroke-linejoin="round"/><path d="M21 28l5 5 9-10" stroke="#0E1116" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>')],
+['Hel spiller','Alle riktige i alle temaene utenfor banen',s=>[TX_NERVER,TX_MAL,TX_SKUDD,TX_KROPP,TX_REGLER].every(a=>a.every(m=>s.best[m.id]>=100)),BI('#E0D2FF','<path d="M28 11l5 10.5 11.5 1.6-8.3 8 2 11.4L28 37l-10.2 5.5 2-11.4-8.3-8 11.5-1.6z" fill="#3B1F8C"/>')],
 ['Lynrask','Riktig på under 1,5 sekund',s=>s.fast,BI('#0E1116','<path d="M30 12 18 31h9l-2 13 13-19h-9z" fill="#C8F03A"/>')],
 ['Perfekt runde','5 av 5 riktige i én runde',s=>s.perfect,BI('#FF4D38','<path d="M28 13l4.4 9 9.8 1.4-7.1 6.9 1.7 9.8L28 35.5l-8.8 4.6 1.7-9.8-7.1-6.9 9.8-1.4z" fill="#0E1116"/>')],
 ['Tre på rad','Spilt tre dager på rad',s=>streakDays(s)>=3,BI('#FFE3DD','<path d="M28 12c1.5 6 8 8 8 16a8 8 0 0 1-16 0c0-4 2-6 4-8 .3 2.5 1.5 4 3.2 4.6C26.5 20 26.6 16 28 12z" fill="#FF4D38"/>')],
@@ -857,7 +1066,7 @@ const prog=id=>TD[id]?TD[id].M.filter(m=>S.best[m.id]>=100).length:0;
 function baneApen(i){const x=TEMA[i];if(!x||!x.on)return false;if(i===0)return true;if(TD[x.id].M.some(m=>S.best[m.id]!=null))return true;return baneApen(i-1)&&prog(TEMA[i-1].id)>=BANE_KRAV}
 const baneNr=id=>TEMA.findIndex(x=>x.id===id)+1;
 const apneBaner=()=>TEMA.filter((x,i)=>baneApen(i)).map(x=>x.id);
-const BFARGE=['--glod','--bla','--drom','--lime','--glod-l','--lime-l'];
+const BFARGE=['--glod','--bla','--drom','--lime','--glod-l','--lime-l','--malsone','--drom-l','--bane','--glod'];
 const STAR=on=>`<svg class="st ${on?'on':''}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>`;
 const stjerner=id=>{const p=prog(id),n=TD[id].M.length;return (p>=BANE_KRAV?1:0)+(p===n?1:0)+((S.fin||{})[id]?1:0)};
 const ZZ=[0,20,30,20,0,-20,-30,-20];
@@ -877,7 +1086,7 @@ function home(){if(!baneApen(baneNr(S.tema)-1))setTema('les-forsvaret');
   const rad=L.map((n,k)=>{const cls=!apen?'lk':n.done?'done':n.cur?'cur':n.miss?'miss':n.lk?'lk':'';const ic=!apen?IK.lock:n.k==='les'?(n.done?IK.chk:IK.les):n.k==='fin'?IK.fin:n.done?IK.chk:n.j+1;
    const al=n.k==='les'?'Leksjon':n.k==='fin'?'Finale':'Moment '+(n.j+1)+': '+n.cap;
    return `<div class="krad" style="--kx:${50+ZZ[k%8]}%"><button class="kn ${cls} ${n.k==='fin'?'fin':''}" data-b="${x.id}" data-k="${n.k}" data-i="${n.j??''}" aria-label="${esc(al)}${n.done?', klart':''}">${ic}</button><span class="kcap ${n.cur?'cur':''}">${n.cur?'Start: ':''}${esc(n.cap)}</span></div>`}).join('');
-  return `<section class="bsek ${apen?'':'lock'}" id="b-${x.id}">${ban}<div class="kwrap"><svg class="kl" viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="height:${H}px" aria-hidden="true">${seg}</svg>${rad}</div></section>`}).join('');
+  return `<section class="bsek ${apen?'':'lock'}" id="b-${x.id}">${ban}${apen?`<div class="kwrap"><svg class="kl" viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="height:${H}px" aria-hidden="true">${seg}</svg>${rad}</div>`:''}</section>`}).join('');
  $('kart').querySelectorAll('.kn').forEach(b=>b.onclick=()=>{const id=b.dataset.b,i=baneNr(id)-1;
   if(!baneApen(i)){SFX.bad();return toast(`Klar ${BANE_KRAV} av 5 på bane ${i} først`)}
   SFX.tap();if(id!==S.tema){setTema(id);save()}
@@ -895,14 +1104,15 @@ function home(){if(!baneApen(baneNr(S.tema)-1))setTema('les-forsvaret');
  const ms=(S.missed||[]).filter(id=>M.some(m=>m.id===id));
  $('miss').innerHTML=ms.length?`<button class="node" id="rev" style="margin-top:10px"><span class="dot" style="background:var(--drom);color:#fff">${ms.length}</span><div><b>Øv på det du bommet på</b><span>${ms.length===1?'Ett moment':ms.length+' momenter'} venter på et nytt forsøk</span></div><span class="sc" style="color:var(--drom-l)">→</span></button>`:'';
  if(ms.length)$('rev').onclick=()=>startRound(ms.map(id=>M.findIndex(m=>m.id===id)),true);
- inst();chHome()}
+ inst();chHome();utHome()}
 let deferred=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!$('home').hidden)inst()});
 function inst(){const sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
  if(sa||S.hideInst||!S.xp){$('inst').innerHTML='';return}
  $('inst').innerHTML=`<div class="card inst"><svg class="mono" style="width:34px;height:34px"><use href="#mono"/></svg><div style="flex:1"><b style="font:600 16px 'Space Grotesk'">Legg appen på hjemskjermen</b><p class="mut">${deferred?'Ett trykk, så åpner den som en vanlig app.':ios?'Trykk Del-knappen nederst i Safari og velg «Legg til på Hjem-skjerm».':'Velg «Installer app» eller «Legg til på startskjermen» i nettlesermenyen.'}</p>${deferred?'<button class="big" id="ib" style="margin-top:10px;min-height:48px">Installer</button>':''}</div><button class="ibtn" id="ix" aria-label="Skjul" style="background:none"><svg viewBox="0 0 24 24" stroke="#a9a8a4" stroke-width="2.4" stroke-linecap="round"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>`;
  $('ix').onclick=()=>{S.hideInst=true;save();inst()};if(deferred)$('ib').onclick=async()=>{deferred.prompt();await deferred.userChoice;deferred=null;inst()}}
 function learn(){$('lbtns').innerHTML=TEMA.filter(x=>x.on).map((x,i)=>!baneApen(i)?`<div class="node lock"><span class="dot"><svg><use href="#lock"/></svg></span><div><b>Bane ${i+1} · ${esc(TD[x.id].b)}</b><span>Åpner når bane ${i} er klart</span></div></div>`:`<button class="node lnode ${S.les[x.id]?'done':''}" data-t="${x.id}"><span class="dot">${S.les[x.id]?'✓':'▶'}</span><div><b>Bane ${i+1} · ${esc(TD[x.id].b)}</b><span>Leksjon · 1 minutt</span></div><span class="sc">${S.les[x.id]?'Se igjen':'Start'}</span></button>`).join('');
- $('lbtns').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{SFX.tap();setTema(b.dataset.t);save();openLesson()});$('tcards').innerHTML=TEORI.map(([h,p,q])=>`<div class="card tc"><h3>${h}</h3><p>${p}</p>${q?`<p class="q">${q}</p>`:''}</div>`).join('')}
+ $('lbtns').innerHTML+=`<p class="sech">Utenfor banen</p>`+UT.map(u=>`<button class="node lnode ${S.les['ut-'+u.id]?'done':''}" data-ut="${u.id}"><span class="dot">${S.les['ut-'+u.id]?'✓':'▶'}</span><div><b>${esc(u.t)}</b><span>Leksjon · 1 minutt</span></div><span class="sc">${S.les['ut-'+u.id]?'Se igjen':'Start'}</span></button>`).join('');
+ $('lbtns').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{SFX.tap();setTema(b.dataset.t);save();openLesson()});$('lbtns').querySelectorAll('[data-ut]').forEach(b=>b.onclick=()=>{SFX.tap();utLesson(UT.find(u=>u.id===b.dataset.ut))});$('tcards').innerHTML=TEORI.map(([h,p,q])=>`<div class="card tc"><h3>${h}</h3><p>${p}</p>${q?`<p class="q">${q}</p>`:''}</div>`).join('')}
 function badges(){const on=BADGES.filter(b=>b[2](S)).length;$('bcount').textContent=`${on} av ${BADGES.length} låst opp`;
  $('bgrid').innerHTML=BADGES.map(([n,d,f,ic])=>`<div class="bd ${f(S)?'on':''}">${ic}<b>${n}</b><span>${d}</span></div>`).join('')}
 
@@ -1067,12 +1277,153 @@ const LES6=[
  {k:'3 av 4',h:'Del målet med blokka',b:DIA3.del,p:'Blokka dekker den ene siden av målet. Du tar den andre. Snakk med forsvaret om hvem som tar hva.',t:'Blokk → <b>ta den andre siden.</b>'},
  {k:'4 av 4',h:'Se fram etter redningen',b:DIA3.fram,p:'Etter en redning er du den første angriperen. Ser du kanten løpe, kast langt med én gang.',t:'Redning → <b>se fram.</b>'},
  {k:'Sjekk',h:'Kanten skal skyte fra spiss vinkel. Hvor står du?',q:[['Midt i mål',0,'Da står nærmeste stolpe åpen.'],['Ved nærmeste stolpe',1,'Riktig! Da må hun skyte i den vanskelige vinkelen.'],['Langt ute mot henne',0,'Da kan hun lobbe over deg.']]}];
-const TD={'les-forsvaret':{M:M1,LES:LES1,b:'Les forsvaret'},'bak-og-kant':{M:MK,LES:LES2,b:'Bakspiller og kant'},'spill-med-linja':{M:ML,LES:LES3,b:'Spill med linja'},'forsvar':{M:MF,LES:LES4,b:'Forsvar: les angriperen'},'flere-soner':{M:MS,LES:LES5,b:'Flere soner'},'keeper':{M:MG,LES:LES6,b:'Keeper'}};
+const DIA7={
+ tid:dsvg('Kanten starter løpet idet back trekker forsvareren inn',`${pl(186,92,'a','10',mv('0 0;0 0;4 -12;4 -12'))}${pl(170,68,'d')}${pl(204,42,'d','',mv('0 0;0 0;-8 10;-8 10')+ring)}${pl(226,24,'a','',mv('0 0;0 0;-10 24;-10 24'),1)}<path class="arr" d="M224 34 Q222 46 214 52">${fade()}</path>${lab(150,10,'Start når hun trekker')}`),
+ blikk:dsvg('Ballen er i lufta, og du ser på forsvareren før du tar imot',`${pl(120,98,'a','9')}${pl(70,64,'d','',mv('0 0;0 0;-2 10;-2 10')+ring)}${pl(102,80,'d')}${pl(62,96,'a','',``,1)}<path class="arr" d="M112 94 Q90 84 72 92">${fade()}</path><path d="M60 88 L67 75" stroke="var(--lime)" stroke-width="1.2" stroke-dasharray="2 2" fill="none"/>${lab(70,40,'Se før du tar imot')}`),
+ sent:dsvg('Du har to muligheter klare og velger når du ser hva forsvareren gjør',`${pl(100,82,'d')}${pl(140,82,'d','',mv('0 0;0 0;-4 8;-4 8')+ring)}${pl(120,68,'a','5')}${pl(184,90,'a','10')}${pl(120,98,'a','',``,1)}<path d="M126 92 Q156 86 176 90 M120 90 L120 78" stroke="var(--lime)" stroke-width="1.2" stroke-dasharray="2 2" fill="none"/>${lab(120,40,'To muligheter klare')}`),
+ rom:dsvg('Du tar imot i fart i rommet mellom to forsvarere, ikke rett foran en av dem',`${pl(140,80,'d')}${pl(184,80,'d','',ring)}${pl(120,100,'a','9')}${pl(186,98,'a','',mv('0 0;0 0;-24 -16;-24 -16'),1)}<path class="arr" d="M180 92 Q170 86 164 84">${fade()}</path>${lab(160,48,'Ta imot i rommet')}`)};
+const LES7=[
+ {k:'Leksjon 7 · 1 minutt',h:'Valg før ballen',b:HERO,p:'De viktigste valgene tar du før du får ballen. Fire ting å ha i hodet før momentene.'},
+ {k:'1 av 4',h:'De fleste valg tar du uten ball',b:DIA7.tid,p:'Du har ballen bare en liten del av kampen. Hvor du står, når du starter og hvor fort du løper, avgjør hva som blir mulig.',t:'Uten ball → <b>velg sted, fart og tidspunkt.</b>'},
+ {k:'2 av 4',h:'Se deg rundt mens ballen er i lufta',b:DIA7.blikk,p:'Se på forsvaret mens pasningen er på vei. Se så ballen inn i hendene. Da vet du hva du skal gjøre når du har den.',t:'Ballen er på vei → <b>se forsvaret, så ballen inn.</b>'},
+ {k:'3 av 4',h:'Velg tidlig, bestem sent',b:DIA7.sent,p:'Ha to til fire muligheter klare før du tar imot. Velg mellom dem når du ser hva forsvareren gjør.',t:'Før mottak → <b>to til fire muligheter.</b> Etter mottak → <b>velg.</b>'},
+ {k:'4 av 4',h:'Søk rom, ikke spiller',b:DIA7.rom,p:'Ta imot der det er plass, ikke rett foran en forsvarer. Uten ball kan du også lage rom ved å ta med deg forsvareren din.',t:'Før pasningen → <b>finn rommet.</b>'},
+ {k:'Sjekk',h:'Du skal ta imot ballen i fart. Når starter du løpet?',q:[['Når ballen er framme hos meg',0,'Da tar du imot stående, uten fart.'],['Litt før pasningen går',1,'Riktig! Da møter du ballen i full fart.'],['Lenge før, så jeg er tidlig på plass',0,'Da står du stille og venter når ballen kommer.']]}];
+const DIA8={
+ tru:dsvg('Du går mot mål, forsvareren foran linja må ut på deg, og du spiller inn til linja',`${pl(132,86,'d')}${pl(160,70,'a','5')}${pl(176,72,'d','',mv('0 0;0 0;10 8;10 8')+ring)}${pl(198,100,'a','',mv('0 0;0 0;-2 -8;-2 -8'),1)}<path class="arr" d="M190 94 Q172 90 163 77">${fade()}</path>${lab(70,40,'Tru mål, så pasning')}`),
+ kjede:dsvg('Venstre back trekker en forsvarer. Du går mot mål og spiller videre til høyre back',`${pl(56,92,'a','7')}${pl(80,76,'d','',mv('0 0;0 0;-8 6;-8 6'))}${pl(118,92,'a','',mv('0 0;0 0;4 -12;4 -12'),1)}${pl(142,76,'d','',ring)}${pl(174,68,'d')}${pl(190,92,'a','10')}<path class="arr" d="M64 90 Q90 100 108 94">${fade()}</path><path class="arr" d="M128 92 Q158 100 180 94">${fade()}</path>${lab(120,30,'Trekk og send')}`),
+ folg:dsvg('Du spiller til midtbacken, går inn bak forsvareren som gikk ut på deg, og får ballen tilbake',`${pl(30,44,'d')}${pl(48,76,'d','',mv('0 0;0 0;4 2;4 2')+ring)}${pl(100,78,'d')}${pl(112,98,'a')}${pl(54,92,'a','',mv('0 0;14 -2;20 -16;20 -16'),1)}<path class="arr" d="M60 96 Q86 106 104 100">${fade()}</path><path class="arr" d="M106 92 Q92 82 80 77">${fade()}</path>${lab(170,50,'Spill og gå videre')}`),
+ hold:dsvg('En forsvarer presser høyt, de fem andre står i balanse. Spill ballen videre',`${pl(38,44,'d')}${pl(76,72,'d')}${pl(120,73,'d')}${pl(164,72,'d')}${pl(202,44,'d')}${pl(108,84,'d','',ring)}${pl(100,98,'a','',``,1)}${pl(50,96,'a','7')}${pl(186,96,'a','10')}<path class="arr" d="M110 100 Q150 108 176 98">${fade()}</path>${lab(120,22,'Ingen sjanse ennå? Spill videre')}`)};
+const LES8=[
+ {k:'Leksjon 8 · 1 minutt',h:'Trekk og send',b:HERO,p:'Et godt valg kan være en pasning. Trekk en forsvarer til deg, send ballen videre, og hold den i gang til noen må flytte seg.'},
+ {k:'1 av 4',h:'Tru mål først',b:DIA8.tru,p:'Spiller du inn til linja før du truer mål, blir forsvareren stående. Gå mot mål, så må hun ut på deg, og linja blir fri.',t:'Ingen trussel → <b>ingen effekt.</b>'},
+ {k:'2 av 4',h:'Én tar jobben, neste fortsetter',b:DIA8.kjede,p:'Et pådrag drar med seg én forsvarer. Får du ballen etterpå, går du selv mot mål, så må neste forsvarer flytte seg.',t:'Én forsvarer dratt → <b>neste ledd går.</b>'},
+ {k:'3 av 4',h:'Følg pasningen',b:DIA8.folg,p:'Etter pasningen er du ikke ferdig. Ser forsvareren etter ballen, går du inn bak henne og blir et nytt valg.',t:'Spilt ballen → <b>gå videre.</b>'},
+ {k:'4 av 4',h:'Hold ballen i gang',b:DIA8.hold,p:'Står forsvaret i balanse, finnes ingen sjanse ennå. Spill videre i fart til noen må flytte seg og forsvaret sprekker.',t:'Balanse → <b>flytt ballen videre.</b>'},
+ {k:'Sjekk',h:'Forsvareren foran deg står hjemme og passer på linja bak seg. Hva gjør du?',q:[['Spiller ballen inn til linja nå',0,'Forsvareren står mellom dere og tar pasningen.'],['Truer mål, så spiller inn',1,'Riktig! Hun må ut på deg, og da blir linja fri bak henne.'],['Skyter over henne fra der du står',0,'Hun står rett foran deg og kan blokkere.']]}];
+const DIA9={
+ tell:dsvg('Seks angripere i blått mot fem forsvarere i hvitt. Tell før du velger',`${pl(16,28,'a','3')}${pl(60,94,'a','7')}${pl(120,96,'a','',``,1)}${pl(180,94,'a','10')}${pl(224,28,'a','14')}${pl(146,62,'a','5')}${pl(40,48,'d')}${pl(76,74,'d')}${pl(120,80,'d')}${pl(164,74,'d')}${pl(200,48,'d')}${lab(120,20,'Seks mot fem').replace('<g opacity="0">','<g>').replace(fade(),'')}`),
+ flytt:dsvg('Ballen går til høyre back. Forsvareren til høyre står mellom backen og kanten og må dekke begge',`${pl(120,96,'a','',``,1)}${pl(182,94,'a','10')}${pl(224,30,'a','14')}${pl(156,76,'d')}${pl(200,60,'d','',ring)}<path class="arr" d="M128 95 Q150 90 172 93"></path>${lab(146,44,'Hun må dekke to').replace('<g opacity="0">','<g>').replace(fade(),'')}`),
+ lang:dsvg('Kantforsvareren har gått ut på venstre back. Venstre kant står alene, og en lang pasning går dit',`${pl(186,96,'a','',``,1)}${pl(18,38,'a','3',ring)}${pl(58,98,'a','7')}${pl(118,100,'a','9')}${pl(136,70,'a','5')}${pl(72,80,'d')}${pl(106,88,'d')}${pl(152,88,'d')}${pl(172,80,'d')}${pl(208,54,'d')}<path d="M36 50 L64 72" fill="none" stroke="var(--blekk)" stroke-width="1.2" stroke-dasharray="2 2" opacity=".6"></path><path class="arr" d="M186 86 Q130 0 32 32"></path>${lab(52,6,'Kanten står alene').replace('<g opacity="0">','<g>').replace(fade(),'')}`),
+ under:dsvg('Fem angripere mot seks forsvarere. Spill trygt og ta skuddet når rommet åpner seg',`${pl(60,94,'a','7')}${pl(120,96,'a','',``,1)}${pl(180,94,'a','10')}${pl(224,30,'a','14')}${pl(120,62,'a','5')}${pl(40,52,'d')}${pl(70,76,'d')}${pl(102,80,'d')}${pl(138,80,'d')}${pl(172,76,'d')}${pl(206,46,'d')}<path class="arr" d="M112 96 Q90 100 70 96"></path>${lab(120,20,'Fem mot seks: spill trygt').replace('<g opacity="0">','<g>').replace(fade(),'')}`)};
+const LES9=[
+ {k:'Leksjon 9 · 1 minutt',h:'Finn overtallet',b:HERO,p:'Når noen sitter på utvisning, endrer spillet seg. Fire ting å ha i hodet.'},
+ {k:'1 av 4',h:'Tell først',b:DIA9.tell,p:'Er dere like mange, flere eller færre? Tell før du velger. Svaret endrer hva som er lurt.',t:'Utvisning → <b>tell spillerne.</b>'},
+ {k:'2 av 4',h:'Én pasning om gangen',b:DIA9.flytt,p:'I seks mot fem er én alltid ledig, men ikke alltid der ballen er. Rekker en forsvarer både back og kant? Spill én pasning til, så må hun velge.',t:'Ingen fri ennå → <b>én pasning til.</b>'},
+ {k:'3 av 4',h:'Kanten alene? Spill nå.',b:DIA9.lang,p:'Står det en forsvarer som rekker kanten? Én pasning. Står kanten helt alene? Spill henne nå.',t:'Kanten helt alene → <b>lang pasning nå.</b>'},
+ {k:'4 av 4',h:'Færre? Spill trygt.',b:DIA9.under,p:'I fem mot seks er ingen ledig. Unngå balltap. Er armen oppe for passivt spill, har dere fire pasninger igjen. Ta skuddet når rommet åpner seg.',t:'Undertall → <b>trygt spill, godt skudd.</b>'},
+ {k:'Sjekk',h:'Dere er seks mot fem, men ingen er fri ennå. Hva gjør du?',q:[['Skyter fra ni meter',0,'Forsvareren står foran deg. Overtallet er et annet sted.'],['Spiller én pasning til mot overtallet',1,'Riktig! Flytt ballen til en forsvarer må dekke to.'],['Går i gjennombrudd',0,'Da løper du inn der de er flest. Flytt ballen.']]}];
+const DIA10={
+ ank:dsvg('Bare tre forsvarere er hjemme og står spredt, og en er på vei. Du og en medspiller kommer, og du angriper rommet før de er klare',`${pl(70,80,'d')}${pl(146,86,'d')}${pl(110,96,'d','',mv('0 0;0 0;-2 -8;-2 -8')+ring)}${pl(188,104,'d','',mv('0 0;0 0;-2 -10;-2 -10'))}${pl(134,100,'a','10',mv('0 0;0 0;0 -6;0 -6'))}${pl(80,96,'a','',mv('0 0;0 0;10 -16;10 -16'),1)}<path class="arr" d="M93 72 Q96 64 98 56">${fade()}</path>${lab(176,40,'Angrip nå!')}`),
+ ret:dsvg('Keeperen tok ballen. Du snur og løper hjem sammen med kanten deres',`${pl(124,10,'k')}${pl(220,58,'d','',mv('0 0;0 0;0 30;0 30')+ring)}${pl(192,28,'a','',mv('0 0;0 0;6 60;6 60'),1)}<path class="arr" d="M194 50 Q196 64 197 74">${fade()}</path>${lab(140,74,'Hjem først, se ballen')}`),
+ start:dsvg('Laget vant ballen. Du starter løpet fram med en gang',`${pl(228,28,'da')}${pl(128,80,'da')}${pl(110,94,'ad','',ring)}${pl(200,54,'ad','',mv('0 0;0 0;8 34;8 34'),1)}<path class="arr" d="M202 46 Q206 60 207 74">${fade()}</path>${lab(70,40,'Start løpet!')}`),
+ farl:dsvg('Du er først hjemme og går mot hun med ballen, ikke ut til plassen din',`${pl(24,84,'da')}${pl(122,104,'da','',mv('0 0;0 0;0 -4;0 -4')+ring)}${pl(80,74,'ad','',mv('0 0;0 0;24 14;24 14'),1)}<path class="arr" d="M90 78 Q100 82 108 90">${fade()}</path>${lab(178,52,'Ta den farligste')}`)};
+const LES10=[
+ {k:'Leksjon 10 · 1 minutt',h:'Hvilken fase?',b:HERO,p:'Spillet skifter fase hele tiden. Når du vet hvilken fase dere er i, vet du hva jobben din er.'},
+ {k:'1 av 4',h:'Ankomst: angrip før de er klare',b:DIA10.ank,p:'Når dere kommer fram, er forsvaret ikke alltid på plass. Står de få eller spredt, er sjansen størst akkurat nå.',t:'Forsvaret ikke klart → <b>angrip med en gang.</b>'},
+ {k:'2 av 4',h:'Returstart: hjem først',b:DIA10.ret,p:'I det dere mister ballen, starter de kontringen. Snu med en gang og løp hjem med blikket på ballen.',t:'Ballen tapt → <b>hjem først, se ballen.</b>'},
+ {k:'3 av 4',h:'Startfase: se fram og løp',b:DIA10.start,p:'Når laget vinner ballen, er de første sekundene de viktigste. Den som starter først, kommer først.',t:'Ballen vunnet → <b>se fram, start løpet.</b>'},
+ {k:'4 av 4',h:'Returforsvar: ta den farligste',b:DIA10.farl,p:'Den første som kommer hjem, tar den som er nærmest å score. Plassen din kan vente til laget er hjemme.',t:'Først hjemme → <b>ta den farligste.</b>'},
+ {k:'Sjekk',h:'Dere har mistet ballen, og du er først hjemme. Hvem tar du?',q:[['Kanten på din side',0,'Hun er langt fra mål. Den farligste er hun med ballen midt i banen.'],['Hun med ballen som løper mot mål',1,'Riktig! Den første hjemme tar den farligste.'],['Ingen, du venter på laget',0,'Da får hun løpe helt inn. Gå mot henne med en gang.']]}];
+const TX_NERVER=[ // 5 momenter
+ {id:'n1',txt:1,cat:'Nerver',t:'Sommerfugler i garderoben',p:'Det er en halvtime til kampstart. Magen kribler, og hendene er litt svette. «Er det noe galt med meg?»',hint:'Litt nerver er drivstoff. Kriblingen betyr at kroppen gjør seg klar.',
+  o:[['Tenk at kroppen gjør seg klar',2,'Kribling er kroppen som skrur opp tenningen. Litt spenning gjør deg raskere og mer våken.'],['Prøv å bli helt rolig',1,'Litt ro er fint. Men du trenger noe spenning for å spille godt, så du må ikke fjerne alt.'],['Scroll på mobilen',0,'Det kan føles som en pause. Men kriblingen blir ikke borte, og det du ser, kan gjøre den om til uro.']]},
+ {id:'n2',txt:1,cat:'Nerver',t:'Hjertet hamrer på benken',p:'Du skal inn om litt. Hjertet hamrer, og pusten går fort. Du klarer ikke å tenke klart.',hint:'For mye spenning? Pust rolig ut og velg én oppgave.',
+  o:[['Hopp og rist løs kroppen',1,'Det løsner kroppen. Men hodet får ikke noe å holde fast i.'],['Se opp på tribunen',0,'Det er fristende å lete etter et kjent ansikt. Men blikket går bort fra banen, og hodet får fortsatt ingen oppgave.'],['Pust rolig og velg én oppgave',2,'Rolige utpust senker spenningen. Én oppgave, som «tidlig ut i forsvar», gir hodet noe å holde fast i.']]},
+ {id:'n3',txt:1,cat:'Nerver',t:'Bom på sjumeter',p:'Det er fem minutter igjen. Du bommer på et straffekast. «Typisk meg. Jeg bommer alltid.»',hint:'En tanke er ikke en sannhet. Stopp den, legg merke til den, godta den og la den gå.',
+  o:[['Krangle med tanken inni deg',0,'Jo mer du krangler, jo større blir tanken. Imens er du ikke med i spillet.'],['Stopp tanken og ta neste forsvar',2,'Du ser tanken, godtar at den kom og lar den gå. Neste forsvar er det du kan gjøre noe med nå.'],['Be om å få sitte litt',1,'Greit hvis du trenger en pause. Men har du et verktøy for tanken, kan du bli på banen.']]},
+ {id:'n4',txt:1,cat:'Nerver',t:'Familien på tribunen',p:'Du ser familien din på tribunen. Du vil så gjerne vise dem at du er god. Nå kjennes kroppen stiv.',hint:'Tenk på neste oppgave, ikke på hvem som ser på.',
+  o:[['Skyt mye for å vise deg',0,'Da spiller du for tribunen og ikke med laget. Skudd du presser fram, gir mer spenning, ikke mindre.'],['Finn din første oppgave',2,'Det du kan styre, er neste aksjon. Når blikket er på banen, løsner kroppen.'],['Unngå å se mot tribunen',1,'Det kan hjelpe. Men det er lettere å tenke på noe enn å la være å tenke på noe. Gi hodet en oppgave.']]},
+ {id:'n5',txt:1,cat:'Nerver',t:'Bussen hjem',p:'Kampen gikk dårlig for deg. På bussen hjem tenker du «Jeg er dårlig. Kanskje jeg bør slutte.» Den tanken har kommet mange ganger i det siste.',hint:'Du er ikke prestasjonen din. Kommer tunge tanker ofte, si det til en voksen du stoler på.',
+  o:[['Skriv ned én ting som gikk bra',1,'Fint for å se kampen mer rettferdig. Men når tanken kommer igjen og igjen, bør du ikke bære den alene.'],['Snakk med treneren eller en voksen',2,'En voksen du stoler på, kan hjelpe deg å se kampen og deg selv tydeligere. Du trenger ikke ordne dette alene.'],['Hold det for deg selv',0,'Det er lov å vente med å si noe. Men tanker som kommer igjen og igjen, er tunge å bære alene.']]}];
+const LES_NERVER=[
+ {k:'Utenfor banen · 1 minutt',h:'Nerver',ic:'pust',p:'Alle blir nervøse før kamp. Her lærer du å bruke nervene og å svare den negative stemmen inni deg.'},
+ {k:'1 av 4',h:'Litt nerver er drivstoff',ic:'hjerte',p:'Kribling i magen gjør kroppen klar. Blir det for mye, går det ut over teknikken og valgene dine.',t:'Sommerfugler → <b>bra, du er klar.</b> Skjelver du → <b>skru ned.</b>'},
+ {k:'2 av 4',h:'Skru ned med pusten',ic:'pust',p:'Pust rolig ut, slipp skuldrene og velg én oppgave. Øv på trening, så sitter det når du trenger det.',t:'For mye spenning → <b>rolig pust og én oppgave.</b>'},
+ {k:'3 av 4',h:'Tanken er ikke deg',ic:'hjerne',p:'Se på den negative stemmen som en sabotør utenfra. Stopp tanken, legg merke til den, godta den og la den gå.',t:'«Typisk meg» → <b>stopp, se, godta, slipp.</b>'},
+ {k:'4 av 4',h:'Du er mer enn kampen',ic:'stjerne',p:'En dårlig kamp sier noe om noen oppgaver, ikke om hvem du er. Blir tankene tunge over tid, snakk med en voksen du stoler på.',t:'Dårlig kamp → <b>se på oppgavene, ikke på deg selv.</b>'},
+ {k:'Sjekk',h:'En dårlig kamp er over. Hva sier den noe om?',q:[['Hvor god du er som person',0,'Nei. Hvem du er, er like mye verdt etter en dårlig kamp.'],['At du bør gi opp',0,'Én kamp avgjør ikke det. Blir tankene tunge over tid, snakk med en voksen du stoler på.'],['Noen oppgaver du kan øve på',1,'Riktig! En dårlig kamp sier noe om oppgavene, ikke om hvem du er.']]}];
+
+const TX_MAL=[ // 5 momenter
+ {id:'a1',txt:1,cat:'Mål du kan styre',t:'Ett mål for økta',p:'Treneren ber alle tenke på ett mål for kveldens trening. Du vil bli bedre. Hva velger du?',hint:'Vil du ha kontroll, velg et mestringsmål. Det handler om noe du gjør, ikke noe du får.',
+  o:[['Vinne spillet på slutten',0,'Det er et resultatmål. Det avhenger av hele laget og motstanderen, og gir deg lite å jobbe med i hver aksjon.'],['Score fem mål på økta',1,'Et prestasjonsmål kan telles. Men keeperen og medspillerne bestemmer også om du når det.'],['Løfte blikket før hvert mottak',2,'Et mestringsmål. Du styrer det helt selv, og du kan jobbe med det fra første øvelse.']]},
+ {id:'a2',txt:1,cat:'Mål du kan styre',t:'Keeperens mål',p:'Keeperen på laget vil ha bedre redningsprosent enn i fjor. Det er et prestasjonsmål. Hun spør deg hva hun bør jobbe med på trening i kveld.',hint:'Har du et tallmål, spør hva du kan gjøre for å nå det. Det svaret er mestringsmålet ditt.',
+  o:[['Se hvem som redder mest',0,'Det er fristende å sammenligne. Men hun styrer ikke hva andre gjør, og hun får ingen oppgave å jobbe med.'],['Stå klar på tærne før hvert skudd',2,'Et mestringsmål. Det er noe hun gjør selv, og det hjelper henne mot tallet hun sikter mot.'],['Satse på å redde flere skudd',1,'Det peker i riktig retning. Men det er bare målet sagt på nytt, og skytterne påvirker det også.']]},
+ {id:'a3',txt:1,cat:'Mål du kan styre',t:'Tap, men likevel',p:'Laget tapte med fire mål. Målet ditt i dag var å snakke mye i forsvar, og det klarte du. «Hva var vitsen?»',hint:'Et tap kan skjule fremgang. Sjekk om du nådde mestringsmålet ditt.',
+  o:[['Vær fornøyd med det du mestret',2,'Du nådde et mål du kunne styre. Det er fremgang, selv om resultatet ble tap.'],['Tenk at alt var bortkastet',0,'Da lar du resultatet bestemme alt. Det du fikk til, blir borte for deg.'],['Glem kampen så fort som mulig',1,'Det er greit å legge en kamp bak seg. Men da mister du det du faktisk fikk til.']]},
+ {id:'a4',txt:1,cat:'Mål du kan styre',t:'Heiarop i bilen',p:'På vei til kamp heier pappa: «Lykke til! I dag scorer du fem mål!» Det er godt ment, men magen strammer seg.',hint:'Får du et tallmål fra andre, svar vennlig med et mål du kan styre selv.',
+  o:[['Si takk og tenk på noe annet',1,'Greit der og da. Men tallet kan dukke opp igjen midt i kampen.'],['Prøv å score fem uansett',0,'Da skyter du for tallet og ikke for laget. Presset blir større for hver bom.'],['«Takk! I dag løfter jeg blikket»',2,'Du tar imot heiaropet og bytter tallet med et mål du styrer selv. Vil du si mer, kan dere ta praten i ro etter kampen.']]},
+ {id:'a5',txt:1,cat:'Mål du kan styre',t:'Hvordan vet du det?',p:'Målet ditt var å holde konsentrasjonen hele treningen. Etter økta lurer du på om du klarte det.',hint:'Vanskelig å telle? Gi deg selv en karakter fra 1 til 10, og finn én ting du lærte.',
+  o:[['Se om laget ditt vant spillet',0,'Det er fristende å bruke resultatet som fasit. Men det sier ingenting om konsentrasjonen din.'],['Spør treneren hva hun så',1,'Et blikk utenfra kan være nyttig. Men det er ditt mål, og du kjenner best hvor fokusert du var.'],['Gi deg selv karakter 1 til 10',2,'En egen skala gjør målet lettere å følge. Én karakter og én læring er nok. Karakteren er bare for deg.']]}];
+const LES_MAL=[
+ {k:'Utenfor banen · 1 minutt',h:'Mål du kan styre',ic:'maal',p:'Noen mål styrer du selv. Andre avhenger av motstanderen, dommeren og flaksen. Her lærer du forskjellen.'},
+ {k:'1 av 4',h:'Drøm stort, sett mål du når',ic:'stjerne',p:'En drøm gir retning. Et mål bør være noe du kan nå med trening og innsats.',t:'Drøm → <b>behold den.</b> Mål → <b>gjør det realistisk.</b>'},
+ {k:'2 av 4',h:'Tre slags mål',ic:'trapp',p:'Resultatmål handler om å vinne, og prestasjonsmål om tall som mål eller redninger. Mestringsmål handler om hvordan du gjør ting, som valgene og innsatsen din.',t:'Vil du ha kontroll → <b>velg et mestringsmål.</b>'},
+ {k:'3 av 4',h:'Mestring er her og nå',ic:'klokke',p:'Resultater avhenger av andre. Et mestringsmål kan du jobbe med på hver eneste trening.',t:'Trening i dag → <b>ett mestringsmål.</b>'},
+ {k:'4 av 4',h:'Gi deg selv karakter',ic:'hjerne',p:'Er målet vanskelig å telle, lag din egen skala fra 1 til 10. Karakteren er for deg, ikke for å sammenligne deg med andre.',t:'Etter trening → <b>én karakter, én læring.</b>'},
+ {k:'Sjekk',h:'Hvilket er et mestringsmål?',q:[['Vinne serien',0,'Det er et resultatmål. Det avhenger av hele laget og motstanderne.'],['Stå lavt i forsvar hele økta',1,'Riktig! Det handler om hvordan du gjør noe, og du styrer det selv.'],['Score 40 mål i sesongen',0,'Det er et prestasjonsmål. Det er et tall, og det avhenger også av andre.']]}];
+
+const TX_REGLER=[ // 5 momenter
+ {id:'r1',txt:1,cat:'Frimerkeforbudet',t:'Skygge stjerna?',p:'Backen deres scorer på alt. På benken sier en medspiller: «Noen må bare følge henne over hele banen.»',hint:'Til og med 16 år er frimerke ikke lov. Forsvar sonen din, og stopp henne sammen.',
+  o:[['Følg henne over hele banen',0,'Det er frimerke. Til og med 16 år er det ikke lov å følge én motspiller over flere soner for å ta henne ut av spillet.'],['Spør treneren hva som gjelder',1,'Smart å spørre når du er usikker. Men svaret er klart: frimerke er ikke lov i din alder.'],['Forsvar sonen din og samarbeid',2,'Du tar henne når hun kommer inn i din sone. Laget stopper henne sammen, og det er helt lov.']]},
+ {id:'r2',txt:1,cat:'Frimerkeforbudet',t:'Høyt press',p:'Treneren vil at dere skal spille 3-2-1 og presse høyt. En medspiller er usikker: «Er ikke det frimerke?»',hint:'Utgruppert forsvar er lov. Forbudet gjelder å følge én motspiller over flere soner.',
+  o:[['Ja, høyt press er frimerke',0,'Nei. Frimerke er når én spiller følger én bestemt motspiller over flere soner. Et utgruppert forsvar er noe annet.'],['Nei, utgruppert forsvar er lov',2,'Riktig. Formasjoner som 5-1, 4-2, 3-3 og 3-2-1 er lov, og det samme er press over hele banen.'],['Lov, treneren har bestemt det',1,'Riktig svar, men ikke grunnen. Det er lov fordi regelen tillater utgruppert forsvar, ikke fordi treneren sier det.']]},
+ {id:'r3',txt:1,cat:'Frimerkeforbudet',t:'Nektet ball',p:'Du går ut på backen deres og nekter henne ballen. Nå går ballen over til andre siden av banen.',hint:'Du kan nekte ball en kort stund. Så trekker du deg bort og inn i forsvaret igjen.',
+  o:[['Trekk deg tilbake i forsvaret',2,'Det er lov å nekte ball en kort stund. Når du så trekker deg bort, er du på plass for laget igjen.'],['Bli stående der du er',1,'Du har gjort jobben, men laget mangler deg i forsvaret. Trekk deg tilbake.'],['Følg henne overalt hun går',0,'Følger du henne over flere soner, blir det frimerke. Det er ikke lov i din alder.']]},
+ {id:'r4',txt:1,cat:'Frimerkeforbudet',t:'Linjespilleren',p:'Du forsvarer i midten. Linjespilleren deres står i din sone mellom 6 og 9 meter. Du står tett på henne og nekter henne ballen. Er det lov?',hint:'Spill mellom 6 og 9 meter er ikke omfattet av frimerkeforbudet.',
+  o:[['Lov, det gjør jo alle lag',1,'Riktig svar, men ikke grunnen. Det er lov fordi spill mellom 6 og 9 meter ikke er omfattet av frimerkeforbudet.'],['Nei, du må trekke deg bort',0,'Nei. Spill mellom 6 og 9 meter er ikke omfattet av frimerkeforbudet. Her kan du stå tett og nekte henne ballen.'],['Lov, det er mellom 6 og 9',2,'Riktig. Spill mellom 6 og 9 meter er ikke omfattet av frimerkeforbudet.']]},
+ {id:'r5',txt:1,cat:'Frimerkeforbudet',t:'Dommeren blåser',p:'En forsvarer på det andre laget har fulgt deg over flere soner i hele angrepet. Dommeren blåser for frimerke. Hva skjer nå?',hint:'Ulovlig frimerke gir utvisning til ansvarlig lagleder og frikast. Skjer det igjen, blir lederen diskvalifisert.',
+  o:[['Dere får frikast',1,'Riktig, men ikke alt. Ansvarlig lagleder på det andre laget får også utvisning.'],['Lederen deres utvises, dere får frikast',2,'Riktig. Ansvarlig lagleder får utvisning, og laget ditt får frikast. Skjer det igjen, blir lederen diskvalifisert.'],['Forsvareren blir utvist',0,'Nei. Straffen rammer ansvarlig lagleder på det andre laget. Dere får også frikast.']]}];
+const LES_REGLER=[
+ {k:'Utenfor banen · 1 minutt',h:'Frimerkeforbudet: hva er lov i forsvar?',ic:'regel',p:'Til og med 16 år er det forbudt å sette frimerke på en motspiller. Her lærer du hva det betyr, og hva som fortsatt er lov.'},
+ {k:'1 av 4',h:'Ingen frimerke',ic:'skjold',p:'Du kan ikke følge én bestemt motspiller over flere soner for å ta henne ut av spillet. Regelen gjelder til og med 16 år.',t:'Lyst til å skygge stjerna → <b>forsvar sonen din.</b>'},
+ {k:'2 av 4',h:'Utgruppert forsvar er lov',ic:'ball',p:'Formasjoner som 5-1, 4-2, 3-3 og 3-2-1 er lov. Press over hele banen er også lov.',t:'Presse høyt i en formasjon → <b>lov.</b>'},
+ {k:'3 av 4',h:'Dette er også lov',ic:'klokke',p:'Du kan gå ut på en motspiller og nekte henne ballen en kort stund, så trekker du deg bort. Spill mellom 6 og 9 meter er ikke omfattet. Kanter kan sones ut: kantforsvareren kan stå tett på kanten og nekte henne ballen.',t:'Nektet ball → <b>trekk deg tilbake.</b>'},
+ {k:'4 av 4',h:'Straffen rammer lederen',ic:'fløyte',p:'Ulovlig frimerke gir utvisning til ansvarlig lagleder og frikast til det andre laget. Skjer det igjen, blir lederen diskvalifisert.',t:'Frimerke → <b>lagleder utvist og frikast mot dere.</b>'},
+ {k:'Sjekk',h:'Kantforsvareren står tett på kanten deres og nekter henne ballen. Er det lov?',q:[['Nei, hun må trekke seg bort',0,'Kanten er et unntak. Kanter kan sones ut, og det er det kantforsvareren gjør.'],['Nei, det er frimerke',0,'Nei. Kanter kan sones ut. Kantforsvareren kan stå tett på kanten og nekte henne ballen.'],['Ja, det er lov med kanter',1,'Riktig! Det heter å sone ut kanten, og det er lov.']]}];
+const TX_SKUDD=[ // 5 momenter
+ {id:'x1',txt:1,cat:'Skuddarmen',t:'Hvor starter kastet?',p:'Treneren ber deg skyte sakte og kjenne etter. Hvor i kroppen starter kastet?',hint:'Kraften går fra brystet og ut: skulder, albue, håndledd, fingertupper.',
+  o:[['I håndleddet',0,'Håndleddet kommer nesten til slutt. Starter du der, får du lite fart på ballen.'],['I brystet',2,'Riktig. Brystet går først, så følger skulder, albue, håndledd og fingertupper. Det kalles sekvensering.'],['I skulderen',1,'Nært. Men brystet kommer før skulderen. Starter du i skulderen, går du glipp av kraften fra kroppen.']]},
+ {id:'x2',txt:1,cat:'Skuddarmen',t:'Stiv arm',p:'Du vil skyte skikkelig hardt og spenner hele armen. Likevel blir skuddet slapt.',hint:'Løs arm gir slynge. Stiv arm bremser.',
+  o:[['Skyt litt roligere',1,'Armen blir løsere, men skuddet blir ikke hardere. Det er spenningen som må bort, ikke farten.'],['Spenn enda hardere',0,'Mer spenning bremser armen enda mer. Skuddet blir ikke hardere av det.'],['Slapp av i armen',2,'Ja. En avslappet arm kan slynge seg fram. Da får ballen mer fart.']]},
+ {id:'x3',txt:1,cat:'Skuddarmen',t:'Hvor hardt i kastøvelsen?',p:'Dere har kastøvelse to og to på trening. Du vil vise at du har det hardeste skuddet på laget.',hint:'Kastøvelser: 80–90 %, slik treneren legger opp. Ikke fullt hver gang.',
+  o:[['Fullt i hvert kast',0,'Teknikken sklir når du gir alt hver gang. Skulderen får også mye å bære.'],['Rundt 80–90 %',2,'Ja, så lenge treneren legger opp øvelsen slik. Da rekker du å gjøre kastet riktig hver gang. Det gir kraft over tid, og skulderen kan ha godt av det.'],['Rundt halv fart',1,'Skånsomt, men for rolig. Du trener ikke opp kraften i skuddet.']]},
+ {id:'x4',txt:1,cat:'Skuddarmen',t:'Keeperen leser deg',p:'Skuddtrening mot keeper. Hun tar nesten alt. Du går alltid tre skritt og skyter i samme rytme.',hint:'Samme tilløp hver gang er lett å lese. Varier rytme og skritt.',
+  o:[['Skyt enda hardere',1,'Fart hjelper litt. Men vet keeperen når skuddet kommer, rekker hun ofte fram likevel.'],['Fortsett likt til det sitter',0,'Da blir du bare enda lettere å lese. Keeperen lærer deg fortere enn du lærer henne.'],['Bytt rytme og tilløp',2,'Ja. Skyt på ett, to eller tre skritt, og bytt tempo. Da vet ikke keeperen når skuddet kommer.']]},
+ {id:'x5',txt:1,cat:'Skuddarmen',t:'Skuddet mangler snert',p:'Kroppen og armen gjør jobben, men skuddet mangler den siste snerten. Treneren ser at håndleddet ditt står stille når du slipper ballen.',hint:'Håndledd og fingertupper kommer sist. Der får ballen den siste snerten.',
+  o:[['La håndleddet og fingrene avslutte',2,'Riktig. Håndledd og fingertupper er siste ledd i kjeden. Når de følger med helt til slutt, får ballen den siste snerten.'],['Start kastet med håndleddet',0,'Da kommer håndleddet først i stedet for sist. Rekkefølgen blir feil, og du mister fart.'],['Bruk mer kraft fra brystet',1,'Brystet er viktig, men det gjør du allerede. Det som mangler, er slutten av kjeden.']]}];
+const LES_SKUDD=[
+ {k:'Utenfor banen · 1 minutt',h:'Skuddarmen',ic:'ball',p:'Et hardt skudd kommer ikke bare fra armen. Det kommer fra hele kroppen, i riktig rekkefølge.'},
+ {k:'1 av 4',h:'Brystet først',ic:'trapp',p:'Kastet starter i brystet. Så følger skulder, albue, håndledd og til slutt fingertuppene. Det kalles sekvensering.',t:'Skudd → <b>bryst, skulder, albue, håndledd, fingertupper.</b>'},
+ {k:'2 av 4',h:'Løs arm, mer fart',ic:'pust',p:'En stiv arm bremser seg selv. Slapper du av, kan armen slynge seg fram.',t:'Stiv arm → <b>slipp spenningen.</b>'},
+ {k:'3 av 4',h:'80–90 %, ikke fullt',ic:'skjold',p:'Kastøvelser gjør du på 80–90 %, slik treneren legger opp. Da klarer du å gjøre bevegelsen riktig hver gang.',t:'Kastøvelse → <b>80–90 %, som treneren sier.</b>'},
+ {k:'4 av 4',h:'Ikke vær lett å lese',ic:'hjerne',p:'Skyter du alltid på samme måte, lærer keeperen deg fort. Bytt rytme og antall skritt.',t:'Samme tilløp hver gang → <b>varier.</b>'},
+ {k:'Sjekk',h:'Hva betyr sekvensering?',q:[['Å skyte mange skudd etter hverandre',0,'Nei. Det handler om rekkefølgen i kroppen, ikke om antall skudd.'],['At kroppen jobber i rekkefølge fra brystet og ut',1,'Riktig! Bryst, skulder, albue, håndledd og fingertupper, i den rekkefølgen.'],['Å kaste med helt stiv arm',0,'Nei. En stiv arm gir mindre slynge og mindre fart.']]}];
+
+const TX_KROPP=[ // 5 momenter
+ {id:'z1',txt:1,cat:'Hel gjennom sesongen',t:'Et lag til?',p:'Laget ditt trener to ganger i uka og har kamp hver helg. Nå spør et annet lag om du vil spille kamper for dem også.',hint:'Tre treninger per kamp. Spiller du på flere lag, må én trener ha oversikt.',
+  o:[['Si ja med en gang',0,'Da får du to kamper og bare to treninger i uka. Det blir mye kamp og lite trening.'],['Si ja og tren mer hjemme',1,'Bra at du tenker på trening. Men treneren din må vite om alle kampene for å se hele uka.'],['Snakk med treneren din først',2,'Riktig. Med en kamp til blir det mye kamp i forhold til trening. Treneren ser hele uka og kan hjelpe deg å finne en god løsning.']]},
+ {id:'z2',txt:1,cat:'Hel gjennom sesongen',t:'Du tråkker over',p:'På trening lander du på foten til en medspiller og tråkker over. Ankelen gjør vondt, men du kan gå.',hint:'Vondt etter et uhell? Si fra og få det sjekket. Ikke spill gjennom smerte.',
+  o:[['Spill videre, det går nok',0,'En skadet ankel tåler lite. Spiller du videre, kan skaden bli verre.'],['Stopp og si fra med en gang',2,'Riktig. Si fra til treneren og få ankelen sjekket. Det er ikke du som skal vurdere skaden alene.'],['Sett deg ut uten å si noe',1,'Bra at du stopper. Men treneren må vite hva som skjedde, så ankelen blir sjekket.']]},
+ {id:'z3',txt:1,cat:'Hel gjennom sesongen',t:'Ankelen kjennes fin',p:'Ankelen er sjekket, og du har fått et opplegg med balanseøvelser. Etter tre uker kjennes alt fint.',hint:'Etter en ankelskade: følg balanseopplegget i minst 10 uker.',
+  o:[['Følg opplegget i minst 10 uker',2,'Riktig. Hold på med opplegget du har fått i minst 10 uker etter skaden. Det kan halvere risikoen for ny skade.'],['Gjør øvelsene fram til kampstart',1,'Bra at du fortsetter. Men starter kampene snart, slutter du for tidlig. Opplegget bør vare i minst 10 uker.'],['Slutt nå, den er jo bra',0,'At det kjennes bra, betyr ikke at ankelen er ferdig trent. Balansen trenger lengre tid.']]},
+ {id:'z4',txt:1,cat:'Hel gjennom sesongen',t:'Knærne faller innover',p:'Dere hopper og lander på oppvarmingen. Treneren ser at knærne dine faller innover når du lander.',hint:'Kneet over tåa, ikke innover. Når du lander og når du vender.',
+  o:[['Land med strake bein',0,'Strake bein tar ikke av for støtet. En myk landing med bøyde knær er bedre.'],['Hopp lavere, så går det over',1,'Lavere hopp kan gjøre det lettere å øve. Men knekontrollen blir ikke bedre av seg selv.'],['Be treneren vise deg landingen',2,'Riktig. Kneet skal peke samme vei som tåa, både når du lander og når du skifter retning. La treneren eller en fysioterapeut vise deg øvelsene og se på deg.']]},
+ {id:'z5',txt:1,cat:'Hel gjennom sesongen',t:'Rett i skuddrekka?',p:'Du kommer litt sent på trening. De andre skyter allerede på keeper, og du vil hive deg rett inn.',hint:'Ingen harde kast før skulderen er varm.',
+  o:[['Rett inn i rekka',0,'Kald skulder og harde skudd passer dårlig sammen. Det øker risikoen for å skade skulderen.'],['Gjør skulderoppvarmingen først',2,'Riktig. Skulderen trenger oppvarming før harde kast. Gjør oppvarmingen laget bruker, og kast rolig før du skyter.'],['Noen løse kast, så fullt',1,'Bedre enn å gå rett inn. Men et par løse kast er ikke nok oppvarming for skulderen.']]}];
+const LES_KROPP=[
+ {k:'Utenfor banen · 1 minutt',h:'Hel gjennom sesongen',ic:'hjerte',p:'En lang sesong krever en kropp som tåler den. Her er fire vaner som hjelper deg å holde deg hel.'},
+ {k:'1 av 4',h:'Tre treninger per kamp',ic:'klokke',p:'Tommelfingerregelen er tre treninger for hver kamp. Spiller du på flere lag, bør én trener ha oversikt over hele uka.',t:'Flere kamper → <b>snakk med treneren først.</b>'},
+ {k:'2 av 4',h:'Vondt? Si fra',ic:'prat',p:'Litt støl etter trening er vanlig og går over. Gjør det vondt etter et uhell, eller går smerten ikke over? Si fra, så det blir sjekket.',t:'Uhell eller smerte som varer → <b>si fra og få det sjekket.</b>'},
+ {k:'3 av 4',h:'Knær og ankler',ic:'skjold',p:'Når du lander og vender, skal kneet peke samme vei som tåa. Etter en ankelskade trenger du balansetrening i minst 10 uker.',t:'Lander du → <b>kneet over tåa.</b> Ankelskade → <b>balanse i minst 10 uker.</b>'},
+ {k:'4 av 4',h:'En sterk skulder',ic:'ball',p:'Skulderen skal være sterk, stabil og bevegelig. Den trenger også oppvarming før du kaster hardt.',t:'Før kasting → <b>varm opp skulderen.</b>'},
+ {k:'Sjekk',h:'Hva er tommelfingerregelen for trening og kamp?',q:[['Én trening per kamp',0,'For lite trening. Da får kroppen mye kampbelastning uten å bygge seg opp.'],['Tre treninger per kamp',1,'Riktig! Det hjelper deg å holde deg hel og å bli bedre.'],['Så mange kamper som mulig',0,'Kamp er gøy, men kroppen bygges på trening. Uten nok trening tåler du kampene dårligere.']]}];
+const TD={'les-forsvaret':{M:M1,LES:LES1,b:'Les forsvaret'},'bak-og-kant':{M:MK,LES:LES2,b:'Bakspiller og kant'},'spill-med-linja':{M:ML,LES:LES3,b:'Spill med linja'},'forsvar':{M:MF,LES:LES4,b:'Forsvar: les angriperen'},'flere-soner':{M:MS,LES:LES5,b:'Flere soner'},'keeper':{M:MG,LES:LES6,b:'Keeper'},'for-ballen':{M:MV,LES:LES7,b:'Valg før ballen'},'gi-videre':{M:MJ,LES:LES8,b:'Trekk og send'},'overtall':{M:MO,LES:LES9,b:'Finn overtallet'},'faser':{M:MH,LES:LES10,b:'Hvilken fase?'}};
 function setTema(id){if(!TD[id])id='les-forsvaret';S.tema=id;M=TD[id].M;LES=TD[id].LES}
 let LES=LES1,li=0,lnext=null;
 setTema(S.tema);
 function openLesson(after){lnext=after||null;li=0;$('lesson').hidden=false;document.body.style.overflow='hidden';
- $('ltrack').innerHTML=LES.map((c,i)=>`<article class="lcard" aria-hidden="${i?'true':'false'}"><span class="kick">${c.k}</span><h2>${c.h}</h2>${c.b||''}${c.p?`<p>${c.p}</p>`:''}${c.q?`<div class="qz" id="qz">${c.q.map((o,k)=>`<button data-k="${k}">${o[0]}</button>`).join('')}</div><p class="qfb" id="qfb" aria-live="polite"></p>`:''}${c.t?`<div class="take">${c.t}</div>`:''}</article>`).join('');
+ $('ltrack').innerHTML=LES.map((c,i)=>`<article class="lcard" aria-hidden="${i?'true':'false'}"><span class="kick">${c.k}</span><h2>${c.h}</h2>${c.b||(c.ic&&ICO[c.ic]?`<div class="lic">${ICO[c.ic]}</div>`:'')}${c.p?`<p>${c.p}</p>`:''}${c.q?`<div class="qz" id="qz">${c.q.map((o,k)=>`<button data-k="${k}">${o[0]}</button>`).join('')}</div><p class="qfb" id="qfb" aria-live="polite"></p>`:''}${c.t?`<div class="take">${c.t}</div>`:''}</article>`).join('');
  $('qz').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=LES[LES.length-1].q[+b.dataset.k];
   $('qz').querySelectorAll('button').forEach(x=>{x.classList.remove('ok','no')});b.classList.add(o[1]?'ok':'no');$('qfb').textContent=o[2];
   if(o[1]){SFX.ok();buzz(20);$('ln').disabled=false;$('ln').textContent=lnext?'Start momentene':'Ferdig'}else{SFX.bad();buzz([40,40,40])}};
@@ -1082,7 +1433,7 @@ function lgo(i){li=Math.max(0,Math.min(LES.length-1,i));$('ltrack').style.transf
  $('lseg').innerHTML=LES.map((_,k)=>`<i class="${k<li?'ok':k===li?'cur':''}"></i>`).join('');
  $('lb').style.visibility=li?'visible':'hidden';const last=li===LES.length-1;
  $('ln').textContent=last?(lnext?'Start momentene':'Ferdig'):li?'Neste':'Start leksjonen';$('ln').disabled=last&&!$('qz').querySelector('.ok')}
-function closeLesson(done){$('lesson').hidden=true;document.body.style.overflow='';if(done){S.lesson=true;S.les[S.tema]=true;save()}}
+function closeLesson(done){$('lesson').hidden=true;document.body.style.overflow='';if(done){if(LESID)S.les[LESID]=true;else{S.lesson=true;S.les[S.tema]=true}save()}if(LESID){LESID=null;LES=TD[S.tema].LES}}
 $('ln').onclick=()=>{SFX.tap();if(li<LES.length-1)return lgo(li+1);closeLesson(true);if(lnext)lnext();else show('home')};
 $('lb').onclick=()=>{SFX.tap();lgo(li-1)};
 $('lq').onclick=()=>{closeLesson(false);show('home')};
@@ -1148,6 +1499,61 @@ function finish(){run++;phase='idle';const r=round.filter(Boolean).length,n=orde
  const st=performance.now(),cnt=now=>{const u=Math.min(1,(now-st)/1000),e2=1-(1-u)**3;$('rx').textContent='+'+Math.round(roundXp*e2)+' XP';const p0=lvPct(xpStart),p1=lvPct(S.xp);$('rlb').style.width=(up?(u<.5?p0+(100-p0)*(u/.5):p1*((u-.5)/.5)):p0+(p1-p0)*e2)+'%';if(u<1)requestAnimationFrame(cnt);else if(up){const v=$('lvup');v.hidden=false;$('rlv').textContent='';SFX.ok();buzz([30,60,30])}};setTimeout(()=>requestAnimationFrame(cnt),350);
  if($('rr'))$('rr').onclick=()=>startRound(S.missed.filter(id=>M.some(m=>m.id===id)).map(id=>M.findIndex(m=>m.id===id)),true);$('rh').onclick=()=>show('home');if($('nyb'))$('nyb').onclick=()=>{SFX.tap();setTema(nyBane);save();show('home');setTimeout(()=>($('b-'+S.tema)||$('temah')).scrollIntoView({behavior:'smooth',block:'start'}),100)}}
 document.addEventListener('keydown',e=>{if(phase==='decide'&&$('modal').hidden&&/^[1-4]$/.test(e.key)&&cur.o[e.key-1])(CH?chAnswer:answer)(+e.key-1);if(e.key==='Escape'&&!$('modal').hidden){if(CH)$('modal').hidden=true;else if(!$('play').hidden)resumePlay();else closeSet()}});
+
+// ---------------------------------------------------------------- Utenfor banen: tekstscener uten bane
+// Et tema = leksjon (kort med ikon) + fem scener med tre valg. Åpne for alle når første leksjon er tatt.
+const ICO=(()=>{const s=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;return {
+ pust:s('<path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/>'),
+ hjerne:s('<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3h0a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3h0a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>'),
+ maal:s('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>'),
+ stjerne:s('<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'),
+ trapp:s('<path d="M3 20h5v-5h5v-5h5V5h3"/>'),
+ 'fløyte':s('<path d="M3 11a5 5 0 1 0 10 0h8V7H8"/><circle cx="8" cy="11" r="1.4" fill="currentColor"/><path d="M16 7V5"/>'),
+ regel:s('<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/>'),
+ skjold:s('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>'),
+ hjerte:s('<path d="M12 20s-8-4.6-8-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.8C20 15.4 12 20 12 20z"/>'),
+ ball:s('<circle cx="12" cy="12" r="9"/><path d="M12 3c-2.5 3-2.5 15 0 18M3.6 9h16.8M3.6 15h16.8M12 3c2.5 3 2.5 15 0 18"/>'),
+ klokke:s('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 3h6"/>'),
+ prat:s('<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>')}})();
+const UT=[
+ {id:'nerver',t:'Nerver',s:'Spenning, tanker og selvtillit',M:TX_NERVER,LES:LES_NERVER,ic:'pust',c:'--drom'},
+ {id:'mal',t:'Mål du kan styre',s:'Resultat, prestasjon og mestring',M:TX_MAL,LES:LES_MAL,ic:'maal',c:'--lime'},
+ {id:'skudd',t:'Skuddarmen',s:'Fra bryst til fingertupp',M:TX_SKUDD,LES:LES_SKUDD,ic:'ball',c:'--glod'},
+ {id:'kropp',t:'Hel gjennom sesongen',s:'Belastning, knær, ankler og skuldre',M:TX_KROPP,LES:LES_KROPP,ic:'hjerte',c:'--bla'},
+ {id:'regler',t:'Frimerkeforbudet',s:'Hva er lov i forsvar?',M:TX_REGLER,LES:LES_REGLER,ic:'fløyte',c:'--malsone'}];
+const utP=u=>u.M.filter(m=>S.best[m.id]>=100).length;
+function utHome(){const el=$('ut');if(!el)return;
+ el.innerHTML=UT.map(u=>{const p=utP(u),n=u.M.length,les=!!S.les['ut-'+u.id];return `<button class="utc" data-u="${u.id}" style="--uc:var(${u.c})" aria-label="${esc(u.t)}. ${p} av ${n} riktige"><span class="uti">${ICO[u.ic]}</span><span class="utt"><b>${esc(u.t)}</b><span>${esc(u.s)}</span><span class="utp" aria-hidden="true"><i style="width:${p/n*100}%"></i></span></span><span class="utn">${p===n?IK.chk:les?p+'/'+n:'Start'}</span></button>`}).join('');
+ el.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{SFX.tap();const u=UT.find(x=>x.id===b.dataset.u);if(!S.les['ut-'+u.id])return utLesson(u,()=>txStart(u));txStart(u)})}
+let LESID=null;
+function utLesson(u,after){LESID='ut-'+u.id;LES=u.LES;openLesson(after)}
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let TR=null;
+function txStart(u){const ms=shuf([...u.M]);TR={u,ms,i:0,ok:0,xp:0,res:[],b0:S._badges||[]};$('txr').hidden=false;document.body.style.overflow='hidden';txShow()}
+function txSeg(){$('tseg').innerHTML=TR.ms.map((_,k)=>`<i class="${k<TR.res.length?(TR.res[k]?'ok':'no'):k===TR.i?'cur':''}"></i>`).join('')}
+function txShow(){const m=TR.ms[TR.i],ord=shuf(m.o.map((_,k)=>k));txSeg();
+ $('twrap').innerHTML=`<article class="tcard"><div class="tsc" style="--uc:var(${TR.u.c})"><span class="tic">${ICO[TR.u.ic]}</span><div><small>${esc(m.cat)} · ${TR.i+1} av ${TR.ms.length}</small><h2>${esc(m.t)}</h2></div></div><p class="tp">${esc(m.p)}</p><p class="tqh">Hva gjør du?</p><div class="topts">${ord.map(k=>`<button class="topt" data-k="${k}">${esc(m.o[k][0])}</button>`).join('')}</div><div id="tfb" aria-live="polite"></div></article>`;
+ $('twrap').scrollTop=0;$('twrap').querySelectorAll('.topt').forEach(b=>b.onclick=()=>txAnswer(+b.dataset.k))}
+function txAnswer(k){const m=TR.ms[TR.i],o=m.o[k],g=o[1];if(TR.res.length>TR.i)return;
+ const best=m.o.find(x=>x[1]===2);let pts=g===2?60:g===1?20:0;const pb=S.best[m.id]||0;if(pb>=100&&pts)pts=Math.round(pts*.5);
+ TR.res.push(g===2);if(g===2)TR.ok++;TR.xp+=pts;S.xp+=pts;S.best[m.id]=Math.max(pb,g===2?100:g===1?40:0);S.days=S.days||{};S.days[today()]=(S.days[today()]||0)+1;S.dm=S.dm||{};const dl=S.dm[today()]||[];if(!dl.includes(m.id))S.dm[today()]=[...dl,m.id];for(const d in S.dm)if(d!==today())delete S.dm[d];save();
+ $('twrap').querySelectorAll('.topt').forEach(b=>{b.disabled=true;const kk=+b.dataset.k;if(kk===k)b.classList.add('r'+g);else if(m.o[kk][1]===2)b.classList.add('right')});
+ const h=g===2?['Riktig!','Sånn ja!','Helt rått!'][Math.random()*3|0]:g===1?'Greit, men ikke best':'Ikke helt';
+ if(g===2){SFX.ok();buzz(20)}else if(g===1)SFX.mid();else{SFX.bad();buzz([40,40,40])}
+ $('tfb').innerHTML=`<div class="tfb ${g===2?'ok':g===1?'mid':'bad'}"><div class="fbh"><svg aria-hidden="true"><use href="#${g===2?'chk':g===1?'half':'xx'}"/></svg><h3>${h}</h3>${pts?`<span class="txp">+${pts} XP</span>`:''}</div><p class="fbt">${esc(o[2])}${g!==2?` Beste valg: <b>${esc(best[0])}</b>.`:''}</p><p class="fbk"><b>Husk:</b> ${esc(m.hint)}</p><button class="big" id="tnx">${TR.i<TR.ms.length-1?'Neste':'Se resultatet'}</button></div>`;
+ $('sr').textContent=h+'. '+o[2];$('tnx').onclick=()=>{SFX.tap();TR.i++;TR.i<TR.ms.length?txShow():txEnd()};
+ setTimeout(()=>{$('tfb').scrollIntoView({behavior:'smooth',block:'nearest'});$('tnx').focus({preventScroll:true})},60)}
+function txEnd(){const t=TR,n=t.ms.length,now=BADGES.filter(b=>b[2](S)).map(b=>b[0]),fresh=now.filter(b=>!t.b0.includes(b));S._badges=now;save();txSeg();
+ const miss=t.ms.filter((m,k)=>!t.res[k]);
+ $('twrap').innerHTML=`<article class="tcard tend"><span class="tic big" style="--uc:var(${t.u.c})">${ICO[t.u.ic]}</span><h2>${t.ok===n?'Alle riktige!':t.ok>=n-1?'Sterkt!':t.ok?'Godt i gang':'Prøv igjen'}</h2><p class="mut">${esc(t.u.t)}</p>
+ <div class="rgrid" style="grid-template-columns:1fr 1fr"><div class="stat"><b>${t.ok}/${n}</b><span>riktige</span></div><div class="stat"><b>+${t.xp}</b><span>XP</span></div></div>
+ ${fresh.length?`<p class="sech">Nye merker</p>`+fresh.map(f=>{const b=BADGES.find(x=>x[0]===f);return `<div class="card nb">${b[3]}<div><b style="font:600 17px 'Space Grotesk'">${b[0]}</b><br><span class="mut" style="font-size:14px">${b[1]}</span></div></div>`}).join(''):''}
+ ${miss.length?`<p class="sech">Ta med deg</p>`+miss.map(m=>`<div class="card lmiss"><b>${esc(m.t)}</b><p>${esc(m.hint)}</p></div>`).join(''):''}
+ <div style="display:grid;gap:12px;margin-top:18px"><button class="big ${t.ok===n?'alt':''}" id="tag">Spill igjen</button><button class="big ${t.ok===n?'':'alt'}" id="tdn">Ferdig</button></div></article>`;
+ if(t.ok===n){SFX.ok();buzz([30,60,30])}
+ $('tag').onclick=()=>{SFX.tap();txStart(t.u)};$('tdn').onclick=()=>txClose();$('twrap').scrollTop=0}
+function txClose(){TR=null;$('txr').hidden=true;document.body.style.overflow='';show('home')}
+$('tq').onclick=()=>txClose();
 
 // ---------------------------------------------------------------- 4-minutters challenge og lagets toppliste
 // Poeng: riktig 100 + fartsbonus opptil 50, «greit» 30, feil eller for sent 0. Rekke: ×1,5 fra 3 på rad, ×2 fra 6.

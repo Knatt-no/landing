@@ -2,6 +2,8 @@
 <html lang="nb">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://knatt.app; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Knatt-kunnskap</title>
 <meta name="description" content="Håndball-læring på mobilen. Ett minutt teori, så fryser banen og du velger. Gratis, uten innlogging.">
@@ -1587,12 +1589,12 @@ function openPos(){if($('modal').hidden)lastF=document.activeElement;$('modal').
  $('msheet').innerHTML=`<h2 style="font-size:22px;margin-bottom:6px">Hvor spiller du?</h2><p class="mut" style="margin:0 0 14px;font-size:15px">Posisjons-challengen gir deg bare situasjoner fra din plass. Du kan bytte når du vil.</p><div style="display:grid;gap:10px">${Object.entries(POSN).map(([k,v])=>`<button class="chjoin posb${S.pos===k?' on':''}" data-pos="${k}" aria-pressed="${S.pos===k}"><span><b>${v[0]}</b><br><span class="mut">${v[1]} · ${posPool(k).length} momenter</span></span><span aria-hidden="true">${S.pos===k?'✓':'→'}</span></button>`).join('')}</div><button class="big alt" id="px" style="margin-top:14px">Lukk</button>`;
  $('msheet').querySelectorAll('[data-pos]').forEach(b=>b.onclick=()=>{SFX.tap();S.pos=b.dataset.pos;S.chMode='pos';save();closeSet();chHome();toast('Posisjon: '+POSN[S.pos][0])});$('px').onclick=closeSet;$('px').focus({preventScroll:true})}
 function miniList(r){const rows=(r.rader||[]).slice(0,3);if(!rows.length)return '<p class="mut" style="font-size:14px;margin:12px 0 0">Ingen har spilt denne uka ennå. Bli den første!</p>';
- const me=r.meg&&!rows.some(x=>x.meg)?`<li class="me"><span class="pl">${r.meg.plass}</span><span class="nm">${esc(r.meg.kallenavn)}</span><b>${nb(r.meg.poeng)}</b></li>`:'';
+ const me=r.meg&&!rows.some(x=>x.meg)?`<li class="me"><span class="pl">${Number(r.meg.plass)||0}</span><span class="nm">${esc(r.meg.kallenavn)}</span><b>${nb(r.meg.poeng)}</b></li>`:'';
  return `<p class="chsub">Denne uka</p><ol class="board mini">${rows.map(x=>`<li class="${x.meg?'me':''}"><span class="pl">${medal(x.plass)}</span><span class="nm">${esc(x.kallenavn)}</span><b>${nb(x.poeng)}</b></li>`).join('')}${me}</ol><button class="ghost" id="chall" style="width:100%;margin-top:4px">Se hele lista</button>`}
-const medal=p=>p===1?'🥇':p===2?'🥈':p===3?'🥉':p;
+const medal=p=>(p=Number(p)||0,p===1?'🥇':p===2?'🥈':p===3?'🥉':p);
 function boardHtml(r){if(!r.ok)return `<p class="mut">${esc(r.melding||'Topplista er ikke tilgjengelig.')}</p>`;const rows=r.rader||[];if(!rows.length)return '<p class="mut">Ingen resultater ennå.</p>';
- const me=r.meg&&!rows.some(x=>x.meg)?`<li class="gap">…</li><li class="me"><span class="pl">${r.meg.plass}</span><span class="nm">${esc(r.meg.kallenavn)}</span><b>${nb(r.meg.poeng)}</b></li>`:'';
- return `<ol class="board">${rows.map(x=>`<li class="${x.meg?'me':''}"><span class="pl">${medal(x.plass)}</span><span class="nm">${esc(x.kallenavn)}<small>${x.riktige}/${x.forsok} riktige</small></span><b>${nb(x.poeng)}</b></li>`).join('')}${me}</ol><p class="mut" style="font-size:13px;margin:10px 0 0">${r.antall} ${r.antall===1?'spiller':'spillere'} på lista. Beste resultat per spiller teller.</p>`}
+ const me=r.meg&&!rows.some(x=>x.meg)?`<li class="gap">…</li><li class="me"><span class="pl">${Number(r.meg.plass)||0}</span><span class="nm">${esc(r.meg.kallenavn)}</span><b>${nb(r.meg.poeng)}</b></li>`:'';
+ return `<ol class="board">${rows.map(x=>`<li class="${x.meg?'me':''}"><span class="pl">${medal(x.plass)}</span><span class="nm">${esc(x.kallenavn)}<small>${Number(x.riktige)||0}/${Number(x.forsok)||0} riktige</small></span><b>${nb(x.poeng)}</b></li>`).join('')}${me}</ol><p class="mut" style="font-size:13px;margin:10px 0 0">${Number(r.antall)||0} ${Number(r.antall)===1?'spiller':'spillere'} på lista. Beste resultat per spiller teller.</p>`}
 
 // Topplista i et ark
 let boardP='uke';
@@ -1659,7 +1661,7 @@ function chFinish(){if(!CH)return;const c=CH;CH=null;run++;phase='idle';$('modal
  const rb=()=>$('rboard');
  const joinCard=()=>{rb().innerHTML=`<p class="mut" style="margin:0 0 10px;font-size:15px">Har du fått lagkoden? Bli med, så kommer resultatet ditt på lista.</p><button class="big" id="rjoin">Bli med på topplista</button>`;$('rjoin').onclick=()=>openJoin(()=>{if(S.kn)submit()})};
  const submit=async()=>{rb().innerHTML='<p class="mut">Sender resultatet …</p>';const r=await api({handling:'resultat',...res,at:undefined});if(!rb())return;
-  if(r.ok){rb().innerHTML=(r.meg?`<p style="margin:0 0 8px;font:600 16px 'Space Grotesk'">Du er nr. ${r.meg.plass} denne uka${r.meg.poeng>c.score?` (beste: ${nb(r.meg.poeng)})`:''}</p>`:'')+boardHtml(r)}
+  if(r.ok){rb().innerHTML=(r.meg?`<p style="margin:0 0 8px;font:600 16px 'Space Grotesk'">Du er nr. ${Number(r.meg.plass)||0} denne uka${r.meg.poeng>c.score?` (beste: ${nb(r.meg.poeng)})`:''}</p>`:'')+boardHtml(r)}
   else if(r.feil==='nett'){S.koe=[...(S.koe||[]),res].slice(-10);save();rb().innerHTML='<p class="mut">Ingen nett nå. Resultatet sendes neste gang du åpner appen med nett.</p>'}
   else if(r.feil==='ukjent_spiller')joinCard();else rb().innerHTML=`<p class="mut">${esc(r.melding||'')}</p>`};
  if(pk)rb().innerHTML='<p class="mut" style="margin:0">Posisjons-challengen er for å drille din plass, og den teller ikke på lagets toppliste. Vil du på lista, spiller du «Hele spillet».</p>';else if(!send)rb().innerHTML='<p class="mut">Ingen svar denne gangen, så ingenting å sende.</p>';else if(S.kn)submit();else joinCard()}
